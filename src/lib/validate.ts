@@ -22,6 +22,8 @@ export function normalizeEmail(input: unknown): string | null {
   const trimmed = input.trim();
   if (trimmed.length === 0 || trimmed.length > MAX_EMAIL) return null;
   if (/\s/.test(trimmed)) return null;
+  // Legal only inside quoted local parts, which no real signup uses; refusing them keeps markup and CSV tricks out of the list.
+  if (/[<>"`\\()\[\],;:]/.test(trimmed)) return null; // apostrophes stay: o'brien@ is real
   if (!EMAIL_RE.test(trimmed)) return null;
   return trimmed.toLowerCase();
 }

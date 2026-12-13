@@ -290,3 +290,12 @@ describe('GET /api/waitlist (public count)', () => {
     expect(((await res.json()) as { count: number }).count).toBe(PUBLIC_COUNT_MIN);
   });
 });
+
+describe('email hygiene', () => {
+  it('rejects addresses carrying markup, quotes or brackets', async () => {
+    const { normalizeEmail } = await import('../src/lib/validate');
+    for (const bad of ['<script>alert(1)</script>@x.com', '"a"@x.com', 'a(b)@x.com', 'a;b@x.com'])
+      expect(normalizeEmail(bad)).toBeNull();
+    expect(normalizeEmail('Real.Person+tag@Example.com')).toBe('real.person+tag@example.com');
+  });
+});

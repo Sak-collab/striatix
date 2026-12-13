@@ -30,5 +30,16 @@ Compliant directions per the brief: "supports focus", "for alertness", "supports
 
 ## Small things
 
-7. The D1 database `striatix` exists on the owner's Cloudflare account (id in both `wrangler.toml` files) and the waitlist migration is applied. Still to do before signups are live: create the Pages project, set the secrets (`IP_HASH_PEPPER` and friends) and deploy.
+7. The D1 database `striatix` exists on the owner's Cloudflare account and the migration is applied. The Pages project is live at striatix.pages.dev with the secrets set.
 8. The pricing copy says "$42.50 a month, cancel any time" under the 30-day subscription; fine today, but if 45/60-day cadences are offered later this becomes inaccurate.
+
+## Legal: what only the owner (or a lawyer) can settle
+
+The site has a privacy policy, terms and credits page written to match what the code actually does (no cookies, no trackers, email + hashed IP only, no selling or sharing). These are written to common US practice, **not reviewed by a lawyer**. Before selling anything:
+
+9. **Legal entity and address.** The pages say "Striatix Supplements". Add the registered business name and a mailing address: privacy laws expect a way to reach you, and **every marketing email must include a physical postal address (CAN-SPAM)**, so the launch email cannot go out without one.
+10. **Governing law.** The terms don't name a state, because the business's state isn't recorded. Add it once known.
+11. **California Prop 65.** Botanicals (Lion's Mane, curcumin) commonly test for lead. Before shipping to California, get the finished powder lab-tested and add a Prop 65 warning if it's over the safe-harbor level. Not needed while it's a waitlist.
+12. **Checkout, when it exists.** California's Automatic Renewal Law and the FTC's negative-option rules need the subscription terms shown next to the buy button, affirmative consent, and online cancellation. The current "cancel any time" copy is fine for a waitlist.
+13. **Competitor names.** The "who it's for" card compares serving cost with Alpha Brain, Mind Lab Pro and Magic Mind. That's lawful if the prices are true and current; re-check them before launch and keep a dated screenshot as evidence.
+14. **The email provider.** When Resend (or another) is switched on, name it in the privacy policy's "Who processes your data" section.
