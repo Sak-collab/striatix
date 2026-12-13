@@ -264,6 +264,19 @@ footer p{font-size:.78rem;max-width:46rem}
 .scard .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0F1512,transparent 40%)}
 @media (max-width:820px){.scard{grid-template-columns:1fr;grid-template-rows:1fr 42%;height:min(78vh,640px)}.scard .pic{order:-1}.scard .pic::after{background:linear-gradient(0deg,#0F1512,transparent 50%)}}
 
+/* STIR IT: thousands of granules that fly together into each fact; the pointer scatters them */
+.mix{position:relative;background:#070A08;height:420vh}
+.mix-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.mix canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.mix-top{position:absolute;left:var(--gut);right:var(--gut);top:calc(86px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.mix-dots{display:flex;gap:8px}
+.mix-dots i{width:22px;height:3px;border-radius:3px;background:var(--hair);transition:background .4s,width .4s}
+.mix-dots i.on{background:var(--mint);width:40px}
+.mix-sub{position:absolute;left:0;right:0;bottom:clamp(70px,13vh,130px);text-align:center;color:var(--cream);font-size:clamp(1rem,1.5vw,1.25rem);pointer-events:none;transition:opacity .35s}
+.mix-hint{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));text-align:center;font:500 .7rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);pointer-events:none}
+.mix-hint b{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint);margin-right:8px;vertical-align:1px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.8);opacity:.4}}
+
 /* PRICE: a slot-machine roll */
 .stat{padding:clamp(90px,12vw,170px) 0;background:var(--bg2);text-align:center;overflow:hidden;position:relative}
 .stat::before{content:"";position:absolute;left:50%;top:50%;width:70vw;height:70vw;margin:-35vw;border-radius:50%;background:radial-gradient(circle,rgba(166,235,192,.13),transparent 62%);pointer-events:none}
@@ -394,6 +407,15 @@ footer{overflow:hidden}
     <canvas id="c2" aria-hidden="true"></canvas><div class="vig"></div><div class="grain"></div>
     <div class="shade" style="background:linear-gradient(270deg,rgba(6,9,7,.7),transparent 55%)"></div>
     <div class="cap r" data-in=".12" data-out=".95"><span class="lbl">The label</span><h2>Printed.<br><em>Not hidden.</em></h2><p>Turn the tub around and the whole formula is there, milligram by milligram.</p></div>
+  </div>
+</section>
+
+<section class="mix" id="mix" aria-label="One scoop. Seven actives. 2,265 mg of actives. $1.67 a serving.">
+  <div class="mix-stage">
+    <canvas id="mixc" aria-hidden="true"></canvas>
+    <div class="mix-top"><p class="lbl">Every granule counts</p><span class="mix-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></div>
+    <p class="mix-sub" aria-hidden="true">Everything on this page goes into it.</p>
+    <p class="mix-hint" aria-hidden="true"><b></b><span class="hint-t">Move through the powder</span></p>
   </div>
 </section>
 
@@ -711,6 +733,84 @@ footer{overflow:hidden}
     // join backdrop eases in as you arrive
     var jr=joinS.getBoundingClientRect(); joinBg.style.setProperty('--jp',clamp(1-jr.top/innerHeight).toFixed(3));
   }
+
+  /* ---- STIR IT: a particle field that spells each fact; springs pull granules home, the pointer pushes them away ---- */
+  (function(){
+    var sec=$('#mix'), cv=$('#mixc'), ctx=cv.getContext('2d'), sub=$('.mix-sub'), dots=$$('.mix-dots i');
+    var WORDS=['ONE SCOOP.','7 ACTIVES.','2,265 MG.','$1.67'];
+    var SUBS=['Everything on this page goes into it.','No proprietary blend. Every one on the label.','Of actives in every serving.','A serving. 30 in a tub.'];
+    if(matchMedia('(pointer: coarse)').matches) $('.hint-t').textContent='Drag through the powder';
+    var coarse=matchMedia('(pointer: coarse)').matches, N=coarse?2000:4400, W=0,H=0,D=1, P=[], targets=[], state=-1, ptr={x:-9e3,y:-9e3,vx:0,vy:0,t:0}, ready=false, vis=false;
+    var COLS=['#F1ECE1','#F1ECE1','#E4E0D3','#A6EBC0','#C9EBD4'];
+    for(var i=0;i<N;i++) P.push({x:Math.random(),y:Math.random(),vx:0,vy:0,tx:0,ty:0,on:false,s:.7+Math.random()*1.5,c:COLS[i%COLS.length],w:Math.random()*6.28});
+    function sample(text){
+      var oc=document.createElement('canvas'), o=oc.getContext('2d'); oc.width=W; oc.height=H;
+      var lines=(W/H<1.05&&text.indexOf(' ')>0)?text.split(' '):[text];
+      var fs=400; o.font='600 '+fs+'px Geist, Helvetica Neue, Arial, sans-serif';
+      var widest=Math.max.apply(null,lines.map(function(l){return o.measureText(l).width;}));
+      fs=Math.min(fs*(W*.88)/widest, (H*.52)/(lines.length*.92)); o.font='600 '+fs+'px Geist, Helvetica Neue, Arial, sans-serif';
+      o.textAlign='center'; o.textBaseline='middle'; o.fillStyle='#fff';
+      lines.forEach(function(l,k){o.fillText(l,W/2,H*.5+(k-(lines.length-1)/2)*fs*.92);});
+      var data=o.getImageData(0,0,W,H).data, pts=[], filled=0;
+      for(var j=3;j<data.length;j+=16) if(data[j]>128) filled++;
+      var step=Math.max(2,Math.round(Math.sqrt(filled*4/N)));
+      for(var y=0;y<H;y+=step) for(var x=(y/step%2)*step/2|0;x<W;x+=step) if(data[(y*W+x)*4+3]>128) pts.push([x,y]);
+      for(var k=pts.length-1;k>0;k--){var r=Math.random()*(k+1)|0, t=pts[k]; pts[k]=pts[r]; pts[r]=t;}
+      return pts;
+    }
+    function size(){
+      D=Math.min(2,devicePixelRatio||1); W=Math.max(1,cv.clientWidth); H=Math.max(1,cv.clientHeight);
+      cv.width=W*D; cv.height=H*D; ctx.setTransform(D,0,0,D,0,0);
+      if(!ready) return; targets=WORDS.map(sample);
+      if(state>=0) assign(state,false);
+    }
+    function assign(k,burst){
+      var t=targets[k];
+      P.forEach(function(p,i){
+        if(i<t.length){p.tx=t[i][0]+ (Math.random()-.5)*1.2; p.ty=t[i][1]+(Math.random()-.5)*1.2; p.on=true;}
+        else {p.on=false; p.tx=Math.random()*W; p.ty=Math.random()*H;}
+        if(burst){var a=Math.random()*6.28, f=2+Math.random()*9; p.vx+=Math.cos(a)*f*60; p.vy+=Math.sin(a)*f*60;}
+      });
+      sub.style.opacity='0'; setTimeout(function(){sub.textContent=SUBS[k]; sub.style.opacity='1';},250);
+      dots.forEach(function(d,i){d.classList.toggle('on',i===k);});
+    }
+    function at(e){var r=cv.getBoundingClientRect(); var x=e.clientX-r.left,y=e.clientY-r.top, now=performance.now(), dt=Math.max(8,now-ptr.t);
+      if(ptr.t&&ptr.x>-1e3){ptr.vx=(x-ptr.x)/dt*16; ptr.vy=(y-ptr.y)/dt*16;} ptr.x=x; ptr.y=y; ptr.t=now;}
+    cv.addEventListener('pointermove',at); cv.addEventListener('pointerdown',at);
+    cv.addEventListener('pointerleave',function(){ptr.x=ptr.y=-9e3;});
+    cv.addEventListener('touchmove',function(e){if(e.touches[0])at(e.touches[0]);},{passive:true});
+    cv.addEventListener('touchend',function(){ptr.x=ptr.y=-9e3;},{passive:true});
+    new IntersectionObserver(function(es){vis=es[0].isIntersecting;},{rootMargin:'200px 0px'}).observe(sec);
+    addEventListener('resize',size);
+    (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){
+      ready=true; size(); P.forEach(function(p){p.x*=W;p.y*=H;}); assign(0,false);
+    });
+    var last=performance.now();
+    function loop(now){
+      var dt=Math.min(.033,(now-last)/1000); last=now; requestAnimationFrame(loop);
+      if(!ready||!vis) return;
+      var k=Math.min(WORDS.length-1,Math.floor(prog(sec)*WORDS.length*.999));
+      if(k!==state){var first=state<0; state=k; assign(k,!first&&!reduce);}
+      ctx.clearRect(0,0,W,H);
+      var R=coarse?90:150, R2=R*R, px=ptr.x, py=ptr.y, pvx=ptr.vx, pvy=ptr.vy, tt=now/1000;
+      ptr.vx*=.9; ptr.vy*=.9;
+      for(var i=0;i<N;i++){
+        var p=P[i], kx=p.on?22:2, dx=p.tx-p.x, dy=p.ty-p.y;
+        var ax=dx*kx, ay=dy*kx;
+        if(!p.on){ax+=Math.sin(tt*.6+p.w)*14; ay+=Math.cos(tt*.5+p.w*1.3)*14;}
+        var ex=p.x-px, ey=p.y-py, d2=ex*ex+ey*ey;
+        if(d2<R2){var d=Math.sqrt(d2)||1, f=(1-d/R); f*=f*9000; ax+=ex/d*f+pvx*f*.012; ay+=ey/d*f+pvy*f*.012;}
+        p.vx=(p.vx+ax*dt)*(p.on?.9:.95); p.vy=(p.vy+ay*dt)*(p.on?.9:.95);
+        p.x+=p.vx*dt; p.y+=p.vy*dt;
+        var sp=Math.min(1,(Math.abs(p.vx)+Math.abs(p.vy))/900);
+        ctx.globalAlpha=p.on?(.78+.22*Math.sin(tt*2+p.w)):(.16+sp*.5);
+        ctx.fillStyle=sp>.35?'#A6EBC0':p.c;
+        var sz=p.s*(p.on?1:.8)+sp*1.2; ctx.fillRect(p.x-sz/2,p.y-sz/2,sz,sz);
+      }
+      ctx.globalAlpha=1;
+    }
+    requestAnimationFrame(loop);
+  })();
 
   /* desktop wheel: inertial smooth scroll (keyboard, touch and anchors stay native) */
   if(!reduce&&matchMedia('(pointer: fine)').matches){
