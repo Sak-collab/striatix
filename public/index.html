@@ -85,8 +85,8 @@ a{color:inherit}
 .film .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0B0D0B}
 .film canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .film .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,9,7,.72),rgba(6,9,7,.2) 46%,transparent 70%),linear-gradient(0deg,rgba(6,9,7,.55),transparent 30%)}
-#film1{height:620vh}
-#film2{height:360vh}
+#film1{height:470vh}
+#film2{height:240vh}
 
 /* hero overlay */
 .hero{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:calc(84px + env(safe-area-inset-top,0px)) var(--gut) max(28px,env(safe-area-inset-bottom,0px));pointer-events:none}
@@ -250,22 +250,9 @@ footer p{font-size:.78rem;max-width:46rem}
 .reel-note{position:absolute;left:var(--gut);bottom:calc(18px + env(safe-area-inset-bottom,0px));font:400 .72rem var(--mono);color:var(--mute-ink)}
 @media (max-width:720px){.reel-note{display:none}.panel{width:88vw}.panel.intro{width:94vw}.panel .ix{top:0;font-size:min(36vh,58vw)}.reel-bar{padding-top:calc(76px + env(safe-area-inset-top,0px))}}
 
-/* HOW: cards that stack as you scroll; each carries a still from the film */
-.steps{padding:clamp(100px,12vw,160px) 0 clamp(60px,8vw,100px);background:var(--bg)}
-.stack{list-style:none;padding:0;margin:clamp(40px,6vw,80px) 0 0;display:flex;flex-direction:column;gap:clamp(20px,4vh,40px)}
-.scard{position:sticky;top:calc(96px + var(--i) * 16px);height:min(68vh,560px);border-radius:clamp(22px,3vw,36px);overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;background:#0F1512;border:1px solid var(--hair);transform-origin:50% 0;will-change:transform}
-.scard .txt{padding:clamp(26px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between}
-.scard .no{font:600 clamp(5rem,12vw,10rem)/.8 var(--display);letter-spacing:-.07em;color:var(--mint)}
-.scard h3{font:600 clamp(2rem,4.4vw,4rem)/.92 var(--display);letter-spacing:-.04em;text-transform:uppercase}
-.scard p{color:var(--mute);margin-top:12px;max-width:24rem;font-size:clamp(1rem,1.3vw,1.15rem)}
-.scard .pic{position:relative;overflow:hidden}
-.scard .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s var(--ease)}
-.scard:hover .pic img{transform:scale(1.04)}
-.scard .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0F1512,transparent 40%)}
-@media (max-width:820px){.scard{grid-template-columns:1fr;grid-template-rows:1fr 42%;height:min(78vh,640px)}.scard .pic{order:-1}.scard .pic::after{background:linear-gradient(0deg,#0F1512,transparent 50%)}}
 
 /* STIR IT: thousands of granules that fly together into each fact; the pointer scatters them */
-.mix{position:relative;background:#070A08;height:420vh}
+.mix{position:relative;background:#070A08;height:300vh}
 .mix-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .mix canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .mix-top{position:absolute;left:var(--gut);right:var(--gut);top:calc(86px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:center;pointer-events:none}
@@ -276,6 +263,44 @@ footer p{font-size:.78rem;max-width:46rem}
 .mix-hint{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));text-align:center;font:500 .7rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);pointer-events:none}
 .mix-hint b{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint);margin-right:8px;vertical-align:1px;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.8);opacity:.4}}
+
+/* MAKE YOUR SCOOP: pour each active into a shaker, shake it, watch it dissolve */
+.lab{background:radial-gradient(90% 70% at 70% 40%,#0F1813,#070A08 70%);padding:clamp(90px,11vw,150px) 0;overflow:hidden}
+.lab-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,64px);align-items:center}
+@media (max-width:860px){.lab-grid{grid-template-columns:1fr}}
+.lab-steps{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 26px}
+.lab-steps span{padding:8px 13px;border-radius:999px;border:1px solid var(--hair);font:500 .72rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);transition:all .35s}
+.lab-steps span.on{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.lab-steps span.done{color:var(--cream);border-color:rgba(166,235,192,.45)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border-radius:999px;border:1px solid var(--hair);background:rgba(241,236,225,.03);color:var(--cream);font:500 .9rem/1 var(--sans);transition:transform .25s var(--ease),background .3s,border-color .3s}
+.chip:hover:not(:disabled){transform:translateY(-2px);border-color:var(--c)}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.chip small{color:var(--mute);font-size:.78rem}
+.chip:disabled{cursor:default;background:color-mix(in oklab,var(--c) 16%,transparent);border-color:color-mix(in oklab,var(--c) 55%,transparent)}
+.chip:disabled::after{content:"✓";color:var(--mint);font-size:.8rem}
+.lab-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.lab-actions .ghost{appearance:none;cursor:pointer;background:none;border:1px solid var(--hair);color:var(--cream);padding:13px 20px;border-radius:999px;font:500 .88rem var(--sans)}
+.lab-actions .ghost:hover{border-color:var(--mint)}
+.lab-actions .btn:disabled{opacity:.35;cursor:default}
+.lab-total{margin-top:26px;font:600 clamp(2.6rem,6vw,5rem)/.9 var(--display);letter-spacing:-.06em;color:var(--mint);font-variant-numeric:tabular-nums}
+.lab-total small{display:block;margin-top:10px;font:500 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.shaker{position:relative;height:min(80vh,700px);min-height:440px}
+.shaker canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.shaker canvas.grab{cursor:grabbing}
+.shake-hint{position:absolute;left:0;right:0;top:12px;text-align:center;font:500 .7rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mint);opacity:0;transition:opacity .4s;pointer-events:none}
+.shake-hint.on{opacity:1;animation:wig 1.2s ease-in-out infinite}
+@keyframes wig{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.lab-done{position:absolute;left:0;right:0;bottom:0;text-align:center;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .8s var(--ease);pointer-events:none}
+.lab-done.on{opacity:1;transform:none;pointer-events:auto}
+.lab-done h3{font:600 clamp(1.8rem,3.6vw,3rem)/.95 var(--display);letter-spacing:-.04em;text-transform:uppercase}
+.lab-done p{color:var(--mute);margin:8px 0 16px}
+@media (max-width:860px){
+  /* phones: the bottle pins to the top so you watch it fill while tapping the actives below it */
+  .lab-grid{row-gap:14px}.lab-grid>div:first-child{display:contents}
+  .shaker{order:5;position:sticky;top:64px;z-index:1;height:54vh;min-height:380px;background:linear-gradient(#070A08 88%,rgba(7,10,8,0))}
+  .chips{order:6;gap:7px}.chip{padding:9px 11px;font-size:.82rem;gap:7px}.chip small{font-size:.72rem}.lab-actions{order:7}.lab-total{order:8;margin-top:6px}
+}
 
 /* PRICE: a slot-machine roll */
 .stat{padding:clamp(90px,12vw,170px) 0;background:var(--bg2);text-align:center;overflow:hidden;position:relative}
@@ -419,16 +444,22 @@ footer{overflow:hidden}
   </div>
 </section>
 
-<section class="steps" id="how">
-  <div class="wrap">
-    <p class="lbl rv">How it works</p>
-    <h2 class="big rv" style="margin-top:18px">Mix. Sip. <em style="color:var(--mint)">Think.</em></h2>
-    <ol class="stack">
-      <li class="scard" style="--i:0"><div class="txt"><span class="no">01</span><div><h3>Scoop it.</h3><p>One level scoop is one serving.</p></div></div><div class="pic"><img src="/film/one/125.webp" alt="" loading="lazy" decoding="async"></div></li>
-      <li class="scard" style="--i:1"><div class="txt"><span class="no">02</span><div><h3>Shake it.</h3><p>Into 12 oz of water. Clear-mix, no yellow residue.</p></div></div><div class="pic"><img src="/film/one/160.webp" alt="" loading="lazy" decoding="async"></div></li>
-      <li class="scard" style="--i:2"><div class="txt"><span class="no">03</span><div><h3>Sip it.</h3><p>150 mg caffeine with 200 mg L-Theanine.</p></div></div><div class="pic"><img src="/film/one/045.webp" alt="" loading="lazy" decoding="async"></div></li>
-      <li class="scard" style="--i:3"><div class="txt"><span class="no">04</span><div><h3>Repeat daily.</h3><p>30 servings a tub. About a month.</p></div></div><div class="pic"><img src="/film/two/045.webp" alt="" loading="lazy" decoding="async"></div></li>
-    </ol>
+<section class="lab" id="how" aria-label="How it works: make your scoop">
+  <div class="wrap lab-grid">
+    <div>
+      <p class="lbl rv">How it works</p>
+      <h2 class="big rv" style="margin-top:18px">Make your<br><em style="color:var(--mint)">scoop.</em></h2>
+      <div class="lab-steps" aria-hidden="true"><span class="on">1 · Scoop it</span><span>2 · Shake it</span><span>3 · Sip it</span><span>4 · Repeat daily</span></div>
+      <p style="color:var(--mute);max-width:30rem">Tap each active to pour it in. Then shake: one level scoop into 12 oz of water.</p>
+      <div class="chips" style="margin-top:20px"><button class="chip" type="button" data-i="0" style="--c:#F4F1EA"><i></i>Caffeine <small>150 mg</small></button><button class="chip" type="button" data-i="1" style="--c:#E3DAC2"><i></i>L-Theanine <small>200 mg</small></button><button class="chip" type="button" data-i="2" style="--c:#CFC8B4"><i></i>L-Tyrosine <small>750 mg</small></button><button class="chip" type="button" data-i="3" style="--c:#C9A27A"><i></i>Lion's Mane <small>750 mg</small></button><button class="chip" type="button" data-i="4" style="--c:#F2B630"><i></i>HydroCurc <small>250 mg</small></button><button class="chip" type="button" data-i="5" style="--c:#FFFFFF"><i></i>Magnesium <small>150 mg</small></button><button class="chip" type="button" data-i="6" style="--c:#E8798A"><i></i>B-Complex <small>15 mg</small></button><button class="chip" type="button" data-i="7" style="--c:#A6EBC0"><i></i>Flavor <small>~2,000 mg</small></button></div>
+      <div class="lab-actions"><button class="ghost" type="button" id="labAll">Pour the whole scoop</button><button class="btn" type="button" id="labShake" disabled>Shake it</button></div>
+      <div class="lab-total"><span id="labMg">0</span> mg<small>of actives in your scoop</small></div>
+    </div>
+    <div class="shaker">
+      <canvas id="labc" role="img" aria-label="A shaker bottle that fills with the powder you add"></canvas>
+      <p class="shake-hint" aria-hidden="true">Grab the bottle and shake</p>
+      <div class="lab-done" role="status" aria-live="polite"><h3>Clear-mix. <span style="color:var(--mint)">Sip it.</span></h3><p>No yellow residue. 30 servings a tub, about a month of these.</p><a class="btn" href="#waitlist">Get the first tubs</a> <button class="ghost" type="button" id="labAgain" style="appearance:none;cursor:pointer;background:none;border:1px solid var(--hair);color:var(--cream);padding:13px 20px;border-radius:999px;font:500 .88rem var(--sans);margin-left:6px">Make another</button></div>
+    </div>
   </div>
 </section>
 
@@ -703,7 +734,7 @@ footer{overflow:hidden}
   var reel=$('#inside'), track=$('.reel-track'), rp=$('.reel-prog'), rc=$('.reel-count b'), panels=$$('.panel:not(.intro)',track), rx=0, seen=[];
   function sizeReel(){ reel.style.height=(track.scrollWidth-innerWidth+innerHeight)+'px'; }
   sizeReel(); addEventListener('resize',sizeReel); addEventListener('load',sizeReel);
-  var scards=$$('.scard'), odo=$('.odo'), odoDone=false, joinS=$('#waitlist'), joinBg=$('.join-bg');
+  var odo=$('.odo'), odoDone=false, joinS=$('#waitlist'), joinBg=$('.join-bg');
   var rows=$$('.marq .row'), mx=[0,0], lastY=scrollY, vel=0;
   if(!reduce&&matchMedia('(pointer: fine)').matches) $$('#who .card').forEach(function(c){
     c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
@@ -721,9 +752,6 @@ footer{overflow:hidden}
     panels.forEach(function(pn,k){var r=pn.getBoundingClientRect(); if(r.left<innerWidth*.6&&r.right>innerWidth*.3) active=k;
       if(r.left<innerWidth*.8&&!seen[k]){seen[k]=1; $$('.cnt',pn).forEach(countUp);}});
     rc.textContent=active<0?'00':('0'+(active+1));
-    // stacking cards: each one sinks back as the next slides over it
-    scards.forEach(function(c,k){var n=scards[k+1]; if(!n) return; var nt=n.getBoundingClientRect().top, ct=c.getBoundingClientRect().top;
-      var cover=clamp((innerHeight-nt)/(innerHeight-ct||1)); c.style.transform='scale('+(1-cover*.07).toFixed(4)+')'; c.style.filter='brightness('+(1-cover*.45).toFixed(3)+')';});
     // price roll, once
     if(!odoDone){var orr=odo.getBoundingClientRect(); if(orr.top<innerHeight*.8){odoDone=true; $$('.col>span',odo).forEach(function(sp){sp.style.transform='translateY(-'+sp.dataset.d*0.86+'em)';});}}
     // marquee speeds up and leans with scroll velocity
@@ -808,6 +836,106 @@ footer{overflow:hidden}
         var sz=p.s*(p.on?1:.8)+sp*1.2; ctx.fillRect(p.x-sz/2,p.y-sz/2,sz,sz);
       }
       ctx.globalAlpha=1;
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  /* ---- MAKE YOUR SCOOP: granular pour into a heightfield, shake to dissolve ---- */
+  (function(){
+    var cv=$('#labc'), ctx=cv.getContext('2d'), chips=$$('.chip'), shakeBtn=$('#labShake'), allBtn=$('#labAll'), again=$('#labAgain'),
+        hint=$('.shake-hint'), done=$('.lab-done'), mgEl=$('#labMg'), stepEls=$$('.lab-steps span'), sec=$('#how');
+    var ING=[[150,'#F4F1EA'],[200,'#E3DAC2'],[750,'#CFC8B4'],[750,'#C9A27A'],[250,'#F2B630'],[150,'#FFFFFF'],[15,'#E8798A'],[2000,'#A6EBC0']];
+    var W=0,H=0,S=4, B={}, cols=0, hgt=[], P=[], queue=[], added=0, mg=0, mode='fill', t0=0, angle=0, offX=0, energy=0, level=0, vis=false, drag=null;
+    function geo(){
+      var D=Math.min(2,devicePixelRatio||1); W=Math.max(1,cv.clientWidth); H=Math.max(1,cv.clientHeight); cv.width=W*D; cv.height=H*D; ctx.setTransform(D,0,0,D,0,0);
+      var bw=Math.min(W*.58,280), bh=Math.min(H*.66,bw*2.05);
+      B={w:bw,h:bh,x:(W-bw)/2,y:44}; B.l=B.x+9; B.r=B.x+bw-9; B.b=B.y+bh-10; // bottom quarter is left for the result
+      cols=Math.max(1,Math.floor((B.r-B.l)/S)); hgt=new Array(cols).fill(0); // canvas can be 0 wide before layout
+      P.forEach(function(p){if(p.st){p.st=false; p.x=B.l+Math.random()*(B.r-B.l); p.y=B.y+Math.random()*40;}}); // re-settle after a resize
+    }
+    function setStep(k){stepEls.forEach(function(e,i){e.classList.toggle('on',i===k); e.classList.toggle('done',i<k);});}
+    function pour(i){
+      var n=Math.round(110+Math.sqrt(ING[i][0])*12), c=ING[i][1];
+      for(var k=0;k<n;k++) queue.push(c);
+      if(i<7){mg+=ING[i][0];} added++;
+      chips[i].disabled=true;
+      if(added===ING.length){shakeBtn.disabled=false; allBtn.disabled=true; setStep(1); setTimeout(function(){if(mode==='fill')hint.classList.add('on');},900);}
+    }
+    chips.forEach(function(ch,i){ch.addEventListener('click',function(){pour(i);});});
+    allBtn.addEventListener('click',function(){chips.forEach(function(ch,i){if(!ch.disabled)setTimeout(function(){pour(i);},i*140);});});
+    function shake(){ if(mode!=='fill'||added<ING.length) return; mode='shake'; t0=performance.now(); hint.classList.remove('on'); shakeBtn.disabled=true;
+      queue.length=0; P.forEach(function(p){p.st=false; p.vx=(Math.random()-.5)*900; p.vy=-Math.random()*1100;}); }
+    shakeBtn.addEventListener('click',shake);
+    again.addEventListener('click',function(){P=[];queue=[];added=0;mg=0;mode='fill';level=0;angle=0;offX=0;energy=0;
+      hgt.fill(0); done.classList.remove('on'); chips.forEach(function(c){c.disabled=false;}); allBtn.disabled=false; shakeBtn.disabled=true; setStep(0); mgEl.textContent='0';});
+    // drag the bottle side to side to shake it
+    cv.addEventListener('pointerdown',function(e){ if(mode!=='fill'||added<ING.length) return; drag={x:e.clientX,last:e.clientX}; cv.classList.add('grab'); try{cv.setPointerCapture(e.pointerId);}catch(_){} });
+    cv.addEventListener('pointermove',function(e){ if(!drag) return; var dx=e.clientX-drag.last; drag.last=e.clientX; offX=clamp(offX+dx,-80,80); angle=offX/420; energy+=Math.abs(dx);
+      P.forEach(function(p){ if(Math.random()<.25){p.st=false; p.vx+=dx*14; p.vy-=Math.abs(dx)*10;} });
+      if(energy>900){drag=null; cv.classList.remove('grab'); shake();} });
+    function endDrag(){drag=null; cv.classList.remove('grab');}
+    cv.addEventListener('pointerup',endDrag); cv.addEventListener('pointercancel',endDrag);
+    new IntersectionObserver(function(es){vis=es[0].isIntersecting;},{rootMargin:'150px 0px'}).observe(sec);
+    addEventListener('resize',geo); geo();
+
+    function settle(p){
+      var c=clamp(Math.round((p.x-B.l)/S),0,cols-1);
+      for(var k=0;k<cols;k++){ var a=c>0?hgt[c-1]:1e9, b=c<cols-1?hgt[c+1]:1e9; // slide down the pile until it is stable
+        if(hgt[c]>a&&(a<b||(a===b&&Math.random()<.5))) c--; else if(hgt[c]>b) c++; else break; }
+      p.st=true; p.x=B.l+c*S+S/2; p.y=B.b-hgt[c]*S-S/2; hgt[c]++;
+    }
+    function bottle(alpha){
+      ctx.save(); ctx.globalAlpha=alpha;
+      var r=26, x=B.x, y=B.y, w=B.w, h=B.h;
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y+h-r); ctx.quadraticCurveTo(x,y+h,x+r,y+h); ctx.lineTo(x+w-r,y+h); ctx.quadraticCurveTo(x+w,y+h,x+w,y+h-r); ctx.lineTo(x+w,y);
+      var g=ctx.createLinearGradient(x,0,x+w,0); g.addColorStop(0,'rgba(241,236,225,.10)'); g.addColorStop(.18,'rgba(241,236,225,.03)'); g.addColorStop(.82,'rgba(241,236,225,.02)'); g.addColorStop(1,'rgba(241,236,225,.09)');
+      ctx.fillStyle=g; ctx.fill(); ctx.strokeStyle='rgba(241,236,225,.38)'; ctx.lineWidth=1.5; ctx.stroke();
+      ctx.fillStyle='rgba(241,236,225,.10)'; ctx.fillRect(x+10,y+16,4,h*.6); // glass glint
+      ctx.strokeStyle='rgba(241,236,225,.22)'; ctx.lineWidth=1; ctx.font='500 10px Geist, sans-serif'; ctx.fillStyle='rgba(241,236,225,.4)';
+      for(var k=1;k<=4;k++){ var yy=B.b-(B.b-B.y-30)*k/4; ctx.beginPath(); ctx.moveTo(x+w-22,yy); ctx.lineTo(x+w-9,yy); ctx.stroke(); ctx.fillText((k*4)+' oz',x+w-56,yy+3); }
+      ctx.restore();
+    }
+    function cap(){ // lid goes on for the shake
+      ctx.fillStyle='#1F5D45'; ctx.beginPath(); ctx.roundRect?ctx.roundRect(B.x-6,B.y-34,B.w+12,38,[14,14,4,4]):ctx.rect(B.x-6,B.y-34,B.w+12,38); ctx.fill();
+      ctx.fillStyle='rgba(241,236,225,.85)'; ctx.font='600 13px Geist, sans-serif'; ctx.textAlign='center'; ctx.fillText('STRIATIX',B.x+B.w/2,B.y-10); ctx.textAlign='left';
+    }
+    var last=performance.now();
+    function loop(now){
+      requestAnimationFrame(loop);
+      var dt=Math.min(.033,(now-last)/1000); last=now; if(!vis) return;
+      // pour stream
+      if(mode==='fill') for(var q=0;q<14&&queue.length;q++) P.push({x:W/2+Math.sin(now/520)*(B.r-B.l)*.32+(Math.random()-.5)*12,y:B.y-60-Math.random()*20,vx:(Math.random()-.5)*60,vy:120+Math.random()*80,c:queue.shift(),st:false,a:1});
+      if(mgEl.textContent!==String(Math.round(+mgEl.dataset.v||0))) mgEl.textContent=String(Math.round(+mgEl.dataset.v||0));
+      mgEl.dataset.v=String((+mgEl.dataset.v||0)+(mg-(+mgEl.dataset.v||0))*Math.min(1,dt*6));
+      var T=mode==='fill'?0:(now-t0)/1000;
+      if(mode==='shake'){ angle=Math.sin(T*26)*.2*Math.max(0,1-T/1.5); offX=Math.sin(T*26)*26*Math.max(0,1-T/1.5);
+        if(T>1.5){mode='mix'; t0=now; setStep(2);} }
+      else if(mode==='fill'&&!drag){ offX*=.85; angle*=.85; }
+      if(mode==='mix'){ level=Math.min(1,T/1.4); if(T>1.8){mode='done'; setStep(3); done.classList.add('on');} }
+      ctx.clearRect(0,0,W,H);
+      ctx.save(); ctx.translate(W/2+offX,B.b); ctx.rotate(angle); ctx.translate(-W/2,-B.b);
+      if(mode!=='fill') cap();
+      // water
+      if(level>0){ var top=B.b-(B.b-B.y-28)*level*.86, wv=now/260;
+        ctx.beginPath(); ctx.moveTo(B.l,B.b); for(var x=B.l;x<=B.r;x+=6) ctx.lineTo(x,top+Math.sin(x/18+wv)*4*(1.2-level)); ctx.lineTo(B.r,B.b); ctx.closePath();
+        var lg=ctx.createLinearGradient(0,top,0,B.b); lg.addColorStop(0,'rgba(166,235,192,.42)'); lg.addColorStop(1,'rgba(31,93,69,.55)'); ctx.fillStyle=lg; ctx.fill();
+        ctx.fillStyle='rgba(241,236,225,.5)'; for(var k=0;k<14;k++){var bx=B.l+((k*53.7)%(B.r-B.l)), by=B.b-((now/14+k*97)%((B.b-top)||1)); ctx.fillRect(bx,by,2,2);} }
+      for(var i=0;i<P.length;i++){ var p=P[i];
+        if(!p.st){
+          var g=mode==='shake'?500:1500; p.vy+=g*dt; p.x+=p.vx*dt; p.y+=p.vy*dt;
+          if(mode==='mix'){p.vx+=Math.sin(now/300+i)*30*dt; p.vy*=.9; p.a-=dt*.7;}
+          if(p.y>B.y-10){ if(p.x<B.l){p.x=B.l;p.vx=Math.abs(p.vx)*.4;} if(p.x>B.r){p.x=B.r;p.vx=-Math.abs(p.vx)*.4;} }
+          if(mode==='shake'){ if(p.y<B.y+4){p.y=B.y+4;p.vy=Math.abs(p.vy)*.6;} if(p.y>B.b){p.y=B.b;p.vy=-Math.abs(p.vy)*.6;} }
+          else if(mode==='fill'){ var c=clamp(Math.round((p.x-B.l)/S),0,cols-1); if(p.y>=B.b-hgt[c]*S-S/2&&p.y>B.y-10) settle(p); }
+          else if(p.y>B.b){p.y=B.b;p.vy*=-.3;}
+        }
+        if(p.a<=0) continue;
+        ctx.globalAlpha=Math.max(0,p.a); ctx.fillStyle=p.c; ctx.fillRect(p.x-S/2,p.y-S/2,S,S);
+      }
+      ctx.globalAlpha=1;
+      bottle(1);
+      ctx.restore();
+      if(mode==='shake'&&T>.05) hgt.fill(0);
     }
     requestAnimationFrame(loop);
   })();
