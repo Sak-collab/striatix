@@ -2,10 +2,11 @@ import { isDev, type Env } from '../env';
 
 const LOCALHOST = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 
-/** True if the browser origin may call the API. No wildcard: production origin, plus localhost in dev only. */
+/** True if the browser origin may call the API. No wildcard: the listed production origins, plus localhost in dev only. */
 export function originAllowed(env: Env, origin: string | null): boolean {
   if (!origin) return false;
-  if (env.ALLOWED_ORIGIN && origin === env.ALLOWED_ORIGIN) return true;
+  // Comma-separated, so the pages.dev address and the custom domain can both be allowed.
+  if (env.ALLOWED_ORIGIN?.split(',').some((o) => o.trim() === origin)) return true;
   return isDev(env) && LOCALHOST.test(origin);
 }
 

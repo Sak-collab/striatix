@@ -6,8 +6,8 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 ENVIRONMENT = "production"
-ALLOWED_ORIGIN = "https://striatix.com"
-PUBLIC_BASE_URL = "https://striatix.com"
+ALLOWED_ORIGIN = "https://striatix.pages.dev,https://striatix.com"
+PUBLIC_BASE_URL = "https://striatix.pages.dev"  # switch to https://striatix.com once the domain is attached
 EMAIL_FROM_NAME = "Striatix Supplements"
 EMAIL_REPLY_TO = "striatixsupps@gmail.com"
 NOTIFY_TO = "striatixsupps@gmail.com"
@@ -18,5 +18,5 @@ NOTIFY_TIMEZONE = "UTC"
 [[d1_databases]]
 binding = "DB"
 database_name = "striatix"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "4ae89fd8-0c83-42cc-ad3e-67ead5abf170"
 migrations_dir = "migrations"

@@ -216,6 +216,16 @@ describe('origin rules (no CORS wildcard)', () => {
     expect(pre('https://striatix.com').status).toBe(204);
     expect(pre('https://evil.example').status).toBe(403);
   });
+
+  it('accepts every origin in a comma-separated ALLOWED_ORIGIN, and nothing else', () => {
+    const env = testEnv({ ALLOWED_ORIGIN: 'https://striatix.com, https://striatix.pages.dev' });
+    const pre = (origin: string) =>
+      handleWaitlistOptions(new Request('https://striatix.pages.dev/api/waitlist', { method: 'OPTIONS', headers: { Origin: origin } }), env);
+    expect(pre('https://striatix.com').status).toBe(204);
+    expect(pre('https://striatix.pages.dev').status).toBe(204);
+    expect(pre('https://evil.pages.dev').status).toBe(403);
+    expect(pre('https://striatix.com, https://striatix.pages.dev').status).toBe(403);
+  });
 });
 
 describe('server errors are reported, not hidden', () => {
