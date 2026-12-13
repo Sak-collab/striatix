@@ -29,7 +29,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231F5D45'/%3E%3Ctext x='50' y='72' font-family='Helvetica,Arial,sans-serif' font-size='64' font-weight='300' fill='%23ffffff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231F5D45'/%3E%3Ctext x='50' y='72' font-family='Helvetica,Arial,sans-serif' font-size='64' font-weight='300' fill='%23ffffff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 
-<link rel="preload" href="/fonts/Geist.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/film/one/001.webp" as="image">
 
 
@@ -38,8 +38,8 @@
 {"@context":"https://schema.org","@type":"Product","name":"Striatix 7-in-1 Cognitive Drink Powder","description":"A 7-in-1 cognitive drink powder at full dose. 30 servings per tub, $1.67 per serving.","category":"Dietary Supplement","url":"https://striatix.com/","brand":{"@type":"Brand","name":"Striatix Supplements"},"offers":{"@type":"Offer","price":"50.00","priceCurrency":"USD","availability":"https://schema.org/PreOrder"}}
 </script>
 <style>
-@font-face{font-family:'Geist';src:url(/fonts/Geist.ttf) format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Geist Mono';src:url(/fonts/GeistMono.ttf) format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Geist';src:url(/fonts/Geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url(/fonts/GeistMono.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{
   --bg:#0A0E0C;--bg2:#101713;--cream:#F1ECE1;--cream2:#E7E0D2;--ink:#14201A;--mute:rgba(241,236,225,.62);--mute-ink:#5C655F;
   --green:#1F5D45;--mint:#A6EBC0;--hair:rgba(241,236,225,.14);--hair-ink:rgba(20,32,26,.12);
@@ -71,6 +71,7 @@ a{color:inherit}
 .nav.solid{background:rgba(10,14,12,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .nav.light{background:rgba(241,236,225,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink)}
 .nav.light .nav-links a{color:var(--mute-ink)}
+.nav.light .brand{color:var(--ink)}.nav.light svg.ico{color:var(--green)}
 .brand{font:600 1.15rem/1 var(--display);letter-spacing:-.04em;text-decoration:none;opacity:0;transition:opacity .5s}
 .nav.solid .brand,.nav.light .brand{opacity:1}
 .nav-r{display:flex;align-items:center;gap:clamp(14px,3vw,34px)}
@@ -318,6 +319,8 @@ footer p{font-size:.78rem;max-width:46rem}
 .qa summary:hover{color:var(--mint)}
 .qa p{color:var(--mute);padding:0 50px 22px 0;max-width:40rem}
 
+.foot-mark .st{display:inline-block;position:relative;width:.05em;height:.7em;background:currentColor;margin:0 .2em 0 .02em;vertical-align:baseline}
+.foot-mark .st svg{position:absolute;left:50%;bottom:calc(100% + .12em);width:.5em;height:.42em;transform:translateX(-50%);--sw:1.2}
 /* LOGO: the original Striatix mark. Line-art brain; in the wordmark each I is a stem with the brain as its dot */
 svg.ico{color:var(--mint);overflow:visible;stroke-linecap:round;stroke-linejoin:round}
 .b-fill{fill:currentColor;fill-opacity:.07;stroke:currentColor;stroke-width:var(--sw,2)}
@@ -376,7 +379,7 @@ svg.ico{color:var(--mint);overflow:visible;stroke-linecap:round;stroke-linejoin:
 @media (max-width:520px){.join form{border-radius:28px}}
 
 /* FOOTER: the wordmark, edge to edge */
-.foot-mark{font:600 23.2vw/.74 var(--display);letter-spacing:-.075em;color:var(--cream);white-space:nowrap;margin:clamp(30px,5vw,70px) 0 0 -.05em;user-select:none;transform-origin:50% 100%}
+.foot-mark{font:200 16.9vw/.8 var(--display);letter-spacing:.2em;padding-top:.5em;color:var(--cream);white-space:nowrap;margin:clamp(30px,5vw,70px) 0 0 -.05em;user-select:none;transform-origin:50% 100%}
 footer{overflow:hidden}
 
 @media (prefers-reduced-motion:reduce){
@@ -612,7 +615,7 @@ footer{overflow:hidden}
     </div>
     <p>These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Contains caffeine (150 mg per serving). Consult a healthcare professional before use if pregnant, nursing, or on medication.</p>
     <p>7-in-1 cognitive drink powder. 30 servings per tub, $1.67 per serving. 150 mg caffeine per serving. Not recommended for children or those sensitive to caffeine. Store in a cool, dry place.</p>
-    <div class="foot-mark" aria-hidden="true">STRIATIX</div>
+    <div class="foot-mark" aria-hidden="true">STR<span class="st"><svg class="ico" viewBox="0 0 120 100" aria-hidden="true"><use href="#brain" width="120" height="100"/></svg></span>AT<span class="st"><svg class="ico" viewBox="0 0 120 100" aria-hidden="true"><use href="#brain" width="120" height="100"/></svg></span>X</div>
     <div class="foot-base"><p>&copy; 2026 Striatix Supplements</p><p><a href="mailto:striatixsupps@gmail.com">striatixsupps@gmail.com</a></p></div>
   </div>
 </footer>
@@ -768,7 +771,7 @@ footer{overflow:hidden}
 
   /* ---- second half ---- */
   var reel=$('#inside'), track=$('.reel-track'), rp=$('.reel-prog'), rc=$('.reel-count b'), panels=$$('.panel:not(.intro)',track), rx=0, seen=[];
-  function sizeReel(){ reel.style.height=(track.scrollWidth-innerWidth+innerHeight)+'px'; }
+  function sizeReel(){ reel.style.height=((track.scrollWidth-innerWidth)*.62+innerHeight)+'px'; }
   sizeReel(); addEventListener('resize',sizeReel); addEventListener('load',sizeReel);
   var odo=$('.odo'), odoDone=false, joinS=$('#waitlist'), joinBg=$('.join-bg');
   var rows=$$('.marq .row'), mx=[0,0], lastY=scrollY, vel=0;
