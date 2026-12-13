@@ -11,22 +11,24 @@ Things noticed while building the waitlist backend. Each needs a decision or a s
 ## Bugs / risks in the page
 
 4. **Font:** the site uses Geist and Geist Mono, self-hosted in `public/fonts/` (SIL OFL, licence alongside), so it works on any host. tuppitags.com uses Switzer; its Fontshare licence couldn't be confirmed for files in a public repo, so Geist (same neo-grotesk style, set to tuppi's sizes and tracking) is used instead.
-5. **`og.png` is a 10-byte placeholder**, so link previews (iMessage, Slack, X) show a broken image. It needs the real 1200x630 share card.
+5. ~~**`og.png` was a 10-byte placeholder.**~~ Resolved: it's now a real 1200x630 share card made from a film frame.
 6. **Film weight:** the scroll film is 270 WebP frames (`public/film/`). They load progressively, but on a slow phone connection the first scrub can show the nearest loaded frame for a moment. Re-render or re-compress with `design/film/README.md`.
 
-## Compliance: page copy that conflicts with the rule in the brief (section 0)
+## Compliance: page copy
 
-The brief forbids copy that claims the product treats, cures, prevents, eliminates or fixes a condition, including "brain fog". These lines in `public/index.html` were **not** changed, because copy changes alter the page and need sign-off:
+The brief forbids copy that claims the product treats, cures, prevents, eliminates or fixes a condition. On 2026-12-13 the owner asked to "fix all mistakes", so the last flagged lines were rewritten to the same "supports" wording the ingredient panels use:
 
-| Where | Current copy | Why it's a problem |
-|---|---|---|
-| Who it's for, card 1 | "200 mg L-Theanine kills the shakes." | Elimination claim. |
-| Who it's for, card 3 | "Brain fog is a symptom." | Ties the product to a symptom. |
-| Who it's for, card 3 | "Nothing that interferes with HRT." | An unsupported safety claim about a medication. |
+| Was | Now |
+|---|---|
+| "200 mg L-Theanine kills the shakes." | "200 mg L-Theanine to smooth out the caffeine." |
+| "Brain fog is a symptom." | "Foggy afternoons are real." |
+| "Sleep, energy and word-finding shift together. So does this formula." | "A clear-mix drink with seven actives and every dose on the label." |
+| "B6, B9 and B12 for cellular energy." | "…which support normal energy metabolism." |
+| "Magnesium malate for the sleep side." | "Magnesium malate, which supports brain energy." (a caffeine drink shouldn't hint at sleep) |
+| "L-Theanine for the anxious edge." | "L-Theanine for calm, even focus." (anxiety is a condition) |
+| "Nothing that interferes with HRT." | "Every dose printed, so your doctor can check it." (unsupported medication-safety claim) |
 
-The cinematic redesign dropped the other lines this table used to list (the "Clear the brain fog" hero, "Fog in. Focus out.", the neuroinflammation zoom and the per-ingredient effect lines); the ingredient list now shows names and doses only.
-
-Compliant directions per the brief: "supports focus", "for alertness", "supports memory and cognitive function", and nutrient facts ("150 mg caffeine"). The FDA disclaimer and "Not a treatment for menopause symptoms. Check with your doctor." are already present and fine.
+Keep new copy to: "supports focus", "for alertness", "supports memory and cognitive function", and plain nutrient facts. The FDA disclaimer and "Not a treatment for menopause symptoms. Check with your doctor." stay.
 
 ## Small things
 
