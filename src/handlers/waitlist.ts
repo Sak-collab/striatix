@@ -157,3 +157,18 @@ export function handleWaitlistOptions(request: Request, env: Env): Response {
   const cors = corsHeaders(env, request);
   return new Response(null, { status: Object.keys(cors).length ? 204 : 403, headers: cors });
 }
+
+/** Below this the count stays private: a tiny number is worse social proof than none. */
+export const PUBLIC_COUNT_MIN = 100;
+
+/** GET /api/waitlist: how many people are on the list (still subscribed), or null while it's small. */
+export async function handleWaitlistCount(env: Env): Promise<Response> {
+  try {
+    const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist WHERE unsubscribed = 0').first<{ n: number }>();
+    const n = row?.n ?? 0;
+    return json({ ok: true, count: n >= PUBLIC_COUNT_MIN ? n : null }, 200, { 'Cache-Control': 'public, max-age=300' });
+  } catch (err) {
+    console.error(`[waitlist] count failed: ${(err as Error).message}`);
+    return json({ ok: true, count: null }, 200);
+  }
+}

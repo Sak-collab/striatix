@@ -104,9 +104,11 @@ a{color:inherit}
 .hero-cta{display:flex;flex-direction:column;align-items:flex-end;gap:12px;max-width:430px;text-align:right}
 .hero-cta p{color:var(--mute);font-size:1.05rem}
 .fake{display:flex;gap:10px;align-items:center;width:100%;max-width:430px}
-.fake a.field{flex:1;padding:14px 22px;border-radius:999px;background:rgba(241,236,225,.92);color:#7A817C;text-decoration:none;text-align:left;font-size:.95rem}
+.fake .field{flex:1;min-width:0;padding:14px 22px;border-radius:999px;border:0;background:rgba(241,236,225,.94);color:var(--ink);font:400 .95rem var(--sans);outline-offset:3px}
+.fake .field::placeholder{color:#7A817C}
+#heroMsg.ok{color:var(--mint)}#heroMsg.err{color:#FFB4A8}
 .hero-cta small{color:var(--mute);font-size:.74rem}
-@media (max-width:720px){.hero-cta{align-items:stretch;text-align:left}.cue{display:none}.fake .btn{white-space:nowrap;padding-inline:20px}.wordmark{font-size:22vw}.hero .lbl{max-width:22em;line-height:1.5}}
+@media (max-width:720px){.hero-cta{align-items:stretch;text-align:left;max-width:none;width:calc(100vw - 36px);box-sizing:border-box}.fake .field{padding:13px 16px}.fake .btn{padding-inline:16px!important;font-size:.88rem}.cue{display:none}.fake .btn{white-space:nowrap;padding-inline:20px}.wordmark{font-size:22vw}.hero .lbl{max-width:22em;line-height:1.5}}
 
 /* captions that take over as the film plays */
 .cap{position:absolute;left:var(--gut);bottom:clamp(60px,14vh,150px);max-width:min(620px,86vw);opacity:0;transform:translateY(30px);pointer-events:none}
@@ -302,6 +304,20 @@ footer p{font-size:.78rem;max-width:46rem}
   .chips{order:6;gap:7px}.chip{padding:9px 11px;font-size:.82rem;gap:7px}.chip small{font-size:.72rem}.lab-actions{order:7}.lab-total{order:8;margin-top:6px}
 }
 
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px);align-items:start}
+@media (max-width:860px){.faq-grid{grid-template-columns:1fr}}
+.faq{border-top:1px solid var(--hair)}
+.qa{border-bottom:1px solid var(--hair)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:500 clamp(1.05rem,1.6vw,1.3rem)/1.25 var(--sans);letter-spacing:-.02em;color:var(--cream)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--hair);position:relative;transition:transform .4s var(--ease),background .3s}
+.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;margin:-.75px 0 0 -5.5px;background:var(--mint)}
+.qa summary i::after{transform:rotate(90deg)}
+.qa[open] summary i{transform:rotate(135deg);background:rgba(166,235,192,.12)}
+.qa summary:hover{color:var(--mint)}
+.qa p{color:var(--mute);padding:0 50px 22px 0;max-width:40rem}
+
 /* PRICE: a slot-machine roll */
 .stat{padding:clamp(90px,12vw,170px) 0;background:var(--bg2);text-align:center;overflow:hidden;position:relative}
 .stat::before{content:"";position:absolute;left:50%;top:50%;width:70vw;height:70vw;margin:-35vw;border-radius:50%;background:radial-gradient(circle,rgba(166,235,192,.13),transparent 62%);pointer-events:none}
@@ -365,7 +381,7 @@ footer{overflow:hidden}
 <nav class="nav" id="nav">
   <a class="brand" href="#top">STRIATIX</a>
   <div class="nav-r">
-    <div class="nav-links"><a href="#inside">Inside</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></div>
+    <div class="nav-links"><a href="#inside">Inside</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
     <a class="btn" href="#waitlist">Join the waitlist</a>
   </div>
 </nav>
@@ -385,9 +401,9 @@ footer{overflow:hidden}
       <div class="hero-foot">
         <a class="cue lbl" href="#inside"><i>↓</i>Scroll to open the tub</a>
         <div class="hero-cta">
-          <p>Seven actives at full dose. One scoop, $1.67 a serving.</p>
-          <div class="fake"><a class="field" href="#waitlist">you@example.com</a><a class="btn" href="#waitlist">Join the waitlist</a></div>
-          <small>No payment. One email when we launch.</small>
+          <p><b style="color:var(--cream);font-weight:500">Calm focus and clean energy in one scoop.</b> Seven actives, every dose on the label. $1.67 a serving.</p>
+          <div class="fake" role="group" aria-label="Join the waitlist"><input class="field" type="email" id="heroEmail" placeholder="you@email.com" aria-label="Email address" autocomplete="email" inputmode="email" enterkeyhint="go"><button class="btn" type="button" id="heroJoin">Join the waitlist</button></div>
+          <small id="heroMsg" aria-live="polite"><span data-count-line>No payment. One email when we launch.</span></small>
         </div>
       </div>
     </div>
@@ -550,12 +566,19 @@ footer{overflow:hidden}
   </div>
 </section>
 
+<section class="sec" id="faq" aria-label="Questions">
+  <div class="wrap faq-grid">
+    <div class="sec-head"><p class="lbl rv">Questions</p><h2 class="big rv">Asked<br><em style="color:var(--mint)">and answered.</em></h2><p class="lead rv">Still unsure? Email <a href="mailto:striatixsupps@gmail.com" style="color:var(--cream)">striatixsupps@gmail.com</a>.</p></div>
+    <div class="faq"><details class="qa rv"><summary>What does it actually do?<i aria-hidden="true"></i></summary><p>It's a drink powder with seven actives at full dose. 150 mg caffeine with 200 mg L-Theanine for alertness and calm, even focus, plus L-Tyrosine, Lion's Mane, HydroCurc, magnesium and B vitamins that support focus, memory and brain energy.</p></details><details class="qa rv"><summary>How much caffeine is in it?<i aria-hidden="true"></i></summary><p>150 mg per serving. Not recommended for children or anyone sensitive to caffeine.</p></details><details class="qa rv"><summary>How do I take it?<i aria-hidden="true"></i></summary><p>One level scoop in 12 oz of water. Shake for about 30 seconds. One serving a day; a tub is 30 servings.</p></details><details class="qa rv"><summary>What does it cost?<i aria-hidden="true"></i></summary><p>$50 a tub, which is $1.67 a serving. Subscribe for $42.50 a tub ($1.42 a serving, free shipping), or try a half tub for $27 first.</p></details><details class="qa rv"><summary>Can I skip or cancel the subscription?<i aria-hidden="true"></i></summary><p>Yes. Skip, pause or cancel any time.</p></details><details class="qa rv"><summary>What if it isn't for me?<i aria-hidden="true"></i></summary><p>There's a 60-day money-back guarantee.</p></details><details class="qa rv"><summary>Is there a proprietary blend?<i aria-hidden="true"></i></summary><p>No. Every milligram of every active is printed on the tub.</p></details><details class="qa rv"><summary>Who shouldn't take it?<i aria-hidden="true"></i></summary><p>Talk to a healthcare professional first if you're pregnant, nursing or on medication. These statements have not been evaluated by the FDA; Striatix is not intended to diagnose, treat, cure or prevent any disease.</p></details><details class="qa rv"><summary>When does it ship, and what happens when I join?<i aria-hidden="true"></i></summary><p>Striatix is launching soon. Join the waitlist and you get one email when the first tubs are ready. No payment now, and you can unsubscribe any time.</p></details></div>
+  </div>
+</section>
+
 <section class="join" id="waitlist">
   <div class="join-bg" aria-hidden="true"><img src="/film/one/110.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <p class="lbl rv">Early access</p>
     <h2 class="big rv">Be first when<br><em style="color:var(--mint)">the tubs ship.</em></h2>
-    <p class="lead rv">Striatix is launching soon. Join the waitlist for early access.</p>
+    <p class="lead rv">Striatix is launching soon. Join the waitlist for early access. <span data-count-line></span></p>
     <form id="form" method="post" novalidate>
       <input type="email" id="email" name="email" placeholder="you@email.com" aria-label="Email address" autocomplete="email" required>
       <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="website" tabindex="-1" autocomplete="off" value=""></div>
@@ -572,7 +595,7 @@ footer{overflow:hidden}
   <div class="wrap">
     <div class="foot-top">
       <a class="brand" href="#top">STRIATIX SUPPLEMENTS</a>
-      <nav class="foot-links" aria-label="Footer"><a href="#inside">What's inside</a><a href="#how">How it works</a><a href="#who">Who it's for</a><a href="#pricing">Pricing</a><a href="#waitlist">Join the waitlist</a></nav>
+      <nav class="foot-links" aria-label="Footer"><a href="#inside">What's inside</a><a href="#how">How it works</a><a href="#who">Who it's for</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#waitlist">Join the waitlist</a></nav>
     </div>
     <p>These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Contains caffeine (150 mg per serving). Consult a healthcare professional before use if pregnant, nursing, or on medication.</p>
     <p>7-in-1 cognitive drink powder. 30 servings per tub, $1.67 per serving. 150 mg caffeine per serving. Not recommended for children or those sensitive to caffeine. Store in a cool, dry place.</p>
@@ -626,7 +649,7 @@ footer{overflow:hidden}
   function startIntro(){if(introT0)return; document.body.classList.add('ready'); introT0=performance.now();}
   var lifted=false;
   function lift(){if(lifted)return; lifted=true; lc.textContent='100'; loaderEl.classList.add('done'); setTimeout(startIntro,reduce?0:550); setTimeout(function(){loaderEl.style.display='none';},1600);}
-  setTimeout(lift,reduce?0:6000); // never hold the page hostage to a slow connection
+  setTimeout(lift,reduce?0:2500); // never hold the page hostage to a slow connection
 
   function prog(sec){var r=sec.getBoundingClientRect(), h=sec.offsetHeight-innerHeight; return clamp(-r.top/h);}
   function showCaps(caps,p){
@@ -997,15 +1020,23 @@ footer{overflow:hidden}
     server_error:"Something went wrong on our end. Try again, or email us at striatixsupps@gmail.com.",
     network:"We couldn't reach the server. Check your connection and try again."
   };
-  function wlSay(text,isErr){wlMsg.className=isErr?'err':'';wlMsg.textContent=text;}
+  var heroEmail=$('#heroEmail'), heroMsg=$('#heroMsg'), heroUsed=false;
+  function wlSay(text,isErr){wlMsg.className=isErr?'err':'';wlMsg.textContent=text;
+    if(heroUsed){heroMsg.className=isErr?'err':(text===WL_OK?'ok':''); heroMsg.textContent=text; if(text===WL_OK) $('.fake').style.display='none';}}
+  /* the hero box submits through the one real form, so validation, spam checks and UTMs are shared */
+  function heroJoin(){heroUsed=true; wlEmail.value=heroEmail.value; if(wlForm.requestSubmit) wlForm.requestSubmit(); else wlForm.dispatchEvent(new Event('submit',{cancelable:true}));}
+  $('#heroJoin').addEventListener('click',heroJoin);
+  heroEmail.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();heroJoin();}});
+  /* real social proof only: the server returns a number once the list passes 100, otherwise null */
+  fetch('/api/waitlist').then(function(r){return r.json();}).then(function(d){
+    if(d&&d.count) $$('[data-count-line]').forEach(function(el){el.textContent='Join '+d.count.toLocaleString('en-US')+' people already on the list.';});
+  }).catch(function(){});
   /* Older builds kept typed emails in localStorage ('waitlist'). Remove them: we never keep the address. */
   try{localStorage.removeItem('waitlist');}catch(err){}
   /* Someone who already signed up on this browser sees the confirmation, not the form again. */
-  try{if(localStorage.getItem(WL_DONE)==='1'){wlForm.style.display='none';wlSay(WL_OK,false);}}catch(err){}
+  try{if(localStorage.getItem(WL_DONE)==='1'){wlForm.style.display='none';wlSay(WL_OK,false);$('.fake').style.display='none';heroMsg.className='ok';heroMsg.textContent=WL_OK;}}catch(err){}
   /* The plan buttons all point at #waitlist; remember which card the visitor came from. */
   $$('[data-plan] .btn').forEach(function(btn){btn.addEventListener('click',function(){wlPlan.value=btn.closest('[data-plan]').dataset.plan;});});
-  /* the hero's email pill is a shortcut to the one real form */
-  $$('.fake a').forEach(function(a){a.addEventListener('click',function(){setTimeout(function(){wlEmail.focus({preventScroll:true});},700);});});
 
   wlForm.addEventListener('submit',function(e){
     e.preventDefault();

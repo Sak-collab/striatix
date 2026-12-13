@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { handleWaitlist, handleWaitlistOptions, LIMITS, MIN_FILL_MS } from '../src/handlers/waitlist';
+import { handleWaitlist, handleWaitlistCount, handleWaitlistOptions, LIMITS, MIN_FILL_MS, PUBLIC_COUNT_MIN } from '../src/handlers/waitlist';
 import { makeCtx, makeDeps, rows, signupRequest, testEnv } from './helpers';
 
 const MINUTE = 60_000;
@@ -266,5 +266,27 @@ describe('timing', () => {
     expect(again.status).toBe(200);
     expect(first.dt).toBeGreaterThanOrEqual(120);
     expect(again.dt).toBeGreaterThanOrEqual(120);
+  });
+});
+
+describe('GET /api/waitlist (public count)', () => {
+  const seed = async (n: number, unsubscribed = 0) => {
+    const env = testEnv();
+    for (let i = 0; i < n; i++)
+      await env.DB.prepare('INSERT INTO waitlist (email, unsubscribed) VALUES (?1, ?2)').bind(`c${unsubscribed}-${i}@example.com`, unsubscribed).run();
+  };
+  const count = async () => (await (await handleWaitlistCount(testEnv())).json()) as { ok: boolean; count: number | null };
+
+  it('hides the number while the list is small', async () => {
+    await seed(PUBLIC_COUNT_MIN - 1);
+    expect(await count()).toEqual({ ok: true, count: null });
+  });
+
+  it('shows subscribed signups once there are enough, and is cacheable', async () => {
+    await seed(PUBLIC_COUNT_MIN);
+    await seed(5, 1);
+    const res = await handleWaitlistCount(testEnv());
+    expect(res.headers.get('Cache-Control')).toContain('max-age=300');
+    expect(((await res.json()) as { count: number }).count).toBe(PUBLIC_COUNT_MIN);
   });
 });
