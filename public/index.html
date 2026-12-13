@@ -185,7 +185,6 @@ a{color:inherit}
 .plan-meta{text-align:center;min-height:1.2em}
 .price-foot{margin-top:clamp(26px,3.5vw,42px);display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
 .price-foot p{font-size:.78rem;color:var(--mute-ink);max-width:46rem}
-.guarantee{font:500 .7rem var(--mono)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--green)!important}
 
 .join{position:relative;padding:clamp(120px,14vw,200px) 0;overflow:hidden;text-align:center;background:radial-gradient(80% 70% at 50% 110%,rgba(31,93,69,.55),transparent 70%),var(--bg)}
 .join .big{margin:18px auto 26px;max-width:14ch}
@@ -333,6 +332,37 @@ svg.ico{color:var(--mint);overflow:visible;stroke-linecap:round;stroke-linejoin:
 .loader .lw{display:inline-flex;align-items:center;gap:11px;font-weight:300!important;letter-spacing:.34em!important}
 .loader .lw svg{width:30px;height:25px;--sw:3.3}
 
+/* ===== FINISH: the layer that makes it feel expensive ===== */
+/* film grain over everything, like the renders */
+body::after{content:"";position:fixed;inset:-50%;z-index:95;pointer-events:none;opacity:.06;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+/* mint accents shimmer like light catching powder */
+.big em[style*="--mint"],.cap h2 em,.lab-done h3 span{position:relative}
+.big em[style*="--mint"]::after,.cap h2 em::after,.lab-done h3 span::after{content:"";position:absolute;inset:-.08em -.04em;pointer-events:none;mix-blend-mode:color-dodge;background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.42) 50%,transparent 62%) no-repeat;background-size:260% 100%;animation:shim 5.5s ease-in-out infinite}
+@keyframes shim{0%{background-position:100% 0}60%,100%{background-position:-60% 0}}
+/* the brains breathe */
+.wordmark .st svg,.foot-mark .st svg{filter:drop-shadow(0 0 14px rgba(166,235,192,.55));animation:breathe 3.6s ease-in-out infinite}
+.wordmark .st:last-of-type svg,.foot-mark .st:last-of-type svg{animation-delay:-1.8s}
+@keyframes breathe{50%{filter:drop-shadow(0 0 2px rgba(166,235,192,.15));opacity:.75}}
+.brand svg{transition:transform .6s var(--ease)}.brand:hover svg{transform:rotate(-10deg) scale(1.12)}
+/* buttons: a light sweep */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn:hover::after{transform:translateX(120%)}
+/* cursor light on the dark pages */
+.glow{position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(closest-side,rgba(166,235,192,.11),transparent);mix-blend-mode:screen;opacity:0;transition:opacity .6s;will-change:transform}
+.glow.on{opacity:1}
+/* scroll progress, a mint hairline under the nav */
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--green),var(--mint));transform-origin:0 50%;transform:scaleX(var(--sp,0));opacity:.9}
+/* light sections arrive as a card that opens to full width */
+@supports (animation-timeline:view()){
+  #inside,#pricing{animation:open linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+  @keyframes open{from{clip-path:inset(0 4vw round 56px 56px 0 0)}to{clip-path:inset(0 0 round 0)}}
+}
+@media (prefers-reduced-motion:reduce){body::after,.big em::after,.cap h2 em::after,.lab-done h3 span::after,.wordmark .st svg,.foot-mark .st svg{animation:none!important}.glow{display:none}#inside,#pricing{animation:none!important}}
+
 /* PRICE: a slot-machine roll */
 .stat{padding:clamp(90px,12vw,170px) 0;background:var(--bg2);text-align:center;overflow:hidden;position:relative}
 .stat::before{content:"";position:absolute;left:50%;top:50%;width:70vw;height:70vw;margin:-35vw;border-radius:50%;background:radial-gradient(circle,rgba(166,235,192,.13),transparent 62%);pointer-events:none}
@@ -390,6 +420,7 @@ footer{overflow:hidden}
 </style>
 </head>
 <body>
+<div class="glow" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="brain" viewBox="0 0 120 100"><path class="b-fill" d="M58.3 46.9Q59.5 50.0 59.8 53.3Q60.0 56.7 58.8 59.6Q57.7 62.4 56.3 64.8Q54.9 67.2 54.3 69.9Q53.6 72.6 53.1 75.7Q52.5 78.8 51.3 81.4Q50.1 83.9 48.4 85.7Q46.6 87.5 44.8 89.2Q43.0 90.9 41.0 92.4Q39.0 93.8 36.7 93.8Q34.4 93.8 32.2 92.7Q30.0 91.6 28.0 91.1Q25.9 90.7 23.6 91.4Q21.4 92.1 19.0 92.3Q16.5 92.4 14.7 90.6Q12.8 88.9 11.5 86.1Q10.3 83.3 9.1 80.7Q7.9 78.2 6.7 75.8Q5.5 73.5 4.8 70.7Q4.1 67.9 3.7 64.9Q3.4 61.9 2.7 59.1Q2.1 56.2 1.3 53.1Q0.5 50.0 0.7 46.7Q0.9 43.3 2.3 40.4Q3.8 37.6 5.4 35.2Q7.1 32.8 7.9 30.1Q8.8 27.4 9.5 24.3Q10.2 21.2 11.5 18.6Q12.7 16.1 14.3 14.3Q15.9 12.5 17.6 10.8Q19.2 9.1 20.9 7.6Q22.6 6.2 24.5 6.2Q26.4 6.2 28.2 7.3Q30.0 8.4 31.7 8.9Q33.4 9.3 35.2 8.6Q37.1 7.9 39.2 7.7Q41.2 7.6 42.9 9.4Q44.6 11.1 45.8 13.9Q47.0 16.7 48.2 19.3Q49.4 21.8 50.7 24.2Q52.0 26.5 52.9 29.3Q53.9 32.1 54.5 35.1Q55.1 38.1 56.1 40.9Q57.1 43.8 58.3 46.9Z"/><path class="b-fill" d="M61.7 46.9Q60.5 50.0 60.2 53.3Q60.0 56.7 61.2 59.6Q62.3 62.4 63.7 64.8Q65.1 67.2 65.7 69.9Q66.4 72.6 66.9 75.7Q67.5 78.8 68.7 81.4Q69.9 83.9 71.6 85.7Q73.4 87.5 75.2 89.2Q77.0 90.9 79.0 92.4Q81.0 93.8 83.3 93.8Q85.6 93.8 87.8 92.7Q90.0 91.6 92.0 91.1Q94.1 90.7 96.4 91.4Q98.6 92.1 101.0 92.3Q103.5 92.4 105.3 90.6Q107.2 88.9 108.5 86.1Q109.7 83.3 110.9 80.7Q112.1 78.2 113.3 75.8Q114.5 73.5 115.2 70.7Q115.9 67.9 116.3 64.9Q116.6 61.9 117.3 59.1Q117.9 56.2 118.7 53.1Q119.5 50.0 119.3 46.7Q119.1 43.3 117.7 40.4Q116.2 37.6 114.6 35.2Q112.9 32.8 112.1 30.1Q111.2 27.4 110.5 24.3Q109.8 21.2 108.5 18.6Q107.3 16.1 105.7 14.3Q104.1 12.5 102.4 10.8Q100.8 9.1 99.1 7.6Q97.4 6.2 95.5 6.2Q93.6 6.2 91.8 7.3Q90.0 8.4 88.3 8.9Q86.6 9.3 84.8 8.6Q82.9 7.9 80.8 7.7Q78.8 7.6 77.1 9.4Q75.4 11.1 74.2 13.9Q73.0 16.7 71.8 19.3Q70.6 21.8 69.3 24.2Q68.0 26.5 67.1 29.3Q66.1 32.1 65.5 35.1Q64.9 38.1 63.9 40.9Q62.9 43.8 61.7 46.9Z"/><path class="b-fold" d="M55.2 50.0L53.9 55.2L54.1 60.6M50.1 74.9L46.7 77.1L44.0 80.1L42.5 86.9L38.8 88.8L34.5 86.8L30.9 85.7L27.5 83.8L23.7 86.0L18.9 89.6L16.3 84.4L14.9 78.1L11.7 76.0L9.2 72.4L7.7 67.8L6.7 62.9L7.9 57.2L6.5 52.6L2.8 47.0L5.0 41.5L9.5 37.8L11.3 33.6M15.0 17.2L19.0 17.1L22.2 16.6L24.5 11.8L27.7 11.8L30.7 14.0L33.7 13.8L36.4 15.5M46.4 26.9L48.8 30.5L49.9 35.5L51.8 39.9L55.3 44.3L55.2 50.0M49.9 50.0L50.3 55.1L47.4 58.9L47.5 63.8L46.8 68.7L44.3 71.8M36.5 82.0L32.6 81.2L29.2 77.7L26.0 77.7L22.6 77.9L18.1 79.9L16.4 74.3M12.8 61.1L10.0 57.6L10.0 52.5L9.8 47.4L11.9 42.8L14.3 39.0L14.2 33.4L16.5 29.9L18.6 26.3M26.1 17.0L29.3 21.2L31.9 22.2L34.6 22.6L38.1 20.6L41.2 22.1L42.0 28.8L44.1 32.2L45.1 37.0L47.6 40.5L49.7 44.9L49.9 50.0M45.4 50.0L44.5 54.2L44.0 58.2L42.9 61.9L40.9 64.6L39.7 68.6L37.3 71.1L34.8 74.0L31.3 70.7L28.6 71.3M20.6 68.1M15.9 54.1L14.6 50.0L14.4 45.3L17.9 42.3L19.4 39.1L19.3 33.5L21.8 31.5L24.0 29.3L26.5 28.4L28.7 25.9L31.1 29.1M38.5 30.7L40.0 34.6L40.6 39.1L43.3 41.6L43.9 45.8L45.4 50.0M41.3 50.0L39.9 53.5L38.9 56.5L38.5 60.0L36.8 62.5L34.8 64.3L32.6 66.1L30.0 65.5M24.8 65.7L22.9 63.0L22.5 58.9L20.1 57.1L20.2 53.5L20.0 50.0M22.9 40.5L24.0 37.3L25.9 35.2L27.9 34.3M32.1 34.2L34.1 35.4L35.7 37.9L37.9 39.5L38.0 43.7L39.2 46.6L41.3 50.0M36.1 50.0M34.7 57.3L33.0 58.3L31.3 59.1L29.6 58.5L27.8 58.9L26.0 58.3M24.3 53.7M25.3 46.6L25.9 44.3L26.6 41.8L28.3 41.5L29.6 40.9L31.0 41.6L32.8 40.7L33.6 43.5L34.5 45.4L35.6 47.5L36.1 50.0"/><path class="b-fold" d="M64.8 55.5L66.7 60.2L68.7 64.3L69.8 68.8L69.7 75.1L71.6 79.9L75.9 80.3L79.1 82.3L81.2 88.9L85.0 90.7L89.1 85.4L92.4 83.2L96.2 85.7L100.4 87.1L104.2 85.5L106.8 81.4L107.7 75.2L108.9 70.4M113.0 52.5L115.3 47.2L114.9 41.5L111.5 37.3L109.2 33.2L107.6 28.7L105.4 24.9M102.0 14.1L98.6 13.2L95.0 15.0L92.2 13.8L89.3 12.8L86.4 13.9L83.2 13.9L79.9 14.2L77.5 18.3L75.4 22.4L72.0 24.7L70.2 29.5L70.8 36.0M68.8 50.0L71.0 54.8L71.7 59.3L73.5 63.0L73.3 68.6L74.6 73.6L78.5 74.2L80.9 77.6L84.2 78.6L87.4 81.1L90.8 80.0M107.0 56.4L109.7 52.5L110.6 47.4L109.6 42.2L107.0 38.2L103.7 35.6L103.3 30.1L101.1 26.9L99.3 22.3L96.8 18.9L93.5 20.3L90.7 21.1L88.2 23.9L85.0 20.3L81.6 19.3L79.4 23.8L77.6 28.1L76.9 33.6L73.9 36.1L72.5 40.5L70.8 45.0L68.8 50.0M73.6 50.0L74.6 54.4L77.0 57.7L77.9 61.1M83.2 69.6L85.4 73.3L88.5 73.0L91.4 71.4L94.0 70.1L97.9 73.0M104.6 58.6L104.3 54.1L105.1 50.0L104.2 45.8L103.3 41.6L101.2 38.5L99.6 35.2L98.2 31.4L96.2 28.4L93.8 26.9L91.1 29.2L88.8 28.0L86.4 27.8M78.4 38.1L77.4 42.0L77.1 46.1L73.6 50.0M81.0 56.5L81.5 60.0L83.3 62.2L85.2 64.3L87.3 67.0L90.0 63.9M96.9 62.5L97.8 59.2L100.0 57.3L99.2 53.2L100.5 50.0L100.3 46.2L98.0 43.7L97.1 40.6L96.1 36.9L94.1 35.2L91.9 35.2L90.0 33.9L88.1 35.5L85.8 35.0L84.1 37.4L82.4 39.8L82.2 43.8L80.2 46.4M83.5 50.0L84.4 52.4L85.0 54.5L85.4 57.3L87.2 57.7L88.6 59.8L90.4 58.6L92.1 58.4L94.1 58.5L94.5 55.4L95.4 53.6L96.2 51.3M94.2 44.2L93.1 42.6L91.9 40.7L90.3 41.2L89.0 41.3L87.4 41.4M84.9 47.7L83.5 50.0"/></symbol></defs></svg>
 <a class="skip" href="#inside">Skip to content</a>
 <div class="loader" id="loader" aria-hidden="true"><span class="lw"><svg class="ico" viewBox="0 0 120 100" aria-hidden="true"><use href="#brain" width="120" height="100"/></svg>STRIATIX</span><span class="lc" id="lc">0</span><i class="lb"></i></div>
@@ -570,13 +601,12 @@ footer{overflow:hidden}
         <div class="plan-price"><span class="cur">$</span><span class="amt" data-sub="27" data-once="27">27</span><span class="per">/ tub</span></div>
         <p class="plan-sub" data-sub="15 servings - half size" data-once="15 servings, billed once">15 servings - half size</p>
         <hr>
-        <ul class="plan-list"><li>15 servings, half the tub</li><li>Same formula, same doses</li><li>Upgrade credit toward a full tub</li><li>Free shipping</li><li>If you do not feel it, refunded</li></ul>
+        <ul class="plan-list"><li>15 servings, half the tub</li><li>Same formula, same doses</li><li>Upgrade credit toward a full tub</li><li>Free shipping</li></ul>
         <a class="btn" href="#waitlist">Try a half tub</a>
         <p class="plan-meta" data-sub="$27 once, then upgrade any time" data-once="$27, one-time charge">$27 once, then upgrade any time</p>
       </article>
     </div>
     <div class="price-foot">
-      <p class="guarantee">60-day money-back guarantee</p>
       <p>Launch pricing shown. Subscribe options bill monthly until you cancel. These statements have not been evaluated by the Food and Drug Administration. Not intended to diagnose, treat, cure or prevent any disease.</p>
     </div>
   </div>
@@ -585,7 +615,7 @@ footer{overflow:hidden}
 <section class="sec" id="faq" aria-label="Questions">
   <div class="wrap faq-grid">
     <div class="sec-head"><p class="lbl rv">Questions</p><h2 class="big rv">Asked<br><em style="color:var(--mint)">and answered.</em></h2><p class="lead rv">Still unsure? Email <a href="mailto:striatixsupps@gmail.com" style="color:var(--cream)">striatixsupps@gmail.com</a>.</p></div>
-    <div class="faq"><details class="qa rv"><summary>What does it actually do?<i aria-hidden="true"></i></summary><p>It's a drink powder with seven actives at full dose. 150 mg caffeine with 200 mg L-Theanine for alertness and calm, even focus, plus L-Tyrosine, Lion's Mane, HydroCurc, magnesium and B vitamins that support focus, memory and brain energy.</p></details><details class="qa rv"><summary>How much caffeine is in it?<i aria-hidden="true"></i></summary><p>150 mg per serving. Not recommended for children or anyone sensitive to caffeine.</p></details><details class="qa rv"><summary>How do I take it?<i aria-hidden="true"></i></summary><p>One level scoop in 12 oz of water. Shake for about 30 seconds. One serving a day; a tub is 30 servings.</p></details><details class="qa rv"><summary>What does it cost?<i aria-hidden="true"></i></summary><p>$50 a tub, which is $1.67 a serving. Subscribe for $42.50 a tub ($1.42 a serving, free shipping), or try a half tub for $27 first.</p></details><details class="qa rv"><summary>Can I skip or cancel the subscription?<i aria-hidden="true"></i></summary><p>Yes. Skip, pause or cancel any time.</p></details><details class="qa rv"><summary>What if it isn't for me?<i aria-hidden="true"></i></summary><p>There's a 60-day money-back guarantee.</p></details><details class="qa rv"><summary>Is there a proprietary blend?<i aria-hidden="true"></i></summary><p>No. Every milligram of every active is printed on the tub.</p></details><details class="qa rv"><summary>Who shouldn't take it?<i aria-hidden="true"></i></summary><p>Talk to a healthcare professional first if you're pregnant, nursing or on medication. These statements have not been evaluated by the FDA; Striatix is not intended to diagnose, treat, cure or prevent any disease.</p></details><details class="qa rv"><summary>When does it ship, and what happens when I join?<i aria-hidden="true"></i></summary><p>Striatix is launching soon. Join the waitlist and you get one email when the first tubs are ready. No payment now, and you can unsubscribe any time.</p></details></div>
+    <div class="faq"><details class="qa rv"><summary>What does it actually do?<i aria-hidden="true"></i></summary><p>It's a drink powder with seven actives at full dose. 150 mg caffeine with 200 mg L-Theanine for alertness and calm, even focus, plus L-Tyrosine, Lion's Mane, HydroCurc, magnesium and B vitamins that support focus, memory and brain energy.</p></details><details class="qa rv"><summary>How much caffeine is in it?<i aria-hidden="true"></i></summary><p>150 mg per serving. Not recommended for children or anyone sensitive to caffeine.</p></details><details class="qa rv"><summary>How do I take it?<i aria-hidden="true"></i></summary><p>One level scoop in 12 oz of water. Shake for about 30 seconds. One serving a day; a tub is 30 servings.</p></details><details class="qa rv"><summary>What does it cost?<i aria-hidden="true"></i></summary><p>$50 a tub, which is $1.67 a serving. Subscribe for $42.50 a tub ($1.42 a serving, free shipping), or try a half tub for $27 first.</p></details><details class="qa rv"><summary>Can I skip or cancel the subscription?<i aria-hidden="true"></i></summary><p>Yes. Skip, pause or cancel any time.</p></details><details class="qa rv"><summary>Is there a proprietary blend?<i aria-hidden="true"></i></summary><p>No. Every milligram of every active is printed on the tub.</p></details><details class="qa rv"><summary>Who shouldn't take it?<i aria-hidden="true"></i></summary><p>Talk to a healthcare professional first if you're pregnant, nursing or on medication. These statements have not been evaluated by the FDA; Striatix is not intended to diagnose, treat, cure or prevent any disease.</p></details><details class="qa rv"><summary>When does it ship, and what happens when I join?<i aria-hidden="true"></i></summary><p>Striatix is launching soon. Join the waitlist and you get one email when the first tubs are ready. No payment now, and you can unsubscribe any time.</p></details></div>
   </div>
 </section>
 
@@ -977,6 +1007,17 @@ footer{overflow:hidden}
       if(mode==='shake'&&T>.05) hgt.fill(0);
     }
     requestAnimationFrame(loop);
+  })();
+
+  /* cursor light + nav progress */
+  (function(){
+    var g=$('.glow'), nav=$('.nav'), fine=matchMedia('(pointer:fine)').matches&&!reduce, mx=-999,my=-999,gx=-999,gy=-999;
+    if(fine){addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;g.classList.add('on');},{passive:true});
+      document.addEventListener('pointerleave',function(){g.classList.remove('on');});}
+    (function tick(){requestAnimationFrame(tick);
+      var h=document.documentElement.scrollHeight-innerHeight; nav.style.setProperty('--sp',h>0?(scrollY/h).toFixed(4):0);
+      if(fine){gx+=(mx-gx)*.12;gy+=(my-gy)*.12;g.style.transform='translate3d('+gx.toFixed(1)+'px,'+gy.toFixed(1)+'px,0)';}
+    })();
   })();
 
   /* desktop wheel: inertial smooth scroll (keyboard, touch and anchors stay native) */
