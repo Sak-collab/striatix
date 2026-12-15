@@ -423,6 +423,20 @@ body::after{content:"";position:fixed;inset:-50%;z-index:95;pointer-events:none;
 .soon{display:inline-block;white-space:nowrap;margin-left:6px;padding:3px 8px;border-radius:999px;font:500 .62rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;vertical-align:2px;color:var(--green);background:rgba(31,93,69,.1);border:1px solid rgba(31,93,69,.25)}
 .plan.feat .soon{color:var(--mint);background:rgba(166,235,192,.1);border-color:rgba(166,235,192,.3)}
 /* PRICE: a slot-machine roll */
+/* spin: a real 360 render of the tub; drag to turn it, actives orbit in 3D around it */
+.spin{position:relative;padding:clamp(80px,10vw,140px) 0;background:radial-gradient(60% 55% at 50% 55%,rgba(166,235,192,.10),transparent 70%),var(--bg);overflow:hidden}
+.spin-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(20px,4vw,60px);align-items:center}
+.spin-stage{position:relative;aspect-ratio:4/5;perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.spin-stage.grab{cursor:grabbing}
+.spin-world{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-8deg)}
+.spin-stage canvas{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(0)}
+.spin-ring{position:absolute;left:50%;top:52%;width:86%;aspect-ratio:1;margin:-43% 0 0 -43%;border-radius:50%;border:1px solid rgba(166,235,192,.22);transform:rotateX(78deg);pointer-events:none}
+.orb{position:absolute;left:50%;top:50%;padding:8px 14px;border-radius:999px;background:rgba(14,22,18,.72);border:1px solid rgba(166,235,192,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 .86rem/1 var(--sans);color:var(--cream);white-space:nowrap;will-change:transform,opacity;pointer-events:none}
+.orb b{color:var(--mint);font-weight:500;margin-left:6px;font-family:var(--mono);font-size:.78rem}
+.spin-hint{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);font:500 .7rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);transition:opacity .5s}
+.spin-stage.used .spin-hint{opacity:0}
+.spin-copy .big em{color:var(--mint);font-style:normal}
+@media (max-width:860px){.spin-grid{grid-template-columns:1fr}.spin-stage{max-width:460px;margin:0 auto;width:100%}.orb{font-size:.74rem;padding:6px 10px}}
 .stat{padding:clamp(90px,12vw,170px) 0;background:var(--bg2);text-align:center;overflow:hidden;position:relative}
 .stat::before{content:"";position:absolute;left:50%;top:50%;width:70vw;height:70vw;margin:-35vw;border-radius:50%;background:radial-gradient(circle,rgba(166,235,192,.13),transparent 62%);pointer-events:none}
 .odo{position:relative;display:inline-flex;align-items:flex-start;font:600 clamp(6rem,26vw,22rem)/.86 var(--display);letter-spacing:-.065em;color:var(--mint);font-variant-numeric:tabular-nums}
@@ -608,6 +622,20 @@ footer{overflow:hidden}
     <div class="odo" aria-hidden="true">$<span><span class="col" style="--k:0"><span data-d="21"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i></span></span></span>.<span class="col" style="--k:1"><span data-d="26"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></span></span><span class="col" style="--k:2"><span data-d="27"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></span></span></div>
     <p class="lbl" style="margin-top:6px">a serving</p>
     <div class="sub rv"><span>30 servings · <b>$50</b> a tub</span><span>Subscribe · <b>$1.42</b> a serving</span><span>Every dose on the label</span></div>
+  </div>
+</section>
+
+<section class="spin" id="spin" aria-label="The tub, in 3D">
+  <div class="wrap spin-grid">
+    <div class="spin-copy">
+      <p class="lbl rv">Turn it around</p>
+      <h2 class="big rv" style="margin-top:18px">Nothing to hide.<br><em>Spin it.</em></h2>
+      <p class="rv" style="color:var(--mute);max-width:30rem;margin-top:18px">Drag the tub. Seven actives, every dose printed on the label, one scoop a day.</p>
+    </div>
+    <div class="spin-stage" id="spinS" role="img" aria-label="The Striatix tub, turning, with its seven actives orbiting it">
+      <div class="spin-world"><div class="spin-ring"></div><canvas id="spinC"></canvas></div>
+      <p class="spin-hint" aria-hidden="true">Drag to spin</p>
+    </div>
   </div>
 </section>
 
@@ -884,6 +912,41 @@ footer{overflow:hidden}
   sizeReel(); addEventListener('resize',sizeReel); addEventListener('load',sizeReel);
   var odo=$('.odo'), odoDone=false, joinS=$('#waitlist'), joinBg=$('.join-bg');
   var rows=$$('.marq .row'), mx=[0,0], lastY=scrollY, vel=0;
+  // spin: 72-frame turntable on a canvas; drag with inertia, idles into a slow auto-turn; actives orbit in true 3D
+  (function(){
+    var st=$('#spinS'); if(!st) return;
+    var world=$('.spin-world',st), cv=$('#spinC'), ctx=cv.getContext('2d'), N=72, imgs=[], loaded=false, vis=false;
+    var acts=[['Caffeine','150 mg'],['L-Theanine','200 mg'],['L-Tyrosine','750 mg'],["Lion's Mane",'750 mg'],['HydroCurc','250 mg'],['Magnesium','150 mg'],['B-Complex','15 mg']];
+    var orbs=acts.map(function(a,i){var e=document.createElement('span'); e.className='orb'; e.innerHTML=a[0]+'<b>'+a[1]+'</b>'; world.appendChild(e); return {e:e,a:i/acts.length*Math.PI*2,y:(i%3-1)*.17};});
+    var ang=0, v=reduce?0:.35, drag=false, lx=0, lt=0, shown=-1, last=0;
+    function load(){ if(loaded) return; loaded=true; for(var i=0;i<N;i++){var im=new Image(); im.decoding='async'; im.src='/film/spin/'+('00'+(i+1)).slice(-3)+'.webp'; if(i===0) im.onload=function(){shown=-1;}; imgs.push(im);} }
+    function size(){var d=Math.min(2,devicePixelRatio||1); cv.width=cv.clientWidth*d; cv.height=cv.clientHeight*d; shown=-1;}
+    function draw(){
+      var f=((Math.round(-ang/(Math.PI*2)*N)%N)+N)%N, im=imgs[f];
+      if(f!==shown&&im&&im.complete&&im.naturalWidth){ctx.clearRect(0,0,cv.width,cv.height); var k=.2, sw=im.naturalWidth*(1-k), sh=im.naturalHeight*(1-k); ctx.drawImage(im,im.naturalWidth*k/2,im.naturalHeight*k*.62,sw,sh,0,0,cv.width,cv.height); shown=f;}
+      var W=st.clientWidth, H=st.clientHeight, R=W*(W<500?.3:.43);
+      orbs.forEach(function(o){var t=o.a+ang, x=Math.sin(t)*R, z=Math.cos(t)*R, y=H*(o.y+.04)+Math.sin(t*2+o.a)*6;
+        o.e.style.transform='translate(-50%,-50%) translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,'+z.toFixed(1)+'px)';
+        o.e.style.opacity=(.35+.65*(z/R+1)/2).toFixed(2);});
+    }
+    function frame(t){ var dt=Math.min(.05,(t-last)/1000||0); last=t;
+      if(!drag){ ang+=v*dt; var idle=reduce?0:.35; v+=(idle-v)*(1-Math.exp(-dt*1.6)); }
+      draw(); if(vis) requestAnimationFrame(frame); }
+    st.addEventListener('pointerdown',function(e){drag=true; lx=e.clientX; lt=performance.now(); v=0; st.classList.add('grab','used'); st.setPointerCapture(e.pointerId);});
+    st.addEventListener('pointermove',function(e){ if(!drag) return; var now=performance.now(), dx=e.clientX-lx, da=dx/st.clientWidth*Math.PI*1.6;
+      ang+=da; v=da/Math.max(.008,(now-lt)/1000); lx=e.clientX; lt=now; if(reduce) draw(); });
+    function up(){drag=false; st.classList.remove('grab'); v=Math.max(-12,Math.min(12,v));}
+    st.addEventListener('pointerup',up); st.addEventListener('pointercancel',up);
+    st.tabIndex=0; st.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ ang+=(e.key==='ArrowLeft'?-1:1)*Math.PI/12; st.classList.add('used'); draw(); e.preventDefault(); }});
+    new IntersectionObserver(function(es){ var was=vis; vis=es[0].isIntersecting; if(vis){load(); size(); if(!was){last=performance.now(); requestAnimationFrame(frame);}} },{rootMargin:'400px 0px'}).observe(st);
+    addEventListener('resize',function(){ if(loaded) size(); });
+  })();
+  // 3D tilt for the plan and moment cards, same feel as the who-it's-for cards
+  if(!reduce&&matchMedia('(pointer: fine)').matches) $$('.plan, .mo-card').forEach(function(c){
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.transform='perspective(1000px) rotateX('+((.5-y)*5).toFixed(2)+'deg) rotateY('+((x-.5)*7).toFixed(2)+'deg) translateZ(0)';});
+    c.addEventListener('pointerleave',function(){c.style.transform='';});
+  });
   if(!reduce&&matchMedia('(pointer: fine)').matches) $$('#who .card').forEach(function(c){
     c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       c.style.setProperty('--mx',(x*100).toFixed(1)+'%'); c.style.setProperty('--my',(y*100).toFixed(1)+'%');
