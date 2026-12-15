@@ -876,7 +876,7 @@ footer{overflow:hidden}
     var acts=[['Caffeine','150 mg'],['L-Theanine','200 mg'],['L-Tyrosine','750 mg'],["Lion's Mane",'750 mg'],['HydroCurc','250 mg'],['Magnesium','150 mg'],['B-Complex','15 mg']];
     var orbs=acts.map(function(a,i){var e=document.createElement('span'); e.className='orb'; e.innerHTML=a[0]+'<b>'+a[1]+'</b>'; world.appendChild(e); return {e:e,a:i/acts.length*Math.PI*2,y:(i%3-1)*.17};});
     var ang=0, v=reduce?0:.35, drag=false, lx=0, lt=0, shown=-1, last=0, sy=scrollY;
-    function load(){ if(loaded) return; loaded=true; for(var i=0;i<N;i++){var im=new Image(); im.decoding='async'; im.src='/film/spin/'+('00'+(i+1)).slice(-3)+'.webp'; if(i===0) im.onload=function(){shown=-1;}; imgs.push(im);} }
+    function load(){ if(loaded) return; loaded=true; for(var i=0;i<N;i++){var im=new Image(); im.decoding='async'; im.src='/film/spin/'+('00'+(i+1)).slice(-3)+'.webp'; im.onload=function(){shown=-1; draw();}; imgs.push(im);} }
     function size(){var d=Math.min(2,devicePixelRatio||1); cv.width=cv.clientWidth*d; cv.height=cv.clientHeight*d; shown=-1;}
     function draw(){
       var f=((Math.round(-ang/(Math.PI*2)*N)%N)+N)%N, im=imgs[f];
@@ -903,14 +903,15 @@ footer{overflow:hidden}
   (function(){
     var sec=$('#layers'); if(!sec) return;
     var cv=$('#xplC'), ctx=cv.getContext('2d'), tags=$$('.xpl-tag',sec), N=60, imgs=[], loaded=false, shown=-1, vis=false;
-    function load(){ if(loaded) return; loaded=true; for(var i=0;i<N;i++){var im=new Image(); im.decoding='async'; im.src='/film/explode/'+('00'+(i+1)).slice(-3)+'.webp'; im.onload=function(){shown=-1;}; imgs.push(im);} }
+    function load(){ if(loaded) return; loaded=true; for(var i=0;i<N;i++){var im=new Image(); im.decoding='async'; im.src='/film/explode/'+('00'+(i+1)).slice(-3)+'.webp'; im.onload=function(){shown=-1; draw();}; imgs.push(im);} }
     function size(){var d=Math.min(2,devicePixelRatio||1); cv.width=cv.clientWidth*d; cv.height=cv.clientHeight*d; shown=-1;}
-    function tick(){
+    function draw(){ // also called on image load and scroll, so it never waits on a paused animation loop
       var p=prog(sec), f=Math.round(clamp(p/.8)*(N-1)), im=imgs[f];
       if(f!==shown&&im&&im.complete&&im.naturalWidth){ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(im,0,0,cv.width,cv.height); shown=f;}
       tags.forEach(function(t,k){t.classList.toggle('on',f>=46+2*k-1);}); // layer k settles at frame 46+2k
-      if(vis) requestAnimationFrame(tick);
     }
+    function tick(){ draw(); if(vis) requestAnimationFrame(tick); }
+    addEventListener('scroll',function(){ if(vis) draw(); },{passive:true});
     new IntersectionObserver(function(es){var was=vis; vis=es[0].isIntersecting; if(vis){load(); size(); if(!was) requestAnimationFrame(tick);}},{rootMargin:'300px 0px'}).observe(sec);
     addEventListener('resize',function(){ if(loaded) size(); });
     if(!reduce&&matchMedia('(pointer: fine)').matches){ var st=$('.xpl-stage',sec);
