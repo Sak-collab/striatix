@@ -398,6 +398,18 @@ body::after{content:"";position:fixed;inset:-50%;z-index:95;pointer-events:none;
 .spin-stage.used .spin-hint{opacity:0}
 .spin-copy .big em{color:var(--mint);font-style:normal}
 @media (max-width:860px){.spin-grid{grid-template-columns:1fr}.spin-stage{max-width:460px;margin:0 auto;width:100%}.orb{font-size:.74rem;padding:6px 10px}}
+/* explode: scroll pulls the tub apart into its seven layers (rendered in Blender), each one labelled */
+.xpl{position:relative;height:320vh;background:radial-gradient(50% 45% at 62% 50%,rgba(166,235,192,.09),transparent 70%),var(--bg)}
+.xpl-pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:clamp(16px,4vw,60px);padding:0 var(--gut);max-width:1320px;margin:0 auto}
+.xpl-stage{position:relative;height:min(88vh,860px);aspect-ratio:18/25;justify-self:center;perspective:1000px}
+.xpl-stage canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform .25s linear}
+.xpl-tag{position:absolute;left:62%;display:flex;align-items:center;gap:10px;font:500 .9rem/1 var(--sans);color:var(--cream);white-space:nowrap;opacity:0;transform:translate3d(-14px,-50%,-80px) rotateY(-35deg);transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.xpl-tag::before{content:"";width:clamp(18px,4vw,56px);height:1px;background:rgba(166,235,192,.55)}
+.xpl-tag b{font:500 .78rem/1 var(--mono);color:var(--mint);font-weight:500}
+.xpl-tag.on{opacity:1;transform:translate3d(0,-50%,0) rotateY(0)}
+.xpl-copy .big em{color:var(--mint);font-style:normal}
+.xpl-copy p{color:var(--mute);max-width:28rem;margin-top:18px}
+@media (max-width:860px){.xpl-pin{grid-template-columns:1fr;align-content:center;gap:4px}.xpl-copy{text-align:left}.xpl-stage{height:62vh}.xpl-tag{font-size:.72rem;gap:6px}.xpl-tag b{font-size:.66rem}}
 .stat{padding:clamp(90px,12vw,170px) 0;background:var(--bg2);text-align:center;overflow:hidden;position:relative}
 .stat::before{content:"";position:absolute;left:50%;top:50%;width:70vw;height:70vw;margin:-35vw;border-radius:50%;background:radial-gradient(circle,rgba(166,235,192,.13),transparent 62%);pointer-events:none}
 .odo{position:relative;display:inline-flex;align-items:flex-start;font:600 clamp(6rem,26vw,22rem)/.86 var(--display);letter-spacing:-.065em;color:var(--mint);font-variant-numeric:tabular-nums}
@@ -575,6 +587,17 @@ footer{overflow:hidden}
   </div>
 </section>
 
+
+<section class="xpl" id="layers" aria-label="The tub, pulled apart into seven actives">
+  <div class="xpl-pin">
+    <div class="xpl-copy">
+      <p class="lbl">Pull it apart</p>
+      <h2 class="big" style="margin-top:18px">Seven actives.<br><em>Pulled apart.</em></h2>
+      <p>Scroll to take the tub apart. Every active, every dose, the same numbers printed on the label.</p>
+    </div>
+    <div class="xpl-stage"><canvas id="xplC" aria-hidden="true"></canvas><span class="xpl-tag" style="top:23.4%">Caffeine <b>150 mg</b></span><span class="xpl-tag" style="top:28.3%">L-Theanine <b>200 mg</b></span><span class="xpl-tag" style="top:33.2%">L-Tyrosine <b>750 mg</b></span><span class="xpl-tag" style="top:38.0%">Lion's Mane <b>750 mg</b></span><span class="xpl-tag" style="top:42.8%">HydroCurc <b>250 mg</b></span><span class="xpl-tag" style="top:47.6%">Magnesium <b>150 mg</b></span><span class="xpl-tag" style="top:52.2%">B-Complex <b>15 mg</b></span></div>
+  </div>
+</section>
 
 <section class="sec" id="who">
   <div class="wrap">
@@ -876,6 +899,34 @@ footer{overflow:hidden}
     new IntersectionObserver(function(es){ var was=vis; vis=es[0].isIntersecting; if(vis){load(); size(); if(!was){last=performance.now(); requestAnimationFrame(frame);}} },{rootMargin:'400px 0px'}).observe(st);
     addEventListener('resize',function(){ if(loaded) size(); });
   })();
+  // explode: scroll scrubs the 60-frame Blender render; labels land as each layer settles; stage leans with the pointer
+  (function(){
+    var sec=$('#layers'); if(!sec) return;
+    var cv=$('#xplC'), ctx=cv.getContext('2d'), tags=$$('.xpl-tag',sec), N=60, imgs=[], loaded=false, shown=-1, vis=false;
+    function load(){ if(loaded) return; loaded=true; for(var i=0;i<N;i++){var im=new Image(); im.decoding='async'; im.src='/film/explode/'+('00'+(i+1)).slice(-3)+'.webp'; im.onload=function(){shown=-1;}; imgs.push(im);} }
+    function size(){var d=Math.min(2,devicePixelRatio||1); cv.width=cv.clientWidth*d; cv.height=cv.clientHeight*d; shown=-1;}
+    function tick(){
+      var p=prog(sec), f=Math.round(clamp(p/.8)*(N-1)), im=imgs[f];
+      if(f!==shown&&im&&im.complete&&im.naturalWidth){ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(im,0,0,cv.width,cv.height); shown=f;}
+      tags.forEach(function(t,k){t.classList.toggle('on',f>=46+2*k-1);}); // layer k settles at frame 46+2k
+      if(vis) requestAnimationFrame(tick);
+    }
+    new IntersectionObserver(function(es){var was=vis; vis=es[0].isIntersecting; if(vis){load(); size(); if(!was) requestAnimationFrame(tick);}},{rootMargin:'300px 0px'}).observe(sec);
+    addEventListener('resize',function(){ if(loaded) size(); });
+    if(!reduce&&matchMedia('(pointer: fine)').matches){ var st=$('.xpl-stage',sec);
+      sec.addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5; cv.style.transform='rotateY('+(x*14).toFixed(2)+'deg) rotateX('+(-y*8).toFixed(2)+'deg)';});
+      sec.addEventListener('pointerleave',function(){cv.style.transform='';}); }
+  })();
+  // hero wordmark and ingredient panels lean toward the pointer
+  if(!reduce&&matchMedia('(pointer: fine)').matches){
+    var wm=$('.wordmark'); if(wm){ wm.style.transition='transform .4s var(--ease)';
+      addEventListener('pointermove',function(e){ if(scrollY>innerHeight) return; var x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
+        wm.style.transform='perspective(1200px) rotateY('+(x*12).toFixed(2)+'deg) rotateX('+(-y*8).toFixed(2)+'deg)';}); }
+    $$('.panel').forEach(function(c){ var m=$('.mg',c); if(!m) return; m.style.transition='transform .35s var(--ease)'; m.style.transformOrigin='0 100%';
+      c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+        m.style.transform='perspective(700px) rotateX('+((.5-y)*18).toFixed(2)+'deg) rotateY('+((x-.5)*24).toFixed(2)+'deg)';});
+      c.addEventListener('pointerleave',function(){m.style.transform='';}); });
+  }
   // 3D tilt for the plan and moment cards, same feel as the who-it's-for cards
   if(!reduce&&matchMedia('(pointer: fine)').matches) $$('.plan, .mo-card').forEach(function(c){
     c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
