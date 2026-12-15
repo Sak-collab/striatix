@@ -326,45 +326,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:95;pointer-events:none;
 }
 @media (prefers-reduced-motion:reduce){body::after,.glint .sc,.wordmark .st svg,.foot-mark .st svg{animation:none!important}.glow{display:none}#inside,#pricing{animation:none!important}}
 
-/* MOMENTS: pick what drained you, see what's in the scoop for it */
-.moments{background:radial-gradient(70% 60% at 80% 30%,rgba(31,93,69,.35),transparent 70%),#070A08}
-.mo-head{margin-bottom:clamp(30px,5vw,60px)}
-.mo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,56px);align-items:stretch}
-.mo-tabs{display:flex;flex-direction:column;border-top:1px solid var(--hair)}
-.mo-tab{appearance:none;background:none;border:0;border-bottom:1px solid var(--hair);color:var(--mute);cursor:pointer;display:flex;align-items:baseline;gap:18px;padding:20px 4px;text-align:left;position:relative;transition:color .35s,padding .5s var(--ease)}
-.mo-n{font:400 .72rem var(--mono);letter-spacing:.1em}
-.mo-q{font:500 clamp(1.15rem,2.1vw,1.7rem)/1.15 var(--display);letter-spacing:-.03em}
-.mo-tab:hover{color:var(--cream)}
-.mo-tab[aria-selected=true]{color:var(--cream);padding-left:18px}
-.mo-tab[aria-selected=true] .mo-n{color:var(--mint)}
-.mo-bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--mint);transform-origin:0 50%;transform:scaleX(0)}
-.mo-tab[aria-selected=true] .mo-bar{transform:scaleX(var(--t,0))}
-.mo-card{position:relative;border-radius:28px;padding:clamp(26px,3.4vw,46px);background:linear-gradient(160deg,rgba(166,235,192,.09),rgba(241,236,225,.025) 45%);border:1px solid rgba(166,235,192,.18);display:flex;flex-direction:column;overflow:hidden;min-height:440px}
-.mo-card::before{content:"";position:absolute;right:-30%;top:-40%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--mc,rgba(166,235,192,.25)),transparent);transition:background .6s;pointer-events:none}
-.mo-tag{font:500 .7rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin-bottom:22px}
-.mo-h{font:600 clamp(1.9rem,3.8vw,3.4rem)/.98 var(--display);letter-spacing:-.04em;text-transform:uppercase;margin:0 0 16px;max-width:14ch}
-.mo-b{color:var(--mute);max-width:36rem;margin:0 0 26px;font-size:1.02rem}
-.mo-acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:auto}
-.mo-act{display:flex;flex-direction:column;gap:6px;min-width:130px;padding:14px 16px;border-radius:16px;background:rgba(7,10,8,.55);border:1px solid var(--hair)}
-.mo-act b{display:flex;align-items:center;gap:8px;font:500 .92rem var(--sans);color:var(--cream)}
-.mo-act b i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
-.mo-act span{font:600 1.35rem/1 var(--display);letter-spacing:-.03em;color:var(--mint)}
-.mo-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid var(--hair)}
-.mo-w{margin:0;font:500 .95rem var(--sans);color:var(--cream)}
-.mo-card .swap{animation:swapIn .55s var(--ease) both}
-.mo-card .swap:nth-child(3){animation-delay:.05s}.mo-card .swap:nth-child(4){animation-delay:.1s}
-@keyframes swapIn{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
-@media (max-width:860px){
-  .mo-grid{grid-template-columns:1fr}
-  .mo-tabs{flex-direction:row;overflow-x:auto;gap:8px;border:0;scroll-snap-type:x mandatory;margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 4px;scrollbar-width:none}
-  .mo-tabs::-webkit-scrollbar{display:none}
-  .mo-tab{flex:none;scroll-snap-align:start;border:1px solid var(--hair);border-radius:999px;padding:11px 16px!important;gap:8px;overflow:hidden}
-  .mo-q{font-size:.95rem;white-space:nowrap}
-  .mo-tab[aria-selected=true]{background:rgba(166,235,192,.1);border-color:rgba(166,235,192,.45)}
-  .mo-card{min-height:0}
-}
-@media (prefers-reduced-motion:reduce){.mo-card .swap{animation:none}}
-
 /* FEWER STEPS */
 .skip-film,.skip-reel{font:500 .7rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:999px;padding:9px 14px;transition:opacity .4s,background .3s}
 .skip-film{position:absolute;right:var(--gut);bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:6;color:var(--cream);border:1px solid rgba(241,236,225,.3);background:rgba(7,10,8,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -410,6 +371,34 @@ body::after{content:"";position:fixed;inset:-50%;z-index:95;pointer-events:none;
 .xpl-copy .big em{color:var(--mint);font-style:normal}
 .xpl-copy p{color:var(--mute);max-width:28rem;margin-top:18px}
 @media (max-width:860px){.xpl-pin{grid-template-columns:1fr;align-content:center;gap:4px}.xpl-copy{text-align:left}.xpl-stage{height:62vh}.xpl-tag{font-size:.72rem;gap:6px}.xpl-tag b{font-size:.66rem}}
+/* facts: the label as a 3D card; flip for Supplement Facts, leans with the pointer */
+.facts{padding:clamp(90px,11vw,150px) 0;background:radial-gradient(55% 50% at 65% 50%,rgba(166,235,192,.08),transparent 70%),var(--bg)}
+.facts-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.facts-copy .big em{color:var(--mint);font-style:normal}
+.facts-copy p{color:var(--mute);max-width:28rem;margin-top:18px}
+.fc-wrap{perspective:1400px;justify-self:center;width:min(100%,430px)}
+.fc{position:relative;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.fc-face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
+.fc-face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%);background-size:250% 100%;background-position:var(--gl,100%) 0;mix-blend-mode:soft-light}
+.fc-front{background:#F1ECE1;color:#14201A;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;border-top:34px solid #1F5D45;border-bottom:34px solid #1F5D45}
+.fc-front svg{width:84px;height:70px;color:#1F5D45}
+.fc-front .w{font:300 clamp(1.7rem,4vw,2.4rem)/1 var(--display);letter-spacing:.32em;margin-right:-.32em}
+.fc-front .t{font:500 .7rem/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#1F5D45}
+.fc-front .n{font:400 .72rem/1.5 var(--sans);color:#55625B;max-width:16rem}
+.fc-back{transform:rotateY(180deg);background:#FBF9F4;color:#111;padding:18px 20px;font:400 .78rem/1.25 Arial,Helvetica,sans-serif}
+.sf{border:2px solid #111;padding:8px 10px;height:100%;display:flex;flex-direction:column}
+.sf h3{font:900 1.55rem/1 Arial,Helvetica,sans-serif;letter-spacing:-.02em;margin:0 0 4px;text-transform:none}
+.sf .r{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-top:1px solid #111}
+.sf .thick{border-top:7px solid #111}.sf .mid{border-top:4px solid #111}
+.sf .r b{font-weight:700}.sf small{display:block;font-size:.66rem;line-height:1.3;margin-top:6px}
+.sf .grow{flex:1}
+.fc-hint{display:block;margin:18px auto 0;appearance:none;background:none;border:1px solid var(--hair);color:var(--cream);border-radius:999px;padding:10px 18px;font:500 .72rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.fc-hint:hover{border-color:var(--mint)}
+@media (max-width:860px){.facts-grid{grid-template-columns:1fr}.fc-wrap{width:min(100%,360px)}}
+@media (prefers-reduced-motion:reduce){.fc{transition:none}}
+/* pricing: plan contents float at different depths inside the tilting card */
+.plan{transform-style:preserve-3d}
+.plan-name{transform:translateZ(26px)}.plan-price{transform:translateZ(54px)}.plan-flag{transform:translateZ(70px)}.plan-list{transform:translateZ(18px)}
 .stat{padding:clamp(90px,12vw,170px) 0;background:var(--bg2);text-align:center;overflow:hidden;position:relative}
 .stat::before{content:"";position:absolute;left:50%;top:50%;width:70vw;height:70vw;margin:-35vw;border-radius:50%;background:radial-gradient(circle,rgba(166,235,192,.13),transparent 62%);pointer-events:none}
 .odo{position:relative;display:inline-flex;align-items:flex-start;font:600 clamp(6rem,26vw,22rem)/.86 var(--display);letter-spacing:-.065em;color:var(--mint);font-variant-numeric:tabular-nums}
@@ -469,7 +458,7 @@ footer{overflow:hidden}
 <nav class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Striatix home"><svg class="ico" viewBox="0 0 120 100" aria-hidden="true"><use href="#brain" width="120" height="100"/></svg><span>STRIATIX</span></a>
   <div class="nav-r">
-    <div class="nav-links"><a href="#inside">Inside</a><a href="#moments">Your moment</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <div class="nav-links"><a href="#inside">Inside</a><a href="#facts">Facts</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
     <a class="btn" href="#waitlist">Join the waitlist</a>
   </div>
 </nav>
@@ -549,22 +538,6 @@ footer{overflow:hidden}
   </div>
 </section>
 
-<section class="sec moments" id="moments" aria-label="What drained you today">
-  <div class="wrap">
-    <div class="mo-head"><p class="lbl rv">Pick your moment</p><h2 class="big rv">What drained<br><em style="color:var(--mint)">you today?</em></h2></div>
-    <div class="mo-grid">
-      <div class="mo-tabs" role="tablist" aria-label="Moments"><button class="mo-tab" type="button" role="tab" id="mot0" aria-controls="mop" aria-selected="true" data-k="0"><span class="mo-n">01</span><span class="mo-q">Four hours on your phone.</span><i class="mo-bar"></i></button><button class="mo-tab" type="button" role="tab" id="mot1" aria-controls="mop" aria-selected="false" data-k="1"><span class="mo-n">02</span><span class="mo-q">Just got off the field.</span><i class="mo-bar"></i></button><button class="mo-tab" type="button" role="tab" id="mot2" aria-controls="mop" aria-selected="false" data-k="2"><span class="mo-n">03</span><span class="mo-q">Shift starts at 7.</span><i class="mo-bar"></i></button><button class="mo-tab" type="button" role="tab" id="mot3" aria-controls="mop" aria-selected="false" data-k="3"><span class="mo-n">04</span><span class="mo-q">Exam week.</span><i class="mo-bar"></i></button><button class="mo-tab" type="button" role="tab" id="mot4" aria-controls="mop" aria-selected="false" data-k="4"><span class="mo-n">05</span><span class="mo-q">The 2pm slump.</span><i class="mo-bar"></i></button><button class="mo-tab" type="button" role="tab" id="mot5" aria-controls="mop" aria-selected="false" data-k="5"><span class="mo-n">06</span><span class="mo-q">Ranked night.</span><i class="mo-bar"></i></button></div>
-      <article class="mo-card" id="mop" role="tabpanel" aria-live="polite">
-        <span class="mo-tag"></span>
-        <h3 class="mo-h"></h3>
-        <p class="mo-b"></p>
-        <div class="mo-acts"></div>
-        <div class="mo-foot"><p class="mo-w"></p><a class="btn" href="#waitlist">Get the first tubs</a></div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section class="stat" aria-label="$1.67 a serving">
   <div class="wrap">
     <div class="odo" aria-hidden="true">$<span><span class="col" style="--k:0"><span data-d="21"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i></span></span></span>.<span class="col" style="--k:1"><span data-d="26"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></span></span><span class="col" style="--k:2"><span data-d="27"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></span></span></div>
@@ -596,6 +569,33 @@ footer{overflow:hidden}
       <p>Scroll to take the tub apart. Every active, every dose, the same numbers printed on the label.</p>
     </div>
     <div class="xpl-stage"><canvas id="xplC" aria-hidden="true"></canvas><span class="xpl-tag" style="top:23.4%">Caffeine <b>150 mg</b></span><span class="xpl-tag" style="top:28.3%">L-Theanine <b>200 mg</b></span><span class="xpl-tag" style="top:33.2%">L-Tyrosine <b>750 mg</b></span><span class="xpl-tag" style="top:38.0%">Lion's Mane <b>750 mg</b></span><span class="xpl-tag" style="top:42.8%">HydroCurc <b>250 mg</b></span><span class="xpl-tag" style="top:47.6%">Magnesium <b>150 mg</b></span><span class="xpl-tag" style="top:52.2%">B-Complex <b>15 mg</b></span></div>
+  </div>
+</section>
+
+<section class="facts" id="facts" aria-label="Supplement Facts">
+  <div class="wrap facts-grid">
+    <div class="facts-copy">
+      <p class="lbl rv">Supplement Facts</p>
+      <h2 class="big rv" style="margin-top:18px">Flip the tub.<br><em>Read every dose.</em></h2>
+      <p class="rv">No proprietary blend. The panel on the back lists each active and its exact amount per scoop.</p>
+    </div>
+    <div class="fc-wrap">
+      <div class="fc" id="fc" role="button" tabindex="0" aria-pressed="false" aria-label="Flip the label to see Supplement Facts">
+        <div class="fc-face fc-front"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#brain" width="120" height="100"/></svg><span class="w">STRIATIX</span><span class="t">Daily focus powder</span><span class="n">7-in-1 cognitive drink powder &middot; 30 servings</span></div>
+        <div class="fc-face fc-back"><div class="sf">
+          <h3>Supplement Facts</h3>
+          <div class="r" style="border:0"><span>Serving Size 1 level scoop</span></div>
+          <div class="r" style="border:0;padding-top:0"><span>Servings Per Container 30</span></div>
+          <div class="r thick"><b>Amount Per Serving</b><b>%DV</b></div>
+          <div class="r"><span>Caffeine Anhydrous</span><b>150 mg<sup>&dagger;</sup></b></div><div class="r"><span>L-Theanine</span><b>200 mg<sup>&dagger;</sup></b></div><div class="r"><span>L-Tyrosine</span><b>750 mg<sup>&dagger;</sup></b></div><div class="r"><span>Lion's Mane Extract (4:1)</span><b>750 mg<sup>&dagger;</sup></b></div><div class="r"><span>HydroCurc&reg; (curcumin)</span><b>250 mg<sup>&dagger;</sup></b></div><div class="r"><span>Magnesium Malate</span><b>150 mg<sup>&dagger;</sup></b></div><div class="r"><span>Vitamin B-Complex (B6, B9, B12)</span><b>15 mg<sup>&dagger;</sup></b></div>
+          <div class="r mid"><span>&dagger; Daily Value not established.</span></div>
+          <div class="grow"></div>
+          <small><b>Other ingredients:</b> flavor system, silicon dioxide.</small>
+          <small>Contains 150 mg caffeine per serving. Label preview; the printed label may differ.</small>
+        </div></div>
+      </div>
+      <button class="fc-hint" type="button" id="fcBtn">Flip the label</button>
+    </div>
   </div>
 </section>
 
@@ -928,8 +928,21 @@ footer{overflow:hidden}
         m.style.transform='perspective(700px) rotateX('+((.5-y)*18).toFixed(2)+'deg) rotateY('+((x-.5)*24).toFixed(2)+'deg)';});
       c.addEventListener('pointerleave',function(){m.style.transform='';}); });
   }
-  // 3D tilt for the plan and moment cards, same feel as the who-it's-for cards
-  if(!reduce&&matchMedia('(pointer: fine)').matches) $$('.plan, .mo-card').forEach(function(c){
+  // facts card: click/tap or Enter flips it; pointer tilts it and slides the glare
+  (function(){
+    var fc=$('#fc'), btn=$('#fcBtn'); if(!fc) return; var flipped=false, rx=0, ry=0;
+    function set(){ fc.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+((flipped?180:0)+ry).toFixed(2)+'deg)'; }
+    function flip(){ flipped=!flipped; fc.setAttribute('aria-pressed',flipped); btn.textContent=flipped?'Show the front':'Flip the label'; set(); }
+    fc.addEventListener('click',flip); btn.addEventListener('click',flip);
+    fc.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flip(); } });
+    if(!reduce&&matchMedia('(pointer: fine)').matches){
+      fc.addEventListener('pointermove',function(e){var r=fc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+        rx=(.5-y)*14; ry=(x-.5)*(flipped?-18:18); fc.style.setProperty('--gl',(x*100).toFixed(0)+'%'); fc.style.transition='transform .2s ease-out'; set();});
+      fc.addEventListener('pointerleave',function(){rx=ry=0; fc.style.transition=''; set();});
+    }
+  })();
+  // 3D tilt for the plan cards, same feel as the who-it's-for cards
+  if(!reduce&&matchMedia('(pointer: fine)').matches) $$('.plan').forEach(function(c){
     c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       c.style.transform='perspective(1000px) rotateX('+((.5-y)*5).toFixed(2)+'deg) rotateY('+((x-.5)*7).toFixed(2)+'deg) translateZ(0)';});
     c.addEventListener('pointerleave',function(){c.style.transform='';});
@@ -1034,34 +1047,6 @@ footer{overflow:hidden}
     requestAnimationFrame(loop);
   })();
 
-  /* ---- MOMENTS: tabs auto-advance until someone picks one ---- */
-  (function(){
-    var D=[{"q": "Four hours on your phone.", "tag": "Screen-fried", "h": "Thumb tired. Brain on autoplay.", "b": "Caffeine for alertness, paired with L-Theanine for calm, even focus.", "a": [["Caffeine", "150 mg", "#F4F1EA"], ["L-Theanine", "200 mg", "#E3DAC2"]], "w": "Phone down. Scoop up."}, {"q": "Just got off the field.", "tag": "Post-practice", "h": "Practice is done. Homework is not.", "b": "B vitamins support normal energy metabolism and magnesium malate supports brain energy, with a 150 mg lift to get through the next round.", "a": [["B-Complex", "B6 \u00b7 B9 \u00b7 B12", "#E8798A"], ["Magnesium", "150 mg", "#FFFFFF"], ["Caffeine", "150 mg", "#F4F1EA"]], "w": "Drink it with dinner, not at bedtime."}, {"q": "Shift starts at 7.", "tag": "Work mode", "h": "Long day, no time for a crash.", "b": "150 mg of caffeine, not a 300 mg can, steadied by L-Theanine, plus L-Tyrosine for focus when you are stretched thin.", "a": [["Caffeine", "150 mg", "#F4F1EA"], ["L-Theanine", "200 mg", "#E3DAC2"], ["L-Tyrosine", "750 mg", "#CFC8B4"]], "w": "One scoop before you clock in."}, {"q": "Exam week.", "tag": "Study blocks", "h": "Third library session in a row.", "b": "L-Tyrosine supports focus when you are short on sleep, and Lion's Mane supports memory and cognitive function, day after day.", "a": [["L-Tyrosine", "750 mg", "#CFC8B4"], ["Lion's Mane", "750 mg", "#C9A27A"], ["L-Theanine", "200 mg", "#E3DAC2"]], "w": "Daily, all week. It builds."}, {"q": "The 2pm slump.", "tag": "After lunch", "h": "Lunch hit harder than the meeting.", "b": "One scoop in 12 oz of water: caffeine for alertness and B vitamins for energy metabolism. No energy-drink sugar.", "a": [["Caffeine", "150 mg", "#F4F1EA"], ["B-Complex", "B6 \u00b7 B9 \u00b7 B12", "#E8798A"], ["HydroCurc", "250 mg", "#F2B630"]], "w": "Mix, shake 30 seconds, back in it."}, {"q": "Ranked night.", "tag": "Gaming", "h": "Long session, steady hands.", "b": "L-Theanine is paired with the caffeine for calm, even focus, so it feels smoother than a can.", "a": [["L-Theanine", "200 mg", "#E3DAC2"], ["Caffeine", "150 mg", "#F4F1EA"], ["L-Tyrosine", "750 mg", "#CFC8B4"]], "w": "Scoop by 6pm. Gamers sleep too."}];
-    var sec=$('#moments'), tabs=$$('.mo-tab'), card=$('#mop'), cur=-1, t=0, picked=false, vis=false, last=performance.now(), DUR=6.5;
-    var el={tag:$('.mo-tag',card),h:$('.mo-h',card),b:$('.mo-b',card),a:$('.mo-acts',card),w:$('.mo-w',card)};
-    function esc(x){return x.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-    function show(k){
-      if(k===cur) return; cur=k; t=0; var d=D[k];
-      tabs.forEach(function(b,i){b.setAttribute('aria-selected',i===k?'true':'false'); b.tabIndex=i===k?0:-1; b.style.setProperty('--t',0);});
-      card.setAttribute('aria-labelledby','mot'+k);
-      el.tag.textContent=d.tag; el.h.textContent=d.h; el.b.textContent=d.b; el.w.textContent=d.w;
-      el.a.innerHTML=d.a.map(function(a){return '<div class="mo-act"><b><i style="--c:'+a[2]+'"></i>'+esc(a[0])+'</b><span>'+esc(a[1])+'</span></div>';}).join('');
-      card.style.setProperty('--mc',d.a[0][2]==='#F4F1EA'?'rgba(166,235,192,.22)':d.a[0][2]+'40');
-      [el.tag,el.h,el.b,el.a].forEach(function(e){e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap');});
-      if(innerWidth<=860){var tb=tabs[k], bx=tb.parentNode; bx.scrollTo({left:tb.offsetLeft-bx.offsetLeft-18,behavior:reduce?'auto':'smooth'});}
-    }
-    tabs.forEach(function(b,i){
-      b.addEventListener('click',function(){picked=true; show(i);});
-      b.addEventListener('keydown',function(e){var n=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;
-        if(n){e.preventDefault(); picked=true; var j=(cur+n+tabs.length)%tabs.length; show(j); tabs[j].focus();}});
-    });
-    new IntersectionObserver(function(es){vis=es[0].isIntersecting;},{threshold:.35}).observe(sec);
-    show(0);
-    (function tick(now){requestAnimationFrame(tick); var dt=Math.min(.1,(now-last)/1000); last=now;
-      if(!vis||picked||reduce) return; t+=dt; tabs[cur].style.setProperty('--t',Math.min(1,t/DUR).toFixed(3));
-      if(t>=DUR) show((cur+1)%D.length);
-    })(last);
-  })();
 
 
   /* cursor light + nav progress */
