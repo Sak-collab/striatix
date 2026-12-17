@@ -92,6 +92,16 @@ describe('idempotency', () => {
     expect(h.sent.filter((m) => m.to === 'owner@example.com')).toHaveLength(1);
   });
 
+  it('the confirmation email has a designed HTML version with the image and unsubscribe link', async () => {
+    const h = makeDeps();
+    await submit({ email: 'html@example.com' }, h);
+    const m = h.sent.find((x) => x.to === 'html@example.com')!;
+    expect(m.html).toContain('/email/welcome.jpg');
+    expect(m.html).toContain('Unsubscribe');
+    expect(m.html).toContain(m.headers!['List-Unsubscribe']!.slice(1, -1).replace(/&/g, '&amp;'));
+    expect(m.text).toContain('Mango and Watermelon');
+  });
+
   it('re-joining after unsubscribing clears the unsubscribed flag', async () => {
     const h = makeDeps();
     await submit({ email: 'back@example.com' }, h);
