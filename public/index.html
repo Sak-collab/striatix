@@ -41,7 +41,7 @@
 @font-face{font-family:'Geist';src:url(/fonts/Geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Geist Mono';src:url(/fonts/GeistMono.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{
-  --bg:#0A0E0C;--bg2:#101713;--cream:#F1ECE1;--cream2:#E7E0D2;--ink:#14201A;--mute:rgba(241,236,225,.62);--mute-ink:#5C655F;
+  --mango:#FFB43B;--mango2:#FF8A1F;--melon:#FF5A78;--melon2:#FF2E63;--bg:#0A0E0C;--bg2:#101713;--cream:#F1ECE1;--cream2:#E7E0D2;--ink:#14201A;--mute:rgba(241,236,225,.62);--mute-ink:#5C655F;
   --green:#1F5D45;--mint:#A6EBC0;--hair:rgba(241,236,225,.14);--hair-ink:rgba(20,32,26,.12);
   --display:'Geist','Helvetica Neue',Arial,sans-serif;--sans:'Geist','Helvetica Neue',Arial,sans-serif;--mono:'Geist Mono',ui-monospace,'SF Mono',Menlo,monospace;
   --gut:max(20px,4vw);--ease:cubic-bezier(.2,.7,.2,1);
@@ -399,6 +399,31 @@ body::after{content:"";position:fixed;inset:-50%;z-index:95;pointer-events:none;
 /* pricing: plan contents float at different depths inside the tilting card */
 .plan{transform-style:preserve-3d}
 .plan-name{transform:translateZ(26px)}.plan-price{transform:translateZ(54px)}.plan-flag{transform:translateZ(70px)}.plan-list{transform:translateZ(18px)}
+/* flavours: two 3D cards, each lit in its fruit colour, with a sticker that floats off the tub */
+.flv{padding:clamp(90px,11vw,150px) 0;background:var(--bg)}
+.flv-head{text-align:center;margin-bottom:clamp(36px,5vw,64px)}
+.flv-head .big em{font-style:normal;background:linear-gradient(90deg,var(--mango),var(--mango2) 45%,var(--melon));-webkit-background-clip:text;background-clip:text;color:transparent}
+.flv-head p{color:var(--mute);max-width:32rem;margin:16px auto 0}
+.flv-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,28px)}
+.flv-card{--c:var(--mango);--c2:var(--mango2);position:relative;border-radius:30px;padding:clamp(24px,3vw,40px);min-height:clamp(420px,46vw,560px);overflow:hidden;background:radial-gradient(70% 60% at 50% 38%,color-mix(in oklab,var(--c) 55%,transparent),transparent 72%),linear-gradient(160deg,#16110C,#0C0E0D);border:1px solid color-mix(in oklab,var(--c) 35%,transparent);transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.flv-card.melon{--c:var(--melon);--c2:var(--melon2);background:radial-gradient(70% 60% at 50% 38%,color-mix(in oklab,var(--c) 55%,transparent),transparent 72%),linear-gradient(160deg,#170C10,#0C0E0D)}
+.flv-tub{position:absolute;left:50%;top:6%;width:min(62%,330px);transform:translateX(-50%) translateZ(40px);filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.flv-tub img{display:block;width:100%;height:auto}
+.flv-stk{position:absolute;left:calc(50% + min(10%,56px));top:clamp(150px,30%,230px);width:clamp(86px,22%,138px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--c);color:#14201A;font:700 clamp(.7rem,1.3vw,.95rem)/1.05 var(--mono);letter-spacing:.12em;text-transform:uppercase;transform:rotate(-12deg) translateZ(70px);box-shadow:0 14px 30px -8px color-mix(in oklab,var(--c2) 70%,transparent)}
+.flv-txt{position:absolute;left:clamp(24px,3vw,40px);right:clamp(24px,3vw,40px);bottom:clamp(24px,3vw,36px);transform:translateZ(30px)}
+.flv-txt h3{font:600 clamp(2.2rem,5vw,4.2rem)/.9 var(--display);letter-spacing:-.05em;text-transform:uppercase;color:var(--c)}
+.flv-txt p{color:var(--mute);margin-top:10px;max-width:26rem}
+@media (max-width:760px){.flv-grid{grid-template-columns:1fr}}
+/* pricing: flavour picker; the featured plan takes the picked fruit's glow */
+.flv-pick{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.flv-pick span{font:500 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute-ink);align-self:center;margin-right:4px}
+.fpk{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;border:1px solid var(--hair-ink);background:#fff;font:500 .85rem var(--sans);color:var(--ink);transition:background-color .3s,border-color .3s}
+.fpk i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.fpk[aria-pressed="true"]{border-color:var(--c);background:color-mix(in oklab,var(--c) 22%,#fff)}
+#pricing{--pick:var(--mango)}
+#pricing[data-flavor="watermelon"]{--pick:var(--melon)}
+.plan.feat{box-shadow:0 30px 80px -30px color-mix(in oklab,var(--pick) 70%,transparent)!important;transition:transform .5s var(--ease),box-shadow .5s}
+.plan .flv-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pick);margin-right:8px;vertical-align:middle;transition:background-color .4s}
 .stat{padding:clamp(90px,12vw,170px) 0;background:var(--bg2);text-align:center;overflow:hidden;position:relative}
 .stat::before{content:"";position:absolute;left:50%;top:50%;width:70vw;height:70vw;margin:-35vw;border-radius:50%;background:radial-gradient(circle,rgba(166,235,192,.13),transparent 62%);pointer-events:none}
 .odo{position:relative;display:inline-flex;align-items:flex-start;font:600 clamp(6rem,26vw,22rem)/.86 var(--display);letter-spacing:-.065em;color:var(--mint);font-variant-numeric:tabular-nums}
@@ -458,7 +483,7 @@ footer{overflow:hidden}
 <nav class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Striatix home"><svg class="ico" viewBox="0 0 120 100" aria-hidden="true"><use href="#brain" width="120" height="100"/></svg><span>STRIATIX</span></a>
   <div class="nav-r">
-    <div class="nav-links"><a href="#inside">Inside</a><a href="#facts">Facts</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <div class="nav-links"><a href="#inside">Inside</a><a href="#facts">Facts</a><a href="#flavors">Flavours</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
     <a class="btn" href="#waitlist">Join the waitlist</a>
   </div>
 </nav>
@@ -628,12 +653,25 @@ footer{overflow:hidden}
   </div>
 </section>
 
-<section class="sec light-sec" id="pricing">
+<section class="flv" id="flavors" aria-label="Two flavours: Mango and Watermelon">
+  <div class="wrap">
+    <div class="flv-head"><p class="lbl rv">Two flavours</p><h2 class="big rv" style="margin-top:18px">Mango or <em>Watermelon.</em></h2><p class="rv">Same seven actives, same doses. Pick the one you'd actually want to drink every afternoon.</p></div>
+    <div class="flv-grid">
+      <article class="flv-card rv"><div class="flv-tub"><img src="/film/spin/001.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></div><div class="flv-stk">Mango<br>flavour</div>
+        <div class="flv-txt"><h3>Mango</h3><p>Sunny, sweet and a little tart.</p></div></article>
+      <article class="flv-card melon rv"><div class="flv-tub"><img src="/film/spin/001.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></div><div class="flv-stk">Water&shy;melon<br>flavour</div>
+        <div class="flv-txt"><h3>Watermelon</h3><p>Fresh, crisp, summer in a shaker.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec light-sec" id="pricing" data-flavor="mango">
   <div class="wrap">
     <div class="price-head">
       <p class="lbl rv">Pricing</p>
       <h2 class="big rv">One tub. <em>$50.</em></h2>
-      <p class="rv" style="color:var(--mute-ink)">$1.67 a serving. Subscribe and save 15%, or try a half tub first.</p>
+      <p class="rv" style="color:var(--mute-ink)">$1.67 a serving. Comes in two flavours, Mango and Watermelon. Subscribe and save 15%, or try a half tub first.</p>
+      <div class="flv-pick" role="group" aria-label="Flavour"><span>Flavour</span><button class="fpk" type="button" data-flavor="mango" aria-pressed="true" style="--c:var(--mango)"><i></i>Mango</button><button class="fpk" type="button" data-flavor="watermelon" aria-pressed="false" style="--c:var(--melon)"><i></i>Watermelon</button></div>
       <div class="price-switch" role="group" aria-label="Billing period">
         <button class="psw" type="button" data-mode="sub" aria-pressed="true">Subscribe <span class="save">save 15%</span></button>
         <button class="psw" type="button" data-mode="once" aria-pressed="false">One-time</button>
@@ -645,7 +683,7 @@ footer{overflow:hidden}
         <div class="plan-price"><span class="cur">$</span><span class="amt" data-sub="50" data-once="50">50</span><span class="per">/ tub</span></div>
         <p class="plan-sub" data-sub="30 servings" data-once="30 servings, billed once">30 servings</p>
         <hr>
-        <ul class="plan-list"><li>30 servings, $1.67 each</li><li>All 7 actives, full doses</li><li>Caffeine 150 mg per serving</li><li>Fast and building layers, one formula</li><li class="dim">Shipping calculated at checkout</li></ul>
+        <ul class="plan-list"><li>30 servings, $1.67 each</li><li>All 7 actives, full doses</li><li><span><span class="flv-dot"></span><span class="flv-name">Mango</span> flavour</span></li><li>Caffeine 150 mg per serving</li><li>Fast and building layers, one formula</li><li class="dim">Shipping calculated at checkout</li></ul>
         <a class="btn" href="#waitlist">Join the waitlist</a>
         <p class="plan-meta" data-sub="$50, no subscription" data-once="$50, one-time charge">$50, no subscription</p>
       </article>
@@ -655,7 +693,7 @@ footer{overflow:hidden}
         <div class="plan-price"><span class="cur">$</span><span class="amt" data-sub="42" data-once="50">42</span><span class="per" data-sub=".50 / tub" data-once="/ tub">.50 / tub</span></div>
         <p class="plan-sub" data-sub="&lt;s&gt;$50&lt;/s&gt; Save 15% · ships every 30 days" data-once="One-time price. Subscribe to save 15%."><s>$50</s> Save 15% · ships every 30 days</p>
         <hr>
-        <ul class="plan-list"><li>$42.50 per tub, $1.42 per serving</li><li>All 7 actives, full doses</li><li><span>Free shipping, every month <span class="soon">Coming soon</span></span></li><li>Skip, pause or cancel any time</li><li><span>Locked-in launch price <span class="soon">Coming soon</span></span></li></ul>
+        <ul class="plan-list"><li>$42.50 per tub, $1.42 per serving</li><li>All 7 actives, full doses</li><li><span><span class="flv-dot"></span><span class="flv-name">Mango</span> flavour</span></li><li><span>Free shipping, every month <span class="soon">Coming soon</span></span></li><li>Skip, pause or cancel any time</li><li><span>Locked-in launch price <span class="soon">Coming soon</span></span></li></ul>
         <a class="btn" href="#waitlist">Join the waitlist</a>
         <p class="plan-meta" data-sub="$42.50 a month, cancel any time" data-once="Switch to Subscribe for $42.50 a month">$42.50 a month, cancel any time</p>
       </article>
@@ -664,7 +702,7 @@ footer{overflow:hidden}
         <div class="plan-price"><span class="cur">$</span><span class="amt" data-sub="27" data-once="27">27</span><span class="per">/ tub</span></div>
         <p class="plan-sub" data-sub="15 servings · half size" data-once="15 servings, billed once">15 servings · half size</p>
         <hr>
-        <ul class="plan-list"><li>15 servings, half the tub</li><li>Same formula, same doses</li><li><span>Upgrade credit toward a full tub <span class="soon">Coming soon</span></span></li><li><span>Free shipping <span class="soon">Coming soon</span></span></li></ul>
+        <ul class="plan-list"><li>15 servings, half the tub</li><li>Same formula, same doses</li><li><span><span class="flv-dot"></span><span class="flv-name">Mango</span> flavour</span></li><li><span>Upgrade credit toward a full tub <span class="soon">Coming soon</span></span></li><li><span>Free shipping <span class="soon">Coming soon</span></span></li></ul>
         <a class="btn" href="#waitlist">Try a half tub</a>
         <p class="plan-meta" data-sub="$27 once, then upgrade any time" data-once="$27, one-time charge">$27 once, then upgrade any time</p>
       </article>
@@ -704,7 +742,7 @@ footer{overflow:hidden}
   <div class="wrap">
     <div class="foot-top">
       <a class="brand" href="#top" aria-label="Striatix home"><svg class="ico" viewBox="0 0 120 100" aria-hidden="true"><use href="#brain" width="120" height="100"/></svg><span>STRIATIX</span></a>
-      <nav class="foot-links" aria-label="Footer"><a href="#inside">What's inside</a><a href="#who">Who it's for</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#waitlist">Join the waitlist</a></nav>
+      <nav class="foot-links" aria-label="Footer"><a href="#inside">What's inside</a><a href="#who">Who it's for</a><a href="#flavors">Flavours</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#waitlist">Join the waitlist</a></nav>
     </div>
     <p>These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Contains caffeine (150 mg per serving). Consult a healthcare professional before use if pregnant, nursing, or on medication.</p>
     <p>7-in-1 cognitive drink powder. 30 servings per tub, $1.67 per serving. 150 mg caffeine per serving. Not recommended for children or those sensitive to caffeine. Store in a cool, dry place.</p>
@@ -941,8 +979,15 @@ footer{overflow:hidden}
       fc.addEventListener('pointerleave',function(){rx=ry=0; fc.style.transition=''; set();});
     }
   })();
+  // flavour picker: one tap sets the flavour named in every plan and the featured plan's glow
+  (function(){
+    var pr=$('#pricing'), btns=$$('.fpk'), names=$$('.flv-name'); if(!pr||!btns.length) return;
+    btns.forEach(function(b){ b.addEventListener('click',function(){ var f=b.dataset.flavor;
+      pr.dataset.flavor=f; btns.forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+      names.forEach(function(n){n.textContent=f==='mango'?'Mango':'Watermelon';}); }); });
+  })();
   // 3D tilt for the plan cards, same feel as the who-it's-for cards
-  if(!reduce&&matchMedia('(pointer: fine)').matches) $$('.plan').forEach(function(c){
+  if(!reduce&&matchMedia('(pointer: fine)').matches) $$('.plan, .flv-card').forEach(function(c){
     c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       c.style.transform='perspective(1000px) rotateX('+((.5-y)*5).toFixed(2)+'deg) rotateY('+((x-.5)*7).toFixed(2)+'deg) translateZ(0)';});
     c.addEventListener('pointerleave',function(){c.style.transform='';});
