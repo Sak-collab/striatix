@@ -486,6 +486,26 @@ footer{overflow:hidden}
   .rv,.wordmark span,.hero-tag,.hero-foot{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
   .cue i{animation:none}
 }
+
+/* ---- juicy theme: mango hints and a fresh, fizzy feel across the page ---- */
+:root{--juice:linear-gradient(90deg,var(--mango),var(--mango2) 50%,var(--melon))}
+::selection{background:var(--mango);color:var(--ink)}
+.nav::after{background:linear-gradient(90deg,var(--mint),var(--mango) 55%,var(--melon))}
+.nav .btn{background:var(--juice);color:var(--ink);box-shadow:0 6px 22px -8px rgba(255,138,31,.7)}
+.lbl,.light-sec .lbl{color:var(--mango2)}
+.inside,.light-sec{background:radial-gradient(60% 45% at 100% 0%,rgba(255,180,59,.16),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(166,235,192,.22),transparent 70%),var(--cream)}
+.facts{background:radial-gradient(45% 45% at 70% 45%,rgba(255,180,59,.10),transparent 70%),radial-gradient(40% 40% at 25% 70%,rgba(166,235,192,.07),transparent 70%),var(--bg)}
+#who .card::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,180,59,.14),transparent 60%)}
+#who .card::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,180,59,.8),transparent 70%)}
+.join{background:radial-gradient(55% 60% at 20% 110%,rgba(255,180,59,.35),transparent 70%),radial-gradient(50% 55% at 85% 105%,rgba(255,90,120,.28),transparent 70%),radial-gradient(40% 40% at 50% 0%,rgba(166,235,192,.12),transparent 70%),#060907}
+.join::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(circle,var(--mango) 0 2px,transparent 3px),radial-gradient(circle,var(--mint) 0 1.5px,transparent 2.5px),radial-gradient(circle,#fff 0 1px,transparent 2px);background-size:110px 150px,160px 190px,80px 120px;background-position:0 0,50px 70px,25px 35px;animation:fizz 12s linear infinite;-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}
+.join>*{position:relative}
+.join .btn,.plan.feat .btn{background:var(--juice);color:var(--ink)}
+.join .btn:hover,.nav .btn:hover{box-shadow:0 10px 34px -8px rgba(255,138,31,.85)}
+.faq summary::marker,details summary::after{color:var(--mango)}
+.cap h2 em,.card h3 em,.spin-copy .big em,.xpl-copy .big em,.facts-copy .big em,.big em,.join h2 em,h2 em{background:none;color:var(--mango);-webkit-text-fill-color:currentColor}
+.light-sec h2 em,.inside h2 em,.light-sec .big em,.inside .big em{color:var(--mango2)}
+@media (prefers-reduced-motion:reduce){.join::before{animation:none}}
 </style>
 </head>
 <body>
@@ -641,7 +661,7 @@ footer{overflow:hidden}
 
 <section class="sec" id="who">
   <div class="wrap">
-    <div class="sec-head"><p class="lbl rv">Who it's for</p><h2 class="big rv">Three people.<br><em style="color:var(--mint)">One formula.</em></h2><p class="lead rv">Students and young professionals on energy drinks. Athletes. Women through perimenopause. Same goal: a clear head past lunch.</p></div>
+    <div class="sec-head"><p class="lbl rv">Who it's for</p><h2 class="big rv">Three people.<br><em>One formula.</em></h2><p class="lead rv">Students and young professionals on energy drinks. Athletes. Women through perimenopause. Same goal: a clear head past lunch.</p></div>
     <div class="grid3">
       <article class="card rv">
         <p class="tag">19–30 · students &amp; professionals</p>
@@ -730,7 +750,7 @@ footer{overflow:hidden}
 
 <section class="sec" id="faq" aria-label="Questions">
   <div class="wrap faq-grid">
-    <div class="sec-head"><p class="lbl rv">Questions</p><h2 class="big rv">Asked<br><em style="color:var(--mint)">and answered.</em></h2><p class="lead rv">Still unsure? Email <a href="mailto:striatixsupps@gmail.com" style="color:var(--cream)">striatixsupps@gmail.com</a>.</p></div>
+    <div class="sec-head"><p class="lbl rv">Questions</p><h2 class="big rv">Asked<br><em>and answered.</em></h2><p class="lead rv">Still unsure? Email <a href="mailto:striatixsupps@gmail.com" style="color:var(--cream)">striatixsupps@gmail.com</a>.</p></div>
     <div class="faq"><details class="qa rv"><summary>What does it actually do?<i aria-hidden="true"></i></summary><p>It's a drink powder with seven actives at full dose. 150 mg caffeine with 200 mg L-Theanine for alertness and calm, even focus, plus L-Tyrosine, Lion's Mane, HydroCurc, magnesium and B vitamins that support focus, memory and brain energy.</p></details><details class="qa rv"><summary>How much caffeine is in it?<i aria-hidden="true"></i></summary><p>150 mg per serving. Not recommended for children or anyone sensitive to caffeine.</p></details><details class="qa rv"><summary>How do I take it?<i aria-hidden="true"></i></summary><p>One level scoop in 12 oz of water. Shake for about 30 seconds. One serving a day; a tub is 30 servings.</p></details><details class="qa rv"><summary>What does it cost?<i aria-hidden="true"></i></summary><p>$50 a tub, which is $1.67 a serving. Subscribe for $42.50 a tub ($1.42 a serving; free shipping is coming soon), or try a half tub for $27 first.</p></details><details class="qa rv"><summary>Can I skip or cancel the subscription?<i aria-hidden="true"></i></summary><p>Yes. Skip, pause or cancel any time.</p></details><details class="qa rv"><summary>Is there a proprietary blend?<i aria-hidden="true"></i></summary><p>No. Every milligram of every active is printed on the tub.</p></details><details class="qa rv"><summary>Who shouldn't take it?<i aria-hidden="true"></i></summary><p>Talk to a healthcare professional first if you're pregnant, nursing or on medication. These statements have not been evaluated by the FDA; Striatix is not intended to diagnose, treat, cure or prevent any disease.</p></details><details class="qa rv"><summary>When does it ship, and what happens when I join?<i aria-hidden="true"></i></summary><p>Striatix is launching soon. Join the waitlist and you get one email when the first tubs are ready. No payment now, and you can unsubscribe any time.</p></details></div>
   </div>
 </section>
@@ -739,7 +759,7 @@ footer{overflow:hidden}
   <div class="join-bg" aria-hidden="true"><img src="/film/one/110.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <p class="lbl rv">Early access</p>
-    <h2 class="big rv">Be first when<br><em style="color:var(--mint)">the tubs ship.</em></h2>
+    <h2 class="big rv">Be first when<br><em>the tubs ship.</em></h2>
     <p class="lead rv">Striatix is launching soon. Join the waitlist for early access. <span data-count-line></span></p>
     <form id="form" method="post" novalidate>
       <input type="email" id="email" name="email" placeholder="you@email.com" aria-label="Email address" autocomplete="email" required>
