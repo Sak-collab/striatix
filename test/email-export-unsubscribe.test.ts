@@ -51,30 +51,46 @@ describe('owner notification and digest', () => {
     expect(note.text).toContain('Total on list: 1');
   });
 
-  it('a spike within 15 minutes is held back and sent as one digest', async () => {
+  it('every signup notifies right away, with no cron needed', async () => {
     const h = makeDeps();
     await join('s1@example.com', h, undefined, '192.0.2.1');
     h.advance(1 * MIN);
     await join('s2@example.com', h, 'trial', '192.0.2.2');
-    h.advance(1 * MIN);
-    await join('s3@example.com', h, 'once', '192.0.2.3');
 
-    const owner = () => h.sent.filter((m) => m.to === 'striatixsupps@gmail.com');
-    expect(owner()).toHaveLength(1); // only the first
-    expect(owner()[0]!.subject).toBe('New waitlist signup — no tier');
+    const owner = h.sent.filter((m) => m.to === 'striatixsupps@gmail.com');
+    expect(owner).toHaveLength(2);
+    expect(owner[1]!.subject).toBe('New waitlist signup — trial');
+    expect(owner[1]!.text).toContain('Total on list: 2');
+    expect(await notifyOwner(testEnv(), h.deps.mailer, h.nowMs())).toBe(0); // nothing left pending
+  });
 
-    // The cron worker flushes what is pending.
-    h.advance(13 * MIN);
-    const flushed = await notifyOwner(testEnv(), h.deps.mailer, h.nowMs(), true);
-    expect(flushed).toBe(2);
-    const digest = owner()[1]!;
+  it('a failed send releases the claim, and the next call reports those signups', async () => {
+    const failing = makeDeps();
+    failing.deps.mailer = async (_env, mail) => {
+      if (mail.to === 'striatixsupps@gmail.com') throw new Error('Resend responded 500');
+    };
+    await join('lost@example.com', failing);
+    expect((await rows())[0]!.notified_at).toBeNull();
+
+    const h = makeDeps();
+    await join('next@example.com', h, undefined, '192.0.2.9');
+    const digest = h.sent.find((m) => m.to === 'striatixsupps@gmail.com')!;
     expect(digest.subject).toBe('2 new waitlist signups');
-    expect(digest.text).toContain('s2@example.com');
-    expect(digest.text).toContain('s3@example.com');
-    expect(digest.text).toContain('Total on list: 3');
+    expect(digest.text).toContain('lost@example.com');
+  });
 
-    // Nothing left to send.
-    expect(await notifyOwner(testEnv(), h.deps.mailer, h.nowMs() + 20 * MIN, true)).toBe(0);
+  it('a backlog past the 100-parameter limit goes out once and is marked done', async () => {
+    const db = testEnv().DB;
+    await db.batch(
+      Array.from({ length: 150 }, (_, i) =>
+        db.prepare("INSERT INTO waitlist (email, source, confirmed) VALUES (?1, 'section', 0)").bind(`bulk${i}@example.com`),
+      ),
+    );
+    const h = makeDeps();
+    expect(await notifyOwner(testEnv(), h.deps.mailer, h.nowMs())).toBe(150);
+    expect(h.sent).toHaveLength(1);
+    expect(h.sent[0]!.subject).toBe('150 new waitlist signups');
+    expect(await notifyOwner(testEnv(), h.deps.mailer, h.nowMs())).toBe(0);
   });
 });
 

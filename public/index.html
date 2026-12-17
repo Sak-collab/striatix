@@ -1249,7 +1249,10 @@ footer{overflow:hidden}
       utm_source:q.get('utm_source'), utm_medium:q.get('utm_medium'), utm_campaign:q.get('utm_campaign')
     };
     wlBtn.disabled=true;wlSay('Adding you to the list...',false);
-    fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    /* the server drops anything sent under 2 s after load as a bot, so a fast (autofilled) visitor waits instead of being lost */
+    var wait=Math.max(0,2100-payload.elapsed_ms); payload.elapsed_ms=Math.max(payload.elapsed_ms,2100);
+    new Promise(function(r){setTimeout(r,wait);})
+      .then(function(){return fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});})
       .then(function(res){return res.json().catch(function(){return {ok:false,error:'server_error'};});})
       .then(function(data){
         if(data&&data.ok){wlSay(WL_OK,false);wlEmail.value='';document.body.classList.add('wl-done');$('.joinbar').classList.remove('on');try{localStorage.setItem(WL_DONE,'1');}catch(err){}}

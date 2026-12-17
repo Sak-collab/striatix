@@ -138,7 +138,7 @@ async function process(request: Request, env: Env, ctx: Ctx, deps: Deps): Promis
             }
           }
           try {
-            await notifyOwner(env, deps.mailer, deps.now(), false);
+            await notifyOwner(env, deps.mailer, deps.now());
           } catch (err) {
             console.error(`[waitlist] owner notification failed: ${(err as Error).message}`);
           }
