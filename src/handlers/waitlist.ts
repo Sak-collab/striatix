@@ -128,10 +128,14 @@ async function process(request: Request, env: Env, ctx: Ctx, deps: Deps): Promis
       const id = inserted.id;
       ctx.waitUntil(
         (async () => {
-          try {
-            await deps.mailer(env, confirmationEmail(email, await unsubscribeUrl(env, id)));
-          } catch (err) {
-            console.error(`[waitlist] confirmation email failed for id=${id}: ${(err as Error).message}`);
+          // Resend's shared test sender (@resend.dev) only delivers to the account owner, so until
+          // our own domain is verified, only the owner notification goes out.
+          if (!env.EMAIL_FROM?.endsWith('@resend.dev')) {
+            try {
+              await deps.mailer(env, confirmationEmail(email, await unsubscribeUrl(env, id)));
+            } catch (err) {
+              console.error(`[waitlist] confirmation email failed for id=${id}: ${(err as Error).message}`);
+            }
           }
           try {
             await notifyOwner(env, deps.mailer, deps.now(), false);

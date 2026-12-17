@@ -85,6 +85,13 @@ describe('idempotency', () => {
     expect(h.sent.filter((m) => m.to === 'once@example.com')).toHaveLength(1);
   });
 
+  it('with the Resend test sender, skips the visitor email but still notifies the owner', async () => {
+    const h = makeDeps();
+    await submit({ email: 'owner-only@example.com' }, h, {}, testEnv({ EMAIL_FROM: 'onboarding@resend.dev', NOTIFY_TO: 'owner@example.com' }));
+    expect(h.sent.filter((m) => m.to === 'owner-only@example.com')).toHaveLength(0);
+    expect(h.sent.filter((m) => m.to === 'owner@example.com')).toHaveLength(1);
+  });
+
   it('re-joining after unsubscribing clears the unsubscribed flag', async () => {
     const h = makeDeps();
     await submit({ email: 'back@example.com' }, h);
