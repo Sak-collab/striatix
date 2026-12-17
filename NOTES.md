@@ -45,3 +45,9 @@ The site has a privacy policy, terms and credits page written to match what the 
 12. **Checkout, when it exists.** California's Automatic Renewal Law and the FTC's negative-option rules need the subscription terms shown next to the buy button, affirmative consent, and online cancellation. The current "cancel any time" copy is fine for a waitlist.
 13. **Competitor names.** The "who it's for" card compares serving cost with Alpha Brain, Mind Lab Pro and Magic Mind. That's lawful if the prices are true and current; re-check them before launch and keep a dated screenshot as evidence.
 14. **The email provider.** When Resend (or another) is switched on, name it in the privacy policy's "Who processes your data" section.
+
+- 2026-12-17: Waitlist email is live. Each signup emails striatixsupps@gmail.com via Resend's shared sender
+  (onboarding@resend.dev, Resend account under striatixsupps@gmail.com); visitor confirmations are off until
+  striatix.com is verified in Resend. The striatix-digest backup worker is uploaded with its key but has NO cron:
+  the owner chose to skip it (needs a workers.dev subdomain on the Cloudflare account first). Export the list with
+  scripts/export-waitlist.sh.
