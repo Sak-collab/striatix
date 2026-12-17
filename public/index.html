@@ -506,6 +506,15 @@ footer{overflow:hidden}
 .cap h2 em,.card h3 em,.spin-copy .big em,.xpl-copy .big em,.facts-copy .big em,.big em,.join h2 em,h2 em{background:none;color:var(--mango);-webkit-text-fill-color:currentColor}
 .light-sec h2 em,.inside h2 em,.light-sec .big em,.inside .big em{color:var(--mango2)}
 @media (prefers-reduced-motion:reduce){.join::before{animation:none}}
+
+/* refreshing: cool mint and ice light under the mango, slow fizz drifting up through the dark sections */
+#who,#faq,.facts,.flv{position:relative;isolation:isolate}
+#who::before,#faq::before,.facts::before,.flv::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;background-image:radial-gradient(circle,rgba(166,235,192,.9) 0 1.5px,transparent 2.5px),radial-gradient(circle,rgba(255,180,59,.9) 0 2px,transparent 3px),radial-gradient(circle,rgba(190,240,255,.8) 0 1px,transparent 2px);background-size:150px 210px,230px 260px,110px 160px;background-position:0 0,70px 90px,35px 50px;animation:fizz 16s linear infinite}
+#who::after,#faq::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(45% 35% at 90% 10%,rgba(166,235,192,.10),transparent 70%),radial-gradient(40% 35% at 5% 90%,rgba(255,180,59,.09),transparent 70%)}
+.inside,.light-sec{background:radial-gradient(60% 45% at 100% 0%,rgba(255,180,59,.18),transparent 70%),radial-gradient(45% 40% at 0% 100%,rgba(166,235,192,.28),transparent 70%),radial-gradient(35% 30% at 55% 55%,rgba(190,240,255,.18),transparent 70%),var(--cream)}
+.fpk[aria-pressed="true"]{box-shadow:0 0 0 4px color-mix(in oklab,var(--pick,var(--mango)) 25%,transparent)}
+.flv h2 em,.flv .big em{background:none!important;color:var(--melon)!important;-webkit-text-fill-color:currentColor!important}
+@media (prefers-reduced-motion:reduce){#who::before,#faq::before,.facts::before,.flv::before{animation:none}}
 </style>
 </head>
 <body>
