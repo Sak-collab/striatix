@@ -6,8 +6,8 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 ENVIRONMENT = "production"
-ALLOWED_ORIGIN = "https://striatix.pages.dev,https://striatix.com"
-PUBLIC_BASE_URL = "https://striatix.pages.dev"  # switch to https://striatix.com once the domain is attached
+ALLOWED_ORIGIN = "https://striatix.com,https://www.striatix.com,https://striatix.pages.dev"
+PUBLIC_BASE_URL = "https://striatix.com"
 EMAIL_FROM_NAME = "Striatix Supplements"
 EMAIL_REPLY_TO = "striatixsupps@gmail.com"
 NOTIFY_TO = "striatixsupps@gmail.com"

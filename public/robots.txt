@@ -3,4 +3,4 @@ Disallow: /api/
 Disallow: /admin/
 Allow: /
 
-Sitemap: https://striatix.pages.dev/sitemap.xml
+Sitemap: https://striatix.com/sitemap.xml
