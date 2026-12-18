@@ -51,3 +51,7 @@ The site has a privacy policy, terms and credits page written to match what the 
   striatix.com is verified in Resend. The striatix-digest backup worker is uploaded with its key but has NO cron:
   the owner chose to skip it (needs a workers.dev subdomain on the Cloudflare account first). Export the list with
   scripts/export-waitlist.sh.
+- 2026-12-18: striatix.com is live (Cloudflare Registrar, Pages custom domain for apex and www). Email sends from
+  hello@striatix.com via Resend (domain verified in the striatixsupps@gmail.com Resend account), so visitor
+  confirmation emails are now on. Mail to hello@striatix.com is forwarded to striatixsupps@gmail.com by Cloudflare
+  Email Routing.

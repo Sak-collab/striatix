@@ -15,9 +15,8 @@ crons = ["*/15 * * * *"]
 EMAIL_FROM_NAME = "Striatix Supplements"
 EMAIL_REPLY_TO = "striatixsupps@gmail.com"
 NOTIFY_TO = "striatixsupps@gmail.com"
-# Resend's shared sender: delivers only to the Resend account owner (striatixsupps@gmail.com).
-# Switch to an @striatix.com address once that domain is verified in Resend.
-EMAIL_FROM = "onboarding@resend.dev"
+# striatix.com is verified in the Resend account under striatixsupps@gmail.com.
+EMAIL_FROM = "hello@striatix.com"
 NOTIFY_TIMEZONE = "UTC"
 
 # Same database as the Pages project (use the same database_id).
