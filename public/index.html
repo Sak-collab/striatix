@@ -526,6 +526,7 @@ footer{overflow:hidden}
 .easy-tg[aria-pressed=true] i{background:var(--mango)}
 .easy-tg[aria-pressed=true] i::after{transform:translateX(14px);background:var(--ink)}
 .easy-tg:focus-visible{outline:3px solid var(--mango);outline-offset:3px}
+@media (min-width:761px){.hero-foot{padding-bottom:76px}} /* clears the fixed Easy read and Skip the film buttons */
 @media (max-width:760px){.easy-tg{bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:10px 14px;font-size:.92rem}}
 html.easy{font-size:118%}
 html.easy body{line-height:1.7}
