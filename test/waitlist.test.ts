@@ -102,6 +102,22 @@ describe('idempotency', () => {
     expect(m.text).toContain('Mango and Watermelon');
   });
 
+  it('gives each signup a share link and credits the friend who sent a new signup', async () => {
+    const h = makeDeps();
+    await submit({ email: 'sharer@example.com' }, h);
+    const env = testEnv();
+    const sharer = await env.DB.prepare("SELECT id, ref_code FROM waitlist WHERE email = 'sharer@example.com'").first<{ id: number; ref_code: string }>();
+    expect(sharer!.ref_code).toMatch(/^[a-f0-9]{8}$/);
+    expect(h.sent.find((m) => m.to === 'sharer@example.com')!.text).toContain(`/?ref=${sharer!.ref_code}`);
+    h.advance(2 * MINUTE);
+    await submit({ email: 'friend@example.com', ref: sharer!.ref_code.toUpperCase() }, h);
+    await submit({ email: 'stranger@example.com', ref: 'deadbeef' }, h, { ip: '203.0.113.99' });
+    const rows = await env.DB.prepare('SELECT email, referred_by FROM waitlist ORDER BY id').all<{ email: string; referred_by: number | null }>();
+    const by = Object.fromEntries(rows.results.map((r) => [r.email, r.referred_by]));
+    expect(by['friend@example.com']).toBe(sharer!.id);
+    expect(by['stranger@example.com']).toBeNull();
+  });
+
   it('re-joining after unsubscribing clears the unsubscribed flag', async () => {
     const h = makeDeps();
     await submit({ email: 'back@example.com' }, h);

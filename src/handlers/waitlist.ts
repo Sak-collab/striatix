@@ -4,7 +4,7 @@ import { corsHeaders, json, originAllowed, sleep } from '../lib/http';
 import { confirmationEmail, maskEmail, resendMailer, type Mailer } from '../lib/mailer';
 import { notifyOwner } from '../lib/notify';
 import { overLimit, pruneRateLimits } from '../lib/ratelimit';
-import { clip, normalizeEmail, normalizePlan, normalizeSource } from '../lib/validate';
+import { clip, newRefCode, normalizeEmail, normalizePlan, normalizeRef, normalizeSource } from '../lib/validate';
 
 export interface Deps {
   mailer: Mailer;
@@ -36,6 +36,10 @@ export async function unsubscribeUrl(env: Env, id: number): Promise<string> {
   const t = await sign(env.IP_HASH_PEPPER!, 'unsubscribe', String(id));
   const base = (env.PUBLIC_BASE_URL || '').replace(/\/$/, '');
   return `${base}/api/unsubscribe?id=${id}&t=${t}`;
+}
+
+export function shareUrl(env: Env, code: string): string {
+  return `${(env.PUBLIC_BASE_URL || '').replace(/\/$/, '')}/?ref=${code}`;
 }
 
 export async function handleWaitlist(request: Request, env: Env, ctx: Ctx, deps: Deps = defaultDeps): Promise<Response> {
@@ -103,10 +107,12 @@ async function process(request: Request, env: Env, ctx: Ctx, deps: Deps): Promis
     if (ipHash) limits.push({ key: `ip:${ipHash}`, window: 3600, max: LIMITS.perIpPerHour });
     if (await overLimit(env.DB, limits, nowSec)) return { kind: 'limited' };
 
+    const refCode = newRefCode();
     const inserted = await env.DB.prepare(
       `INSERT INTO waitlist
-         (email, source, plan_interest, page_path, referrer, utm_source, utm_medium, utm_campaign, ip_hash, user_agent, confirmed)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 0)
+         (email, source, plan_interest, page_path, referrer, utm_source, utm_medium, utm_campaign, ip_hash, user_agent, confirmed,
+          ref_code, referred_by)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 0, ?11, (SELECT id FROM waitlist WHERE ref_code = ?12))
        ON CONFLICT (email) DO NOTHING
        RETURNING id`,
     )
@@ -121,6 +127,8 @@ async function process(request: Request, env: Env, ctx: Ctx, deps: Deps): Promis
         clip(body.utm_campaign, 100),
         ipHash,
         clip(request.headers.get('User-Agent'), 200),
+        refCode,
+        normalizeRef(body.ref),
       )
       .first<{ id: number }>();
 
@@ -132,7 +140,7 @@ async function process(request: Request, env: Env, ctx: Ctx, deps: Deps): Promis
           // our own domain is verified, only the owner notification goes out.
           if (!env.EMAIL_FROM?.endsWith('@resend.dev')) {
             try {
-              await deps.mailer(env, confirmationEmail(email, await unsubscribeUrl(env, id)));
+              await deps.mailer(env, confirmationEmail(email, await unsubscribeUrl(env, id), shareUrl(env, refCode)));
             } catch (err) {
               console.error(`[waitlist] confirmation email failed for id=${id}: ${(err as Error).message}`);
             }

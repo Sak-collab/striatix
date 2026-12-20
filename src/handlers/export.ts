@@ -15,6 +15,8 @@ export const CSV_COLUMNS = [
   'utm_campaign',
   'confirmed',
   'unsubscribed',
+  'ref_code',
+  'referred_by',
 ] as const;
 
 /** RFC 4180 quoting, plus a guard against spreadsheet formula injection (=, +, -, @, tab, CR). */

@@ -43,3 +43,13 @@ export function clip(input: unknown, max: number): string | null {
   const v = input.replace(/[\u0000-\u001f\u007f]/g, '').trim();
   return v ? v.slice(0, max) : null;
 }
+
+/** A share code as issued by newRefCode: 8 lowercase hex characters. Anything else is ignored. */
+export function normalizeRef(input: unknown): string | null {
+  return typeof input === 'string' && /^[a-f0-9]{8}$/i.test(input.trim()) ? input.trim().toLowerCase() : null;
+}
+
+/** shortcut: 32 random bits, so a clash (unique index error -> server_error) is ~1 in 4 billion per pair; add a retry past ~10k signups. */
+export function newRefCode(): string {
+  return [...crypto.getRandomValues(new Uint8Array(4))].map((b) => b.toString(16).padStart(2, '0')).join('');
+}

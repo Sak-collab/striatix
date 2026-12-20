@@ -61,13 +61,13 @@ export const resendMailer: Mailer = async (env, mail) => {
 
 /* ───────── Templates. No health or benefit claims, per the compliance rule. ───────── */
 
-const CONTACT = 'striatixsupps@gmail.com';
+const CONTACT = 'hello@striatix.com';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /** Table layout and inline styles only: that is what Gmail, Outlook and Apple Mail all render. */
-export function confirmationHtml(base: string, unsubscribeUrl: string): string {
-  const b = esc(base), u = esc(unsubscribeUrl);
+export function confirmationHtml(base: string, unsubscribeUrl: string, shareUrl: string): string {
+  const b = esc(base), u = esc(unsubscribeUrl), r = esc(shareUrl);
   const font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <meta name="color-scheme" content="dark"><title>You're on the Striatix waitlist</title></head>
@@ -83,7 +83,10 @@ export function confirmationHtml(base: string, unsubscribeUrl: string): string {
 <td style="padding:9px 16px;border-radius:999px;background:#2A2113;font:600 13px/1 ${font};color:#FFB43B">&#9679;&nbsp; Mango</td><td width="10"></td>
 <td style="padding:9px 16px;border-radius:999px;background:#2A1519;font:600 13px/1 ${font};color:#FF5A78">&#9679;&nbsp; Watermelon</td></tr></table></td></tr>
 <tr><td style="padding:22px 32px 0;font:400 14px/1.6 ${font};color:#8E9993">Seven actives, every dose printed on the label. 30 servings a tub, $1.67 a serving.</td></tr>
-<tr><td style="padding:28px 32px 34px"><a href="${b}" style="display:inline-block;padding:14px 26px;border-radius:999px;background:#FFB43B;background-image:linear-gradient(90deg,#FFB43B,#FF8A1F 55%,#FF5A78);font:600 15px/1 ${font};color:#14201A;text-decoration:none">See what's inside</a></td></tr>
+<tr><td style="padding:28px 32px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1C2420;border-radius:14px"><tr><td style="padding:18px 20px;font:400 14px/1.6 ${font};color:#B9C2BC">
+<span style="font:700 16px/1.4 ${font};color:#F4EFE6">Know someone with a 2 pm slump?</span><br>Share your link. The people who bring the most friends get Striatix first when we launch.<br>
+<a href="${r}" style="font:600 15px/2 ${font};color:#FFB43B;word-break:break-all">${r}</a></td></tr></table></td></tr>
+<tr><td style="padding:24px 32px 34px"><a href="${b}" style="display:inline-block;padding:14px 26px;border-radius:999px;background:#FFB43B;background-image:linear-gradient(90deg,#FFB43B,#FF8A1F 55%,#FF5A78);font:600 15px/1 ${font};color:#14201A;text-decoration:none">See what's inside</a></td></tr>
 </table>
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%"><tr><td style="padding:20px 32px;font:400 12px/1.6 ${font};color:#66716B;text-align:center">
 Striatix Supplements &middot; <a href="mailto:${CONTACT}" style="color:#8E9993">${CONTACT}</a><br>
@@ -91,11 +94,11 @@ You got this because you joined the waitlist at striatix. <a href="${u}" style="
 </td></tr></table></body></html>`;
 }
 
-export function confirmationEmail(to: string, unsubscribeUrl: string): Mail {
+export function confirmationEmail(to: string, unsubscribeUrl: string, shareUrl: string): Mail {
   return {
     to,
     subject: "You're on the Striatix waitlist",
-    html: confirmationHtml(new URL(unsubscribeUrl).origin, unsubscribeUrl),
+    html: confirmationHtml(new URL(unsubscribeUrl).origin, unsubscribeUrl, shareUrl),
     text: [
       "You're on the list. Thank you.",
       '',
@@ -103,6 +106,9 @@ export function confirmationEmail(to: string, unsubscribeUrl: string): Mail {
       '',
       'Two flavours: Mango and Watermelon.',
       '7-in-1 cognitive drink powder. 30 servings. Every dose printed on the label. $1.67 a serving.',
+      '',
+      'Know someone with a 2 pm slump? Share your link. The people who bring the most friends get Striatix first when we launch:',
+      shareUrl,
       '',
       '— Striatix Supplements',
       CONTACT,

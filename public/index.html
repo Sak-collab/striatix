@@ -1289,7 +1289,7 @@ html.easy .rv{opacity:1!important;transform:none!important}
   var wlForm=$('#form'), wlMsg=$('#msg'), wlBtn=wlForm.querySelector('button[type=submit]'),
       wlEmail=$('#email'), wlPlan=$('#planInterest'), wlTrap=wlForm.querySelector('input[name=website]'),
       wlShownAt=Date.now(), WL_DONE='striatix_wl_done';
-  var WL_OK="You're on the list.";
+  var WL_OK="You're on the list. Your share link is in your inbox: friends who join through it move you up.";
   var WL_ERR={
     invalid_email:"That email doesn't look right. Check it and try again.",
     rate_limited:"Too many attempts. Try again in a few minutes.",
@@ -1323,7 +1323,7 @@ html.easy .rv{opacity:1!important;transform:none!important}
     var payload={
       email:v, source:'section', plan_interest:wlPlan.value||null, website:wlTrap?wlTrap.value:'',
       elapsed_ms:Date.now()-wlShownAt, page_path:location.pathname, referrer:document.referrer||null,
-      utm_source:q.get('utm_source'), utm_medium:q.get('utm_medium'), utm_campaign:q.get('utm_campaign')
+      utm_source:q.get('utm_source'), utm_medium:q.get('utm_medium'), utm_campaign:q.get('utm_campaign'), ref:q.get('ref')
     };
     wlBtn.disabled=true;wlSay('Adding you to the list...',false);
     /* the server drops anything sent under 2 s after load as a bot, so a fast (autofilled) visitor waits instead of being lost */
