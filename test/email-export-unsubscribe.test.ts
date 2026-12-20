@@ -155,9 +155,9 @@ describe('GET /admin/waitlist.csv', () => {
     expect(res.headers.get('Content-Type')).toContain('text/csv');
     expect(res.headers.get('Cache-Control')).toBe('no-store');
     const lines = (await res.text()).trim().split('\r\n');
-    expect(lines[0]).toBe('email,created_at,plan_interest,source,utm_source,utm_medium,utm_campaign,confirmed,unsubscribed,ref_code,referred_by');
+    expect(lines[0]).toBe('id,email,created_at,plan_interest,source,utm_source,utm_medium,utm_campaign,confirmed,unsubscribed,ref_code,referred_by');
     expect(lines).toHaveLength(3);
-    expect(lines[1]).toMatch(/^one@example\.com,.+,once,section,,,,0,0,[a-f0-9]{8},$/);
+    expect(lines[1]).toMatch(/^\d+,one@example\.com,.+,once,section,,,,0,0,[a-f0-9]{8},$/);
   });
 
   it('neutralises spreadsheet formulas and quotes special characters', () => {

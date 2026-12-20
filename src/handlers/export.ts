@@ -6,6 +6,7 @@ import { timingSafeEqual } from '../lib/crypto';
  * would hand back people who asked to stop hearing from us.
  */
 export const CSV_COLUMNS = [
+  'id', // referred_by points at this
   'email',
   'created_at',
   'plan_interest',

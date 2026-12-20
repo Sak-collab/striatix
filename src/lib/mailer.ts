@@ -122,6 +122,23 @@ export function confirmationEmail(to: string, unsubscribeUrl: string, shareUrl: 
   };
 }
 
+export function rejoinEmail(to: string, url: string): Mail {
+  return {
+    to,
+    subject: 'Rejoin the Striatix waitlist?',
+    text: [
+      'Someone (hopefully you) asked to put this address back on the Striatix waitlist.',
+      '',
+      `To rejoin, open: ${url}`,
+      '',
+      "If it wasn't you, ignore this email: you stay unsubscribed and won't hear from us again.",
+      '',
+      '— Striatix Supplements',
+      CONTACT,
+    ].join('\n'),
+  };
+}
+
 export interface SignupRow {
   email: string;
   source: string | null;

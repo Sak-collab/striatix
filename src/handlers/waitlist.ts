@@ -1,7 +1,7 @@
 import type { Ctx, Env } from '../env';
 import { pepperedHash, sign } from '../lib/crypto';
 import { corsHeaders, json, originAllowed, sleep } from '../lib/http';
-import { confirmationEmail, maskEmail, resendMailer, type Mailer } from '../lib/mailer';
+import { confirmationEmail, maskEmail, rejoinEmail, resendMailer, type Mailer } from '../lib/mailer';
 import { notifyOwner } from '../lib/notify';
 import { overLimit, pruneRateLimits } from '../lib/ratelimit';
 import { clip, newRefCode, normalizeEmail, normalizePlan, normalizeRef, normalizeSource } from '../lib/validate';
@@ -36,6 +36,12 @@ export async function unsubscribeUrl(env: Env, id: number): Promise<string> {
   const t = await sign(env.IP_HASH_PEPPER!, 'unsubscribe', String(id));
   const base = (env.PUBLIC_BASE_URL || '').replace(/\/$/, '');
   return `${base}/api/unsubscribe?id=${id}&t=${t}`;
+}
+
+/** Signed link that puts an unsubscribed address back on the list; only its owner receives it. */
+export async function rejoinUrl(env: Env, id: number): Promise<string> {
+  const t = await sign(env.IP_HASH_PEPPER!, 'rejoin', String(id));
+  return `${(env.PUBLIC_BASE_URL || '').replace(/\/$/, '')}/api/unsubscribe?id=${id}&t=${t}&rejoin=1`;
 }
 
 export function shareUrl(env: Env, code: string): string {
@@ -112,7 +118,9 @@ async function process(request: Request, env: Env, ctx: Ctx, deps: Deps): Promis
       `INSERT INTO waitlist
          (email, source, plan_interest, page_path, referrer, utm_source, utm_medium, utm_campaign, ip_hash, user_agent, confirmed,
           ref_code, referred_by)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 0, ?11, (SELECT id FROM waitlist WHERE ref_code = ?12))
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 0, ?11,
+               -- a signup from the sharer's own network doesn't count: stops one person filling the raffle with made-up emails
+               (SELECT id FROM waitlist WHERE ref_code = ?12 AND ip_hash IS NOT ?9))
        ON CONFLICT (email) DO NOTHING
        RETURNING id`,
     )
@@ -132,13 +140,14 @@ async function process(request: Request, env: Env, ctx: Ctx, deps: Deps): Promis
       )
       .first<{ id: number }>();
 
+    // Resend's shared test sender (@resend.dev) only delivers to the account owner, so until
+    // our own domain is verified, only the owner notification goes out.
+    const canMail = !env.EMAIL_FROM?.endsWith('@resend.dev');
     if (inserted) {
       const id = inserted.id;
       ctx.waitUntil(
         (async () => {
-          // Resend's shared test sender (@resend.dev) only delivers to the account owner, so until
-          // our own domain is verified, only the owner notification goes out.
-          if (!env.EMAIL_FROM?.endsWith('@resend.dev')) {
+          if (canMail) {
             try {
               await deps.mailer(env, confirmationEmail(email, await unsubscribeUrl(env, id), shareUrl(env, refCode)));
             } catch (err) {
@@ -152,9 +161,24 @@ async function process(request: Request, env: Env, ctx: Ctx, deps: Deps): Promis
           }
         })(),
       );
-    } else {
-      // Already on the list. Re-joining after an unsubscribe is a fresh opt-in.
-      await env.DB.prepare('UPDATE waitlist SET unsubscribed = 0 WHERE email = ?1 AND unsubscribed = 1').bind(email).run();
+    } else if (canMail) {
+      // Already on the list. Mail the address itself, never change it on a stranger's word:
+      // subscribed -> their thank-you email again (with the share link); unsubscribed -> a signed link to re-join.
+      const row = await env.DB.prepare('SELECT id, ref_code, unsubscribed FROM waitlist WHERE email = ?1')
+        .bind(email)
+        .first<{ id: number; ref_code: string | null; unsubscribed: number }>();
+      if (row) {
+        ctx.waitUntil(
+          (async () => {
+            const mail = row.unsubscribed
+              ? rejoinEmail(email, await rejoinUrl(env, row.id))
+              : row.ref_code
+                ? confirmationEmail(email, await unsubscribeUrl(env, row.id), shareUrl(env, row.ref_code))
+                : null;
+            if (mail) await deps.mailer(env, mail);
+          })().catch((err) => console.error(`[waitlist] repeat-signup email failed for id=${row.id}: ${(err as Error).message}`)),
+        );
+      }
     }
 
     if (Math.random() < 0.02) ctx.waitUntil(pruneRateLimits(env.DB, nowSec).catch(() => undefined));

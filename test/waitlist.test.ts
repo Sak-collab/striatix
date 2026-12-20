@@ -77,14 +77,6 @@ describe('idempotency', () => {
     expect(await rows()).toHaveLength(1);
   });
 
-  it('sends the confirmation email only for the first signup', async () => {
-    const h = makeDeps();
-    await submit({ email: 'once@example.com' }, h);
-    h.advance(2 * MINUTE);
-    await submit({ email: 'once@example.com' }, h);
-    expect(h.sent.filter((m) => m.to === 'once@example.com')).toHaveLength(1);
-  });
-
   it('with the Resend test sender, skips the visitor email but still notifies the owner', async () => {
     const h = makeDeps();
     await submit({ email: 'owner-only@example.com' }, h, {}, testEnv({ EMAIL_FROM: 'onboarding@resend.dev', NOTIFY_TO: 'owner@example.com' }));
@@ -110,22 +102,41 @@ describe('idempotency', () => {
     expect(sharer!.ref_code).toMatch(/^[a-f0-9]{8}$/);
     expect(h.sent.find((m) => m.to === 'sharer@example.com')!.text).toContain(`/?ref=${sharer!.ref_code}`);
     h.advance(2 * MINUTE);
-    await submit({ email: 'friend@example.com', ref: sharer!.ref_code.toUpperCase() }, h);
+    await submit({ email: 'friend@example.com', ref: sharer!.ref_code.toUpperCase() }, h, { ip: '198.51.100.5' });
+    await submit({ email: 'sockpuppet@example.com', ref: sharer!.ref_code }, h); // same IP as the sharer
     await submit({ email: 'stranger@example.com', ref: 'deadbeef' }, h, { ip: '203.0.113.99' });
     const rows = await env.DB.prepare('SELECT email, referred_by FROM waitlist ORDER BY id').all<{ email: string; referred_by: number | null }>();
     const by = Object.fromEntries(rows.results.map((r) => [r.email, r.referred_by]));
     expect(by['friend@example.com']).toBe(sharer!.id);
     expect(by['stranger@example.com']).toBeNull();
+    expect(by['sockpuppet@example.com']).toBeNull();
   });
 
-  it('re-joining after unsubscribing clears the unsubscribed flag', async () => {
+  it('signing up again re-sends the share link to a subscribed address', async () => {
+    const h = makeDeps();
+    await submit({ email: 'again@example.com' }, h);
+    h.advance(2 * MINUTE);
+    await submit({ email: 'again@example.com' }, h);
+    const mails = h.sent.filter((m) => m.to === 'again@example.com');
+    expect(mails).toHaveLength(2);
+    expect(mails[1]!.text).toBe(mails[0]!.text);
+  });
+
+  it('an unsubscribed address is only re-added through the signed link mailed to it', async () => {
     const h = makeDeps();
     await submit({ email: 'back@example.com' }, h);
     const env = testEnv();
     await env.DB.prepare('UPDATE waitlist SET unsubscribed = 1').run();
     h.advance(2 * MINUTE);
     await submit({ email: 'back@example.com' }, h);
+    expect((await rows())[0]!.unsubscribed).toBe(1);
+    const mail = h.sent.find((m) => m.subject.startsWith('Rejoin'))!;
+    const link = mail.text.match(/https?:\/\/\S+rejoin=1/)![0];
+    const { handleUnsubscribePost } = await import('../src/handlers/unsubscribe');
+    expect((await handleUnsubscribePost(new Request(link, { method: 'POST' }), env)).status).toBe(200);
     expect((await rows())[0]!.unsubscribed).toBe(0);
+    const forged = link.replace(/t=[^&]+/, 't=' + 'A'.repeat(43));
+    expect((await handleUnsubscribePost(new Request(forged, { method: 'POST' }), env)).status).toBe(400);
   });
 });
 
