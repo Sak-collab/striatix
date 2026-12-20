@@ -84,7 +84,7 @@ export function confirmationHtml(base: string, unsubscribeUrl: string, shareUrl:
 <td style="padding:9px 16px;border-radius:999px;background:#2A1519;font:600 13px/1 ${font};color:#FF5A78">&#9679;&nbsp; Watermelon</td></tr></table></td></tr>
 <tr><td style="padding:22px 32px 0;font:400 14px/1.6 ${font};color:#8E9993">Seven actives, every dose printed on the label. 30 servings a tub, $1.67 a serving.</td></tr>
 <tr><td style="padding:28px 32px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1C2420;border-radius:14px"><tr><td style="padding:18px 20px;font:400 14px/1.6 ${font};color:#B9C2BC">
-<span style="font:700 16px/1.4 ${font};color:#F4EFE6">Know someone with a 2 pm slump?</span><br>Share your link. The people who bring the most friends get Striatix first when we launch.<br>
+<span style="font:700 16px/1.4 ${font};color:#F4EFE6">Win a free tub on launch day</span><br>Share your link. Get 5 friends to join the waitlist through it and you're entered in our launch-day raffle for a free tub.<br>
 <a href="${r}" style="font:600 15px/2 ${font};color:#FFB43B;word-break:break-all">${r}</a></td></tr></table></td></tr>
 <tr><td style="padding:24px 32px 34px"><a href="${b}" style="display:inline-block;padding:14px 26px;border-radius:999px;background:#FFB43B;background-image:linear-gradient(90deg,#FFB43B,#FF8A1F 55%,#FF5A78);font:600 15px/1 ${font};color:#14201A;text-decoration:none">See what's inside</a></td></tr>
 </table>
@@ -107,7 +107,7 @@ export function confirmationEmail(to: string, unsubscribeUrl: string, shareUrl: 
       'Two flavours: Mango and Watermelon.',
       '7-in-1 cognitive drink powder. 30 servings. Every dose printed on the label. $1.67 a serving.',
       '',
-      'Know someone with a 2 pm slump? Share your link. The people who bring the most friends get Striatix first when we launch:',
+      "Win a free tub on launch day: get 5 friends to join the waitlist through your link and you're entered in our launch-day raffle.",
       shareUrl,
       '',
       '— Striatix Supplements',
