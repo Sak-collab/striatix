@@ -539,6 +539,39 @@ footer{overflow:hidden}
 .easy-tg:focus-visible{outline:3px solid var(--mango);outline-offset:3px}
 @media (min-width:761px){.hero-foot{padding-bottom:76px}} /* clears the fixed Easy read and Skip the film buttons */
 @media (max-width:760px){.easy-tg{bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:10px 14px;font-size:.92rem}}
+/* ---- juicy pass: splash film, real-looking fruit, brighter waitlist ---- */
+#film3{height:260vh;height:260svh}
+@media (pointer:coarse){#film3{height:200svh;--fh:200svh}}
+#film3 .shade{background:linear-gradient(90deg,rgba(6,9,7,.88),rgba(6,9,7,.45) 34%,transparent 52%),linear-gradient(0deg,rgba(6,9,7,.6),transparent 34%)}
+.hero{isolation:isolate}
+.hero-fruit{position:absolute;inset:0;pointer-events:none!important;z-index:-1}
+.hero-fruit img{position:absolute;height:auto;opacity:0;filter:brightness(.92) drop-shadow(0 24px 34px rgba(0,0,0,.6));animation:drift 9s ease-in-out infinite}
+.ready .hero-fruit img{opacity:1;transition:opacity 1.1s 1.5s}
+.hero-fruit img:nth-child(1){width:clamp(200px,25vw,420px);right:-1%;top:9%}
+.hero-fruit img:nth-child(2){width:clamp(180px,22vw,360px);left:27%;top:42%;animation-delay:-3s}
+.hero-fruit img:nth-child(3){width:clamp(180px,22vw,360px);left:1%;top:40%;animation-delay:-6s}
+@keyframes drift{50%{transform:translateY(-16px) rotate(7deg)}}
+@media (max-width:720px){.hero-fruit img:nth-child(1){width:44vw;right:-6%;top:20%}.hero-fruit img:nth-child(2){width:40vw;left:-5%;top:38%}.hero-fruit img:nth-child(3){display:none}}
+.flv-fruit{position:absolute;left:-3%;top:clamp(110px,22%,150px);width:min(66%,380px);height:auto;filter:drop-shadow(0 22px 26px rgba(0,0,0,.55));transform:translateZ(60px)}
+.join{padding-top:clamp(300px,44vw,620px)}
+.join-bg{position:absolute;bottom:auto;height:clamp(380px,58vw,820px)}
+.join-bg img{opacity:1}
+.join-bg::after{background:linear-gradient(0deg,#060907 2%,transparent 42%)}
+@media (max-width:760px){
+  .hero-foot{padding-bottom:52px}   /* phones: keeps the email box clear of the two buttons below it */
+  .easy-tg:not(.mini),.skip-film{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  #film3 .shade{background:linear-gradient(0deg,rgba(6,9,7,.96) 24%,rgba(6,9,7,.7) 40%,transparent 58%)}
+}
+/* easier reading for everyone, not only in Easy read */
+:root{--mute:rgba(241,236,225,.86);--mute-ink:#434C46}
+.lbl{font-size:clamp(.88rem,.95vw,1rem);letter-spacing:.1em}
+.hero-tag{max-width:24em;line-height:1.5}
+.wordmark{text-shadow:0 2px 34px rgba(6,9,7,.75)}
+.hero-cta p{font-size:1.15rem}.hero-cta small,.form-note{font-size:.95rem}.ref-note{font-size:1.05rem}
+.cap p,.lead,.flv-txt p,.panel .d{font-size:clamp(1.08rem,1.5vw,1.25rem)}
+.card p,.card li,.glance-grid dd,.glance-grid dt,.qa p{font-size:1.08rem}
+.easy-tg.mini span,.easy-tg.mini i{display:none}   /* shrinks to "Aa" once you scroll, so it stops covering text */
+@media (prefers-reduced-motion:reduce){.hero-fruit img{animation:none;opacity:1}}
 html.easy{font-size:118%}
 html.easy body{line-height:1.7}
 html.easy{--mute:rgba(241,236,225,.9);--mute-ink:#2E3631}
@@ -560,7 +593,7 @@ html.easy .rv{opacity:1!important;transform:none!important}
 </style>
 </head>
 <body>
-<button class="easy-tg" type="button" aria-pressed="false" title="Larger text, stronger contrast, less motion"><b>Aa</b> Easy read <i aria-hidden="true"></i></button>
+<button class="easy-tg" type="button" aria-pressed="false" aria-label="Easy read" title="Larger text, stronger contrast, less motion"><b>Aa</b><span>Easy read</span><i aria-hidden="true"></i></button>
 <a class="joinbar" href="#waitlist" aria-label="Join the waitlist, free"><span>Striatix · $1.67 a serving</span><b>Join free</b></a>
 <div class="glow" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="brain" viewBox="0 0 120 100"><path class="b-fill" d="M58.3 46.9Q59.5 50.0 59.8 53.3Q60.0 56.7 58.8 59.6Q57.7 62.4 56.3 64.8Q54.9 67.2 54.3 69.9Q53.6 72.6 53.1 75.7Q52.5 78.8 51.3 81.4Q50.1 83.9 48.4 85.7Q46.6 87.5 44.8 89.2Q43.0 90.9 41.0 92.4Q39.0 93.8 36.7 93.8Q34.4 93.8 32.2 92.7Q30.0 91.6 28.0 91.1Q25.9 90.7 23.6 91.4Q21.4 92.1 19.0 92.3Q16.5 92.4 14.7 90.6Q12.8 88.9 11.5 86.1Q10.3 83.3 9.1 80.7Q7.9 78.2 6.7 75.8Q5.5 73.5 4.8 70.7Q4.1 67.9 3.7 64.9Q3.4 61.9 2.7 59.1Q2.1 56.2 1.3 53.1Q0.5 50.0 0.7 46.7Q0.9 43.3 2.3 40.4Q3.8 37.6 5.4 35.2Q7.1 32.8 7.9 30.1Q8.8 27.4 9.5 24.3Q10.2 21.2 11.5 18.6Q12.7 16.1 14.3 14.3Q15.9 12.5 17.6 10.8Q19.2 9.1 20.9 7.6Q22.6 6.2 24.5 6.2Q26.4 6.2 28.2 7.3Q30.0 8.4 31.7 8.9Q33.4 9.3 35.2 8.6Q37.1 7.9 39.2 7.7Q41.2 7.6 42.9 9.4Q44.6 11.1 45.8 13.9Q47.0 16.7 48.2 19.3Q49.4 21.8 50.7 24.2Q52.0 26.5 52.9 29.3Q53.9 32.1 54.5 35.1Q55.1 38.1 56.1 40.9Q57.1 43.8 58.3 46.9Z"/><path class="b-fill" d="M61.7 46.9Q60.5 50.0 60.2 53.3Q60.0 56.7 61.2 59.6Q62.3 62.4 63.7 64.8Q65.1 67.2 65.7 69.9Q66.4 72.6 66.9 75.7Q67.5 78.8 68.7 81.4Q69.9 83.9 71.6 85.7Q73.4 87.5 75.2 89.2Q77.0 90.9 79.0 92.4Q81.0 93.8 83.3 93.8Q85.6 93.8 87.8 92.7Q90.0 91.6 92.0 91.1Q94.1 90.7 96.4 91.4Q98.6 92.1 101.0 92.3Q103.5 92.4 105.3 90.6Q107.2 88.9 108.5 86.1Q109.7 83.3 110.9 80.7Q112.1 78.2 113.3 75.8Q114.5 73.5 115.2 70.7Q115.9 67.9 116.3 64.9Q116.6 61.9 117.3 59.1Q117.9 56.2 118.7 53.1Q119.5 50.0 119.3 46.7Q119.1 43.3 117.7 40.4Q116.2 37.6 114.6 35.2Q112.9 32.8 112.1 30.1Q111.2 27.4 110.5 24.3Q109.8 21.2 108.5 18.6Q107.3 16.1 105.7 14.3Q104.1 12.5 102.4 10.8Q100.8 9.1 99.1 7.6Q97.4 6.2 95.5 6.2Q93.6 6.2 91.8 7.3Q90.0 8.4 88.3 8.9Q86.6 9.3 84.8 8.6Q82.9 7.9 80.8 7.7Q78.8 7.6 77.1 9.4Q75.4 11.1 74.2 13.9Q73.0 16.7 71.8 19.3Q70.6 21.8 69.3 24.2Q68.0 26.5 67.1 29.3Q66.1 32.1 65.5 35.1Q64.9 38.1 63.9 40.9Q62.9 43.8 61.7 46.9Z"/><path class="b-fold" d="M55.2 50.0L53.9 55.2L54.1 60.6M50.1 74.9L46.7 77.1L44.0 80.1L42.5 86.9L38.8 88.8L34.5 86.8L30.9 85.7L27.5 83.8L23.7 86.0L18.9 89.6L16.3 84.4L14.9 78.1L11.7 76.0L9.2 72.4L7.7 67.8L6.7 62.9L7.9 57.2L6.5 52.6L2.8 47.0L5.0 41.5L9.5 37.8L11.3 33.6M15.0 17.2L19.0 17.1L22.2 16.6L24.5 11.8L27.7 11.8L30.7 14.0L33.7 13.8L36.4 15.5M46.4 26.9L48.8 30.5L49.9 35.5L51.8 39.9L55.3 44.3L55.2 50.0M49.9 50.0L50.3 55.1L47.4 58.9L47.5 63.8L46.8 68.7L44.3 71.8M36.5 82.0L32.6 81.2L29.2 77.7L26.0 77.7L22.6 77.9L18.1 79.9L16.4 74.3M12.8 61.1L10.0 57.6L10.0 52.5L9.8 47.4L11.9 42.8L14.3 39.0L14.2 33.4L16.5 29.9L18.6 26.3M26.1 17.0L29.3 21.2L31.9 22.2L34.6 22.6L38.1 20.6L41.2 22.1L42.0 28.8L44.1 32.2L45.1 37.0L47.6 40.5L49.7 44.9L49.9 50.0M45.4 50.0L44.5 54.2L44.0 58.2L42.9 61.9L40.9 64.6L39.7 68.6L37.3 71.1L34.8 74.0L31.3 70.7L28.6 71.3M20.6 68.1M15.9 54.1L14.6 50.0L14.4 45.3L17.9 42.3L19.4 39.1L19.3 33.5L21.8 31.5L24.0 29.3L26.5 28.4L28.7 25.9L31.1 29.1M38.5 30.7L40.0 34.6L40.6 39.1L43.3 41.6L43.9 45.8L45.4 50.0M41.3 50.0L39.9 53.5L38.9 56.5L38.5 60.0L36.8 62.5L34.8 64.3L32.6 66.1L30.0 65.5M24.8 65.7L22.9 63.0L22.5 58.9L20.1 57.1L20.2 53.5L20.0 50.0M22.9 40.5L24.0 37.3L25.9 35.2L27.9 34.3M32.1 34.2L34.1 35.4L35.7 37.9L37.9 39.5L38.0 43.7L39.2 46.6L41.3 50.0M36.1 50.0M34.7 57.3L33.0 58.3L31.3 59.1L29.6 58.5L27.8 58.9L26.0 58.3M24.3 53.7M25.3 46.6L25.9 44.3L26.6 41.8L28.3 41.5L29.6 40.9L31.0 41.6L32.8 40.7L33.6 43.5L34.5 45.4L35.6 47.5L36.1 50.0"/><path class="b-fold" d="M64.8 55.5L66.7 60.2L68.7 64.3L69.8 68.8L69.7 75.1L71.6 79.9L75.9 80.3L79.1 82.3L81.2 88.9L85.0 90.7L89.1 85.4L92.4 83.2L96.2 85.7L100.4 87.1L104.2 85.5L106.8 81.4L107.7 75.2L108.9 70.4M113.0 52.5L115.3 47.2L114.9 41.5L111.5 37.3L109.2 33.2L107.6 28.7L105.4 24.9M102.0 14.1L98.6 13.2L95.0 15.0L92.2 13.8L89.3 12.8L86.4 13.9L83.2 13.9L79.9 14.2L77.5 18.3L75.4 22.4L72.0 24.7L70.2 29.5L70.8 36.0M68.8 50.0L71.0 54.8L71.7 59.3L73.5 63.0L73.3 68.6L74.6 73.6L78.5 74.2L80.9 77.6L84.2 78.6L87.4 81.1L90.8 80.0M107.0 56.4L109.7 52.5L110.6 47.4L109.6 42.2L107.0 38.2L103.7 35.6L103.3 30.1L101.1 26.9L99.3 22.3L96.8 18.9L93.5 20.3L90.7 21.1L88.2 23.9L85.0 20.3L81.6 19.3L79.4 23.8L77.6 28.1L76.9 33.6L73.9 36.1L72.5 40.5L70.8 45.0L68.8 50.0M73.6 50.0L74.6 54.4L77.0 57.7L77.9 61.1M83.2 69.6L85.4 73.3L88.5 73.0L91.4 71.4L94.0 70.1L97.9 73.0M104.6 58.6L104.3 54.1L105.1 50.0L104.2 45.8L103.3 41.6L101.2 38.5L99.6 35.2L98.2 31.4L96.2 28.4L93.8 26.9L91.1 29.2L88.8 28.0L86.4 27.8M78.4 38.1L77.4 42.0L77.1 46.1L73.6 50.0M81.0 56.5L81.5 60.0L83.3 62.2L85.2 64.3L87.3 67.0L90.0 63.9M96.9 62.5L97.8 59.2L100.0 57.3L99.2 53.2L100.5 50.0L100.3 46.2L98.0 43.7L97.1 40.6L96.1 36.9L94.1 35.2L91.9 35.2L90.0 33.9L88.1 35.5L85.8 35.0L84.1 37.4L82.4 39.8L82.2 43.8L80.2 46.4M83.5 50.0L84.4 52.4L85.0 54.5L85.4 57.3L87.2 57.7L88.6 59.8L90.4 58.6L92.1 58.4L94.1 58.5L94.5 55.4L95.4 53.6L96.2 51.3M94.2 44.2L93.1 42.6L91.9 40.7L90.3 41.2L89.0 41.3L87.4 41.4M84.9 47.7L83.5 50.0"/></symbol></defs></svg>
@@ -583,6 +616,7 @@ html.easy .rv{opacity:1!important;transform:none!important}
     <canvas id="c1" aria-hidden="true"></canvas>
     <div class="shade"></div><div class="vig"></div><div class="grain"></div>
     <div class="hero" id="top">
+      <div class="hero-fruit" aria-hidden="true"><img src="/film/fruit/f1.webp" alt="" width="640" height="640"><img src="/film/fruit/f3.webp" alt="" width="640" height="640"><img src="/film/fruit/f2.webp" alt="" width="640" height="640"></div>
       <div>
         <h1 class="wordmark" aria-label="Striatix"><span style="--i:0">S</span><span style="--i:1">T</span><span style="--i:2">R</span><span class="st" style="--i:3"><svg class="ico" viewBox="0 0 120 100" aria-hidden="true"><use href="#brain" width="120" height="100"/></svg></span><span style="--i:4">A</span><span style="--i:5">T</span><span class="st" style="--i:6"><svg class="ico" viewBox="0 0 120 100" aria-hidden="true"><use href="#brain" width="120" height="100"/></svg></span><span style="--i:7">X</span></h1>
         <p class="lbl hero-tag">7-in-1 cognitive drink powder · every dose on the label</p>
@@ -633,6 +667,26 @@ html.easy .rv{opacity:1!important;transform:none!important}
 </section>
 
 <!-- FILM 2: orbit to the dose panel -->
+<!-- FILM 3: the juice splash. Frames come from design/ad/hero/hero.py -->
+<section class="film" id="film3" aria-label="Two flavours, one splash">
+  <div class="stage">
+    <canvas id="c3" aria-hidden="true"></canvas><div class="shade"></div><div class="vig"></div>
+    <div class="cap" data-in=".2" data-out="1.2"><span class="lbl">The drink part</span><h2>Tastes like<br><em>a drink.</em></h2><p>Mango or Watermelon, in a glass of cold water. No pills to swallow.</p></div>
+  </div>
+</section>
+
+<section class="flv" id="flavors" aria-label="Two flavours: Mango and Watermelon">
+  <div class="wrap">
+    <div class="flv-head"><p class="lbl rv">Two flavours</p><h2 class="big rv" style="margin-top:18px">Mango or <em>Watermelon.</em></h2><p class="rv">Same seven actives, same doses. Pick the one you'd actually want to drink every afternoon.</p></div>
+    <div class="flv-grid">
+      <article class="flv-card rv"><div class="flv-tub"><img src="/film/spin/001.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></div><img class="flv-fruit" src="/film/fruit/mango.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><div class="flv-stk">Mango<br>flavour</div>
+        <div class="flv-txt"><h3>Mango</h3><p>Sunny, sweet and a little tart.</p></div></article>
+      <article class="flv-card melon rv"><div class="flv-tub"><img src="/film/spin/001.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></div><img class="flv-fruit" src="/film/fruit/melon.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><div class="flv-stk">Water&shy;melon<br>flavour</div>
+        <div class="flv-txt"><h3>Watermelon</h3><p>Fresh, crisp, summer in a shaker.</p></div></article>
+    </div>
+  </div>
+</section>
+
 <section class="film" id="film2" aria-label="The label, up close">
   <div class="stage">
     <canvas id="c2" aria-hidden="true"></canvas><div class="vig"></div><div class="grain"></div>
@@ -763,18 +817,6 @@ html.easy .rv{opacity:1!important;transform:none!important}
   </div>
 </section>
 
-<section class="flv" id="flavors" aria-label="Two flavours: Mango and Watermelon">
-  <div class="wrap">
-    <div class="flv-head"><p class="lbl rv">Two flavours</p><h2 class="big rv" style="margin-top:18px">Mango or <em>Watermelon.</em></h2><p class="rv">Same seven actives, same doses. Pick the one you'd actually want to drink every afternoon.</p></div>
-    <div class="flv-grid">
-      <article class="flv-card rv"><div class="flv-tub"><img src="/film/spin/001.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></div><div class="flv-stk">Mango<br>flavour</div>
-        <div class="flv-txt"><h3>Mango</h3><p>Sunny, sweet and a little tart.</p></div></article>
-      <article class="flv-card melon rv"><div class="flv-tub"><img src="/film/spin/001.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></div><div class="flv-stk">Water&shy;melon<br>flavour</div>
-        <div class="flv-txt"><h3>Watermelon</h3><p>Fresh, crisp, summer in a shaker.</p></div></article>
-    </div>
-  </div>
-</section>
-
 <section class="sec light-sec" id="pricing" data-flavor="mango">
   <div class="wrap">
     <div class="price-head">
@@ -831,7 +873,7 @@ html.easy .rv{opacity:1!important;transform:none!important}
 </section>
 
 <section class="join" id="waitlist">
-  <div class="join-bg" aria-hidden="true"><img src="/film/one/110.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="join-bg" aria-hidden="true"><img src="/film/splash/030.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <p class="lbl rv">Early access</p>
     <h2 class="big rv">Be first when<br><em>the tubs ship.</em></h2>
@@ -907,10 +949,10 @@ html.easy .rv{opacity:1!important;transform:none!important}
   var F1_DROP=40;            // frames 1-40: the drop, played once on load
   var got=0, loaderEl=$('#loader'), lbrain=$('#lbrain');
   lbrain.innerHTML=$('#brain').innerHTML; $$('path',lbrain).forEach(function(pth){pth.setAttribute('pathLength','1');}); // own copy: dashing the shared symbol would dash every logo
-  var f1=Film($('#c1'),'/film/one',200,.62,function(i){if(i<F1_DROP){got++; var k=got/F1_DROP; loaderEl.style.setProperty('--l',k.toFixed(3)); if(got===F1_DROP)lift();}}), f2=Film($('#c2'),'/film/two',70,.5);
-  f1.preload(); setTimeout(f2.preload,1500);
+  var f1=Film($('#c1'),'/film/one',200,.62,function(i){if(i<F1_DROP){got++; var k=got/F1_DROP; loaderEl.style.setProperty('--l',k.toFixed(3)); if(got===F1_DROP)lift();}}), f2=Film($('#c2'),'/film/two',70,.5), f3=Film($('#c3'),'/film/splash',40,.5);
+  f1.preload(); setTimeout(f2.preload,1500); setTimeout(f3.preload,2500);
 
-  var film1=$('#film1'), film2=$('#film2'), caps1=$$('.cap',film1), caps2=$$('.cap',film2),
+  var film1=$('#film1'), film2=$('#film2'), film3=$('#film3'), caps1=$$('.cap',film1), caps2=$$('.cap',film2), caps3=$$('.cap',film3),
       bars=$$('.meter b'), burst=$('#burst'), hero=$('.hero'), nav=$('#nav'), intro=reduce?1:0, introT0=0;
 
   /* intro: a loader counts the opening frames in, lifts, then the tub falls and the wordmark settles */
@@ -921,7 +963,7 @@ html.easy .rv{opacity:1!important;transform:none!important}
 
   var S1=[0,.25,.47,.74,1]; // caption midpoints: each swipe on a phone lands on one
   function near(p,st){return st.reduce(function(a,b){return Math.abs(b-p)<Math.abs(a-p)?b:a;});}
-  if(phone)[[film1,S1],[film2,[0,.9]]].forEach(function(f){f[1].forEach(function(v){var m=document.createElement('i');m.className='snap';m.style.setProperty('--s',v);f[0].appendChild(m);});});
+  if(phone)[[film1,S1],[film2,[0,.9]],[film3,[0,.9]]].forEach(function(f){f[1].forEach(function(v){var m=document.createElement('i');m.className='snap';m.style.setProperty('--s',v);f[0].appendChild(m);});});
   function prog(sec){var r=sec.getBoundingClientRect(), h=sec.offsetHeight-innerHeight; return clamp(-r.top/h);}
   function showCaps(caps,p){
     caps.forEach(function(c){
@@ -934,15 +976,16 @@ html.easy .rv{opacity:1!important;transform:none!important}
   function frame(now){
     var fdt=Math.min(.05,fLast?(now-fLast)/1000:1/60); fLast=now;
     if(introT0&&intro<1) intro=clamp((now-introT0)/1500);
-    var p1=prog(film1), p2=prog(film2);
+    var p1=prog(film1), p2=prog(film2), p3=prog(film3);
     // film 1: intro owns frames 0..F1_DROP, scroll owns the rest
     var introF=(1-Math.pow(1-intro,2))*(F1_DROP-1);
     var q1=phone?near(p1,S1):p1, q2=phone?(p2>.02?1:0):p2; // phones: animation plays itself to the nearest stop
     f1.set(p1>0?F1_DROP-1+q1*(200-F1_DROP):introF); if(intro<1&&p1===0) f1.jump(introF);
     f2.set(q2*69);
-    f1.tick(fdt); f2.tick(fdt);
+    f3.set(3+(phone?(p3>.02?1:0):p3)*36); // starts mid-burst so the first thing seen is never an empty frame
+    f1.tick(fdt); f2.tick(fdt); f3.tick(fdt);
     hero.style.opacity=String(1-clamp(p1/.08)); hero.style.visibility=p1>.09?'hidden':'visible';
-    showCaps(caps1,q1); showCaps(caps2,p2);
+    showCaps(caps1,q1); showCaps(caps2,p2); showCaps(caps3,phone?(p3>.02?1:0):p3); easyTg.classList.toggle('mini',p1>.09);
     bars.forEach(function(b,i){b.parentNode.style.setProperty('--p',clamp((p1-[.12,.36,.6][i])/.24).toFixed(3));b.style.transform='scaleY('+clamp((p1-[.12,.36,.6][i])/.24).toFixed(3)+')';});
     // the glowing crystal opens into the next page
     var k=clamp((p1-.9)/.1), c=f1.at(.496,.496), far=Math.hypot(Math.max(c[0],innerWidth-c[0]),Math.max(c[1],innerHeight-c[1]));
