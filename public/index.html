@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <script>try{if(localStorage.getItem('striatix_easy')==='1')document.documentElement.classList.add('easy')}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+</style>
 <title>Striatix - 7-in-1 Cognitive Drink Powder, $1.67 a Serving</title>
 <meta name="description" content="Striatix is a 7-in-1 drink powder: 150 mg caffeine plus six actives, every dose printed on the label. Mango or Watermelon, $1.67 a serving.">
 <meta name="theme-color" content="#0A0E0C">
@@ -31,7 +33,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/film/splash/001.webp" as="image">
+<link rel="preload" href="/film/burst/001.webp" as="image">
 
 
 <!-- structured data -->
@@ -216,7 +218,7 @@ footer p{font-size:.88rem;max-width:46rem}
 .foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--hair);color:#959D99}
 
 /* reveal on scroll */
-.rv{opacity:0;transform:perspective(900px) translateY(40px) rotateX(-22deg);transform-origin:50% 0;transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .45s var(--ease),transform .55s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
 /* ---------- loader: the brain mark draws itself in as the film loads, then the page opens out of it ---------- */
@@ -242,27 +244,7 @@ footer p{font-size:.88rem;max-width:46rem}
 @media (prefers-reduced-motion:reduce){.loader{display:none}.sc{transform:none!important;opacity:1!important}.odo .col span,.plan.feat::before{transition:none;animation:none}.grain{animation:none}}
 
 /* ================= second half ================= */
-/* THE STACK: a pinned reel, one panel per ingredient (the old site's 01 / 08) */
 .inside{padding:0;background:var(--cream);color:var(--ink);position:relative;z-index:2}
-.reel-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column}
-.reel-bar{display:flex;justify-content:space-between;align-items:center;padding:calc(84px + env(safe-area-inset-top,0px)) var(--gut) 0;gap:20px}
-.reel-count{font:600 clamp(1rem,1.4vw,1.3rem)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.reel-count b{color:var(--green);font-weight:600}
-.reel-prog{flex:1;max-width:340px;height:2px;background:var(--hair-ink);position:relative;overflow:hidden;border-radius:2px}
-.reel-prog i{position:absolute;inset:0;background:var(--green);transform-origin:0 50%;transform:scaleX(var(--p,0))}
-.reel-track{flex:1;display:flex;align-items:stretch;will-change:transform;padding:clamp(20px,4vh,50px) 0 clamp(30px,6vh,70px)}
-.panel{flex:none;width:min(78vw,1100px);padding:0 var(--gut);display:flex;flex-direction:column;justify-content:flex-end;position:relative;border-left:1px solid var(--hair-ink)}
-.panel.intro{width:min(92vw,1250px);border-left:0;justify-content:space-between}
-.panel.intro p{color:var(--mute-ink);font-size:clamp(1rem,1.3vw,1.15rem);max-width:30rem}
-.panel .ix{position:absolute;top:-2vh;left:calc(var(--gut) - .06em);font:600 min(44vh,34vw)/.8 var(--display);letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1.5px rgba(31,93,69,.2);pointer-events:none}
-.panel .layer-tag{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--cream);font:500 .7rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
-.panel .layer-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
-.panel .mg{font:600 clamp(6rem,20vw,19rem)/.8 var(--display);letter-spacing:-.075em;color:var(--green);font-variant-numeric:tabular-nums;margin:clamp(14px,3vh,30px) 0 10px;white-space:nowrap}
-.panel .mg small{font:500 clamp(1rem,2vw,1.6rem) var(--sans);letter-spacing:0;margin-left:.3em;color:var(--ink)}
-.panel h3{font:600 clamp(1.6rem,3.4vw,3rem)/1 var(--display);letter-spacing:-.04em;text-transform:uppercase}
-.panel p.d{margin-top:14px;color:var(--mute-ink);font-size:clamp(.98rem,1.25vw,1.12rem);max-width:28rem}
-.reel-note{position:absolute;left:var(--gut);bottom:calc(18px + env(safe-area-inset-bottom,0px));font:400 .72rem var(--mono);color:var(--mute-ink)}
-@media (max-width:720px){.reel-note{display:none}.panel{width:88vw}.panel.intro{width:94vw}.panel .ix{top:0;font-size:min(36vh,58vw)}.reel-bar{padding-top:calc(76px + env(safe-area-inset-top,0px))}}
 
 
 @keyframes pulse{50%{transform:scale(1.8);opacity:.4}}
@@ -327,8 +309,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:95;pointer-events:none;
 .skip-film,.skip-reel{font:500 .7rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:999px;padding:9px 14px;transition:opacity .4s,background .3s}
 .skip-film{position:absolute;right:var(--gut);bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:6;color:var(--cream);border:1px solid rgba(241,236,225,.3);background:rgba(7,10,8,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .skip-film:hover{background:rgba(7,10,8,.7)}
-.skip-reel{color:var(--mute-ink);border:1px solid var(--hair-ink);margin-left:auto}
-.skip-reel:hover{color:var(--ink)}
 .joinbar{display:none}
 @media (max-width:720px){
   .joinbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:80;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(10,14,12,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(166,235,192,.25);color:var(--cream);text-decoration:none;font:500 .84rem var(--sans);transform:translateY(140%);transition:transform .5s var(--ease)}
@@ -511,16 +491,8 @@ footer{overflow:hidden}
 .tag,.plan-name,.plan-flag,.soon,.save,.psw,.fpk,.plan-sub,.plan-meta,.plan-price .per,.flv-pick span,.panel .layer-tag,.skip-film,.skip-reel,.mix-hint,.spin-hint,.fc-hint,.orb,.orb b,.reel-note{font-size:.9rem!important;letter-spacing:.03em!important}
 .plan-name,.plan-sub,.plan-meta,.plan-price .per,.plan-list .dim{opacity:1!important}
 .plan:not(.feat) :is(.plan-sub,.plan-meta,.per,.dim){color:var(--mute-ink)!important}.plan.feat :is(.plan-sub,.plan-meta,.per){color:var(--mute)!important}
-.reel-note{left:calc(var(--gut) + 76px)}
 /* ingredient pictures */
-.panel .pic{position:absolute;right:-2%;top:-6vh;width:min(56vw,86vh,800px);height:auto;filter:drop-shadow(0 34px 34px rgba(60,30,0,.28));animation:drift 9s ease-in-out infinite;pointer-events:none}
-.panel:nth-child(odd) .pic{animation-delay:-4.5s}
-.panel .mg,.panel h3,.panel .d,.panel .layer-tag,.panel .pic-cap{position:relative;z-index:1}
-@media (max-width:720px){.reel-track{padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))}.panel .pic{width:min(88vw,44svh)!important}}   /* clears the join bar */
 .pic-cap{margin-top:10px;color:var(--mute-ink);font-size:.95rem}
-@media (max-width:720px){.panel .pic{width:min(96vw,50svh);right:-4vw;top:-3vh}}
-@media (prefers-reduced-motion:reduce){.panel .pic{animation:none}}
-html.easy .panel .pic,html.easy .hero-fruit img{animation:none}
 html{overflow-x:clip}
 /* ---- customer pass: splash opening, colour, one reason to believe per section ---- */
 #film3,#film3 .stage{height:100vh!important;height:100svh!important}
@@ -569,21 +541,16 @@ html.easy .tick div{animation:none}
 .sf .r b{white-space:nowrap}
 .sf{height:auto;width:min(100%,520px);margin:0 auto;padding:22px 24px;background:#FFF8EC;color:#111;border-radius:6px;font:400 1.08rem/1.35 Arial,Helvetica,sans-serif;box-shadow:0 40px 80px rgba(0,0,0,.5)}
 .sf h3{font-size:clamp(2rem,3vw,2.6rem)}.sf .r{padding:8px 0}.sf small{font-size:.95rem;margin-top:10px}
-.panel.intro{position:relative}
-.in-tub{position:absolute;right:6%;bottom:2%;height:min(54%,440px);width:auto;filter:drop-shadow(0 26px 24px rgba(40,30,10,.35));transform:rotate(5deg)}
-.panel.intro p{max-width:min(24rem,46%)}
-@media (pointer:fine){.panel.intro{padding-bottom:64px}}
 @media (max-width:760px){
-  .in-tub{position:static;height:auto;width:min(58%,230px);margin:10px auto;transform:none}.panel.intro p{max-width:none}
   #film3 canvas{height:36svh}
   .h2o{gap:12px;padding-bottom:84px}.h2o h1{font-size:clamp(2.1rem,10vw,2.9rem)}.h2o-p{font-size:1.08rem;line-height:1.4}
   .h2o-f{order:2;margin-top:4px}
   .easy-tg span,.easy-tg i{display:none}
   .vs-r:not(.vs-h)>:first-child{background:linear-gradient(90deg,transparent 50%,#174A36 50%);padding-right:50%}
 }
-@media (min-width:761px){.easy-tg.mini{left:auto;right:var(--gut)}.reel-note{left:var(--gut)}}
+@media (min-width:761px){.easy-tg.mini{left:auto;right:var(--gut)}}
 /* ---- the tub stays, the world changes ---- */
-.flv.world{height:520vh;padding:0;position:relative;z-index:2}
+.flv.world{height:460vh;padding:0;position:relative;z-index:2}
 .wd-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--mango)}
 .wd{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink)}
 .wd-m{background:repeating-conic-gradient(from 0deg at 50% 50%,#FFC24F 0 9deg,#FFB02E 9deg 18deg)}
@@ -596,7 +563,6 @@ html.easy .tick div{animation:none}
 .wd-tub{position:absolute;left:50%;top:62%;height:min(56vh,92vw);width:auto;margin:0;transform:translate(-50%,-50%);will-change:transform;filter:drop-shadow(0 34px 30px rgba(60,15,0,.38))}
 .wd-open{position:absolute;left:0;top:0;width:100%;height:100%;visibility:hidden;transform-origin:50% 62%;will-change:transform}
 .wd-cap{position:absolute;left:var(--gut);right:var(--gut);top:50%;text-align:center;text-wrap:balance;font:700 clamp(2rem,4.4vw,4.2rem)/1 var(--display);letter-spacing:-.045em;color:var(--ink);opacity:0;margin:0}
-.wd-end{position:absolute;inset:0;background:var(--cream);clip-path:circle(0 at 50% 50%);will-change:clip-path}
 .easy .fr{display:none}
 .fr{position:absolute;left:50%;top:50%;width:calc(var(--s)*min(24vw,40vh));height:auto;will-change:transform;opacity:0}
 @media (max-width:760px){.flv.world{height:430svh}.wd-open{left:-30%!important;width:160%!important}.wd h3{font-size:25vw;top:22svh}.wd-w h3{font-size:14.2vw}.wd-tub{top:52%;height:auto;width:62vw}.fr{width:calc(var(--s)*34vw)}.wd p{bottom:142px}}
@@ -609,7 +575,47 @@ html.easy .tick div{animation:none}
 .n1{width:min(30vw,440px);right:-7vw;bottom:-9vw;filter:blur(5px)}
 .n2{width:min(17vw,250px);left:40%;top:-5vw;filter:blur(3px)}
 @media (max-width:760px){.near{display:none}}
-.reel-stage{transition:background-color .7s}
+/* ---- opening wordmark, behind the tub ---- */
+.wm{position:absolute;left:0;right:0;top:clamp(66px,9vh,92px);margin:0;text-align:center;white-space:nowrap;font:700 min(22.8vw,46vh)/.76 var(--display);letter-spacing:-.055em;color:#FFF8EC;will-change:transform}
+.wm span{display:inline-block;transform:translateY(60%) rotate(6deg);opacity:0;transition:transform .9s calc(var(--i)*55ms) cubic-bezier(.2,1.5,.4,1),opacity .3s calc(var(--i)*55ms)}
+.ready .wm span{transform:none;opacity:1}
+.easy .wm span{transition:none}
+@media (min-width:761px){
+  #film3 canvas{top:15%;left:32%;width:68%}
+  .h2o{top:auto;bottom:clamp(20px,4vh,44px);transform:none;gap:clamp(10px,1.7vh,18px);width:min(40vw,580px)}
+  .h2o h1{font-size:clamp(2rem,min(3.7vw,6.6vh),4rem);line-height:1}
+}
+@media (max-width:760px){.wm{top:84px;font-size:22.8vw}#film3 canvas{margin-top:92px}}
+.easy-tg{left:auto;right:var(--gut)}
+/* ---- swap calculator ---- */
+.swap{background:var(--mint);color:var(--ink);padding:clamp(80px,10vw,140px) 0;position:relative;z-index:2}
+.swap .big{max-width:13ch}
+.swp{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,64px);margin-top:clamp(30px,4vw,56px);align-items:stretch}
+.sw-in{display:grid;gap:16px;align-content:start}
+.sw-row{background:#FFF8EC;border-radius:24px;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:12px 16px;align-items:center}
+.sw-row b{font-size:1.25rem;letter-spacing:-.02em}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:#FFF8EC;font:600 1.5rem/1 var(--display);cursor:pointer;transition:transform .15s}
+.step button:active{transform:scale(.88)}.step button:disabled{opacity:.25;cursor:default}
+.step output{min-width:1.6em;text-align:center;font:700 2rem/1 var(--display);font-variant-numeric:tabular-nums}
+.sw-row label{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:1.05rem}
+.sw-row input{width:5em;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(20,32,26,.4);background:#fff;color:var(--ink);font:600 1.05rem var(--sans)}
+.sw-out{background:#174A36;color:#FFF8EC;border-radius:28px;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:26px;justify-content:space-between}
+.sw-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:1.1rem;margin-bottom:10px}
+.sw-l b{font:700 clamp(1.5rem,2.4vw,2.2rem)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw-b{height:22px;border-radius:99px;background:rgba(255,248,236,.14);overflow:hidden}
+.sw-b i{display:block;height:100%;width:100%;border-radius:99px;background:#FFF8EC;transform:translateX(-100%);transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+.sw-b.us i{background:var(--juice)}
+.sw-g{display:grid;gap:18px}
+.sw-say{font:600 clamp(1.5rem,2.5vw,2.3rem)/1.1 var(--display);letter-spacing:-.03em;margin:0;min-height:2.2em}
+.sw-say em{font-style:normal;color:var(--mango)}
+.sw-n{font-size:1rem;margin-top:16px;max-width:62ch}
+.how{list-style:none;margin:clamp(30px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:h}
+.how li{counter-increment:h;border-top:3px solid var(--ink);padding-top:14px;font:600 clamp(1.2rem,1.9vw,1.7rem)/1.15 var(--display);letter-spacing:-.02em}
+.how li::before{content:counter(h);display:block;font-size:1rem;margin-bottom:6px;color:#174A36}
+@media (max-width:760px){.swp{grid-template-columns:1fr}.how{grid-template-columns:1fr}}
+.easy .sw-b i{transition:none}
+@media (max-width:760px){.easy .h2o .fake{display:flex;flex-direction:column;align-items:stretch;border-radius:28px}.easy .h2o .fake .btn{justify-content:center}}
 .inside{--mute-ink:#2E3631}.inside .lbl{color:var(--ink)}
 .vs-r>:nth-child(2){display:flex;align-items:center}
 .vs-r:not(.vs-h)>:nth-child(n+2)::before{content:"\2715";flex:none;display:inline-grid;place-items:center;width:1.7em;height:1.7em;margin-right:.7em;border-radius:50%;background:#F3C9BD;color:#8E1F0C;font-weight:700;font-size:.85em;transform:scale(0) rotate(-120deg);transition:transform .6s cubic-bezier(.3,1.7,.5,1)}
@@ -637,6 +643,127 @@ html.easy .rv{opacity:1!important;transform:none!important}
 .glance-grid dd{margin:0;font:500 clamp(1.1rem,1.5vw,1.3rem)/1.45 var(--sans);color:var(--ink)}
 .glance-grid dd a{color:var(--ink)}
 @media (max-width:860px){.glance-grid{grid-template-columns:1fr}.glance-grid div{grid-template-columns:1fr;gap:4px}}
+/* ---- ingredient lab ---- */
+.lab{--mute-ink:#2E3631;position:relative;z-index:2;isolation:isolate;overflow:hidden;color:var(--ink);background:#F7C98F;margin-top:-100vh;margin-top:-100svh;border-radius:36px 36px 0 0;box-shadow:0 -20px 60px rgba(90,40,0,.25);min-height:100vh;min-height:100svh;padding:clamp(84px,11vh,110px) var(--gut) 30px;display:flex;flex-direction:column;gap:clamp(12px,2vh,24px)}
+.lab-bg{position:absolute;inset:0;z-index:-2}
+.lab-fx{position:absolute;inset:0;z-index:-1;pointer-events:none}.lab-fx img{position:absolute;height:auto}
+.lab-h{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap}
+.lab-h .big{font-size:clamp(2rem,3.8vw,3.8rem);margin:0}.lab .big em,.lab .big em .sc{color:#174A36!important}
+.lab-h p{font-size:clamp(1.1rem,1.5vw,1.3rem);margin:0}
+.lab-ps{flex:1;display:grid}
+.lab-p{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px}
+.lab-p[hidden]{display:none}
+.lab-tag{display:inline-block;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--cream);font:600 1rem/1 var(--sans)}
+.lab .mg{font:700 min(19vw,34vh)/.8 var(--display);letter-spacing:-.07em;color:#174A36;font-variant-numeric:tabular-nums;margin:clamp(12px,2.4vh,26px) 0 clamp(10px,2vh,20px);white-space:nowrap}
+.lab .mg small{font:600 clamp(1.2rem,2.2vw,2rem) var(--sans);letter-spacing:0;margin-left:.3em;color:var(--ink)}
+.lab h3{font:700 clamp(1.7rem,3.2vw,3rem)/1 var(--display);letter-spacing:-.04em;margin:0}
+.lab .d{font-size:clamp(1.1rem,1.5vw,1.35rem);line-height:1.4;max-width:30rem;margin:12px 0 0}
+.lab-pic{justify-self:center;width:min(54vw,84vh);margin:-15vh -6vw;height:auto;filter:drop-shadow(0 30px 28px rgba(60,30,0,.28))}
+.lab-t{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.lab-t button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 12px;border:0;border-radius:20px;background:rgba(255,248,236,.72);color:var(--ink);font:500 1rem/1.15 var(--sans);cursor:pointer;transition:transform .3s cubic-bezier(.2,1.6,.4,1),background-color .2s,color .2s}
+.lab-t img{width:64px;height:64px;object-fit:contain;transform:scale(1.55);transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
+.lab-t b{font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.lab-t button[aria-selected=true]{background:var(--ink);color:var(--cream);transform:translateY(-8px)}
+@media (hover:hover){.lab-t button:hover img{transform:scale(1.85) rotate(-8deg)}}
+.lab-t button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.lab-n{font-size:1rem;margin:0}
+/* ---- menu, skip, tap sizes ---- */
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:999px;background:var(--juice);color:var(--ink);font:600 1rem/1 var(--sans)}
+.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:0;top:54px;width:min(78vw,320px);padding:10px;border-radius:24px;background:#FFF8EC;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.menu div a{display:flex;align-items:center;min-height:52px;padding:0 18px;border-radius:16px;color:var(--ink);text-decoration:none;font:600 1.2rem/1 var(--display);letter-spacing:-.02em}
+.menu div a:last-child{background:var(--juice);margin-top:6px}
+@media (max-width:58em){.menu{display:block}.nav .btn{display:none}}
+.wd-skip{position:absolute;z-index:4;left:var(--gut);bottom:calc(24px + env(safe-area-inset-bottom,0px));min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:999px;background:rgba(20,32,26,.86);color:#FFF8EC;font:600 1rem/1 var(--sans);text-decoration:none}
+@media (max-width:760px){
+  .lab{padding-top:92px;padding-bottom:40px}
+  .lab-p{grid-template-columns:1fr;position:relative;align-content:end;min-height:44svh}
+  .lab-x{position:relative;z-index:1}
+  .lab-pic{position:absolute;right:-6vw;top:-9svh;margin:0;width:min(70vw,38svh)}
+  .wd-skip{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .lab .mg{font-size:min(30vw,18svh)}
+  .lab-t{grid-template-columns:repeat(4,1fr);gap:8px}.lab-t button{padding:6px 2px 10px;font-size:.86rem}.lab-t img{width:46px;height:46px}
+  .easy .lab-t{grid-template-columns:repeat(2,1fr)}
+  .brand,.foot-links a,main button,main .btn{min-height:44px}
+  .brand,.foot-links a,footer a{display:inline-flex;align-items:center}
+  footer a{min-height:44px}
+}
+.easy .lab-fx{display:none}
+
+/* round 7: the second half gets one idea per section */
+.sec{padding:clamp(72px,8vw,112px) 0}
+.who{background:#0F1512}.who .big{text-align:center;margin:0 0 clamp(30px,4vw,54px)}
+.deal{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,20px)}
+.deal article{display:flex;flex-direction:column;min-height:clamp(300px,27vw,400px);padding:24px;border-radius:28px;background:var(--c);color:var(--ink);transition:transform .7s cubic-bezier(.2,1.3,.4,1)}
+.deal p{font-weight:600;font-size:1rem;margin:0}.deal h3{font:700 clamp(1.8rem,2.7vw,2.7rem)/.98 var(--display);letter-spacing:-.045em;margin:auto 0 14px}.deal span{font-size:1.08rem;line-height:1.4}
+.deal.wait article{transform:translateX(var(--x)) rotate(var(--r))}
+@media (hover:hover){.deal article:hover{transform:translateY(-12px) rotate(-1.5deg);transition-duration:.35s}}
+.facts{background:#1F5D45;padding:clamp(72px,8vw,112px) 0}
+.facts .lbl,.facts-copy p{color:var(--cream)}
+.facts-tub{display:block;width:min(24vw,330px);height:auto;margin-top:26px;filter:drop-shadow(0 30px 26px rgba(0,0,0,.35))}
+.sf{transition:clip-path 1s cubic-bezier(.3,.8,.3,1),transform 1s cubic-bezier(.2,1.2,.4,1)}
+.sf.wait{clip-path:inset(0 0 88% 0);transform:rotate(-4deg)}
+.price-head{position:relative}.price-head>p:not(.lbl){max-width:33rem;font-size:1.08rem}
+.px-tub,.px-f{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(0 24px 20px rgba(80,40,0,.25))}
+.px-tub{width:min(17vw,230px);left:2%;top:0;transform:rotate(-8deg)}
+.px-f{width:min(30vw,430px);right:-6%;top:-14%;transition:transform .6s cubic-bezier(.2,1.5,.4,1),opacity .25s}
+#pricing:not([data-flavor=watermelon]) .px-w,#pricing[data-flavor=watermelon] .px-m{opacity:0;transform:scale(.2) rotate(-120deg)}
+#pricing{background:color-mix(in oklab,var(--pick) 26%,var(--cream))}
+#faq{background:#FFC4CB;color:var(--ink)}#faq :is(h2,h2 em,.lbl,summary,p,a){color:var(--ink)!important}#faq .qa,#faq .faq{border-color:rgba(20,32,26,.25)}#faq .qa summary i{border-color:var(--ink)}#faq .qa summary i::before,#faq .qa summary i::after{background:var(--ink)}#faq summary::after,#faq summary::marker{color:var(--ink)}
+.join{padding-top:clamp(250px,34vw,500px);padding-bottom:clamp(72px,8vw,112px)}
+@media (max-width:980px){.deal{grid-template-columns:1fr 1fr}.deal article{min-height:270px}}
+@media (max-width:720px){
+  .deal{gap:10px}.deal article{min-height:250px;padding:18px 16px;border-radius:22px}.deal h3{font-size:1.65rem}.deal p,.deal span{font-size:1rem}
+  .deal.wait article{transform:translateY(40px) rotate(var(--r))}
+  .facts-tub{display:none}
+  .price-head{padding-top:150px}.px-tub{width:128px;left:18%}.px-f{width:210px;right:0;top:-24px}
+  .sec{padding-top:96px}.deal p{margin-bottom:14px}
+  .plan.feat{order:-1}.plan:not(.feat) :is(hr,.plan-list){display:none}
+}
+.easy .deal{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.easy .deal article,.easy .sf,.easy .px-f{transition:none}
+@media (prefers-reduced-motion:reduce){.deal article,.sf,.px-f{transition:none}}
+
+/* round 8: shorter phone page */
+.fold summary{display:none}
+@media (max-width:760px){
+  .flv.world{height:330svh}
+  .sec,.vs,.swap,.facts{padding-top:88px;padding-bottom:56px}
+  .fold summary{display:flex;align-items:center;justify-content:space-between;min-height:60px;margin-top:22px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--cream);font:600 1.15rem/1.2 var(--sans);cursor:pointer;list-style:none}
+  .fold summary::-webkit-details-marker{display:none}
+  .fold summary::after{content:"+";font-size:1.7rem;color:var(--mango)}.fold[open] summary::after{content:"\2212"}
+  .facts .fold summary{background:var(--cream);color:var(--ink)}.facts .fold summary::after{color:var(--green)}
+  .facts .fc-wrap{margin-top:20px}
+  .how{gap:0;margin-top:24px}.how li{display:flex;gap:14px;align-items:center;border-top-width:2px;padding:12px 0;font-size:1.15rem}.how li::before{margin:0}
+  .vs-t{margin-top:22px}.vs-r>*{padding:10px 14px}.vs-r:not(.vs-h)>:nth-child(n+2)::before{margin-right:.5em}
+  .deal article{min-height:205px}
+  .plans{gap:12px}.plan{padding:22px;gap:12px}.plan:not(.feat) .plan-meta{display:none}
+  .plan:not(.feat) .per{display:none}  .plan:not(.feat){display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}.plan:not(.feat)>*{grid-column:1}.plan:not(.feat) .btn{grid-column:2;grid-row:1/4;padding-inline:18px}
+  .qa summary{padding:15px 0}
+}
+
+/* round 9, PC only: one tub flies down the page and lands in each .slot. Anywhere else the slots are plain pictures or hidden. */
+.fly{display:none}
+.toprow .slot,.deal .slot,.faq-grid .slot,.pile{display:none}
+@media (min-width:1100px){
+  .slot{height:auto}
+  .fly-on .slot{visibility:hidden}
+  .fly-on .fly{display:block;position:fixed;left:0;top:0;width:300px;height:auto;z-index:40;pointer-events:none;will-change:transform;filter:drop-shadow(0 26px 20px rgba(20,20,0,.32))}
+  .toprow{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .toprow .big{flex:none;padding-bottom:34px}
+  .toprow .slot{display:block;width:250px;margin:-30px 24px -14px 0}
+  .toprow+.vs-t,.toprow+.fold .swp{margin-top:0}
+  .pile{display:flex;flex-direction:column;justify-content:flex-end;flex:none;width:196px;height:200px;margin:0 0 6px auto}
+  .pile div{display:flex;justify-content:center}.pile img{flex:none;width:48px;height:100px;object-fit:contain;object-position:50% 100%;animation:drop .55s cubic-bezier(.3,1.5,.5,1) both}.pile img+img{margin-left:calc(var(--lap)*-1)}
+  .pile [data-k=c] img{height:84px}
+  @keyframes drop{from{transform:translateY(-190px) rotate(-14deg);opacity:0}}
+  .deal{grid-template-columns:1fr 1fr 236px 1fr 1fr;align-items:center}
+  .deal .slot{display:block;width:250px;margin:0 -7px}
+  .deal h3{font-size:clamp(1.7rem,2.25vw,2.2rem)}.deal article{padding:22px 20px}
+  .deal article:nth-of-type(1){--x:210%}.deal article:nth-of-type(2){--x:105%}.deal article:nth-of-type(3){--x:-105%}.deal article:nth-of-type(4){--x:-210%}
+  .faq-grid .slot{display:block;width:270px;margin:26px 0 0 30px}
+}
+.easy .pile img{animation:none}
 </style>
 </head>
 <body>
@@ -650,8 +777,9 @@ html.easy .rv{opacity:1!important;transform:none!important}
 <nav class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Striatix home"><svg class="ico" viewBox="0 0 120 100" aria-hidden="true"><use href="#brain" width="120" height="100"/></svg><span>STRIATIX</span></a>
   <div class="nav-r">
-    <div class="nav-links"><a href="#flavors">Flavors</a><a href="#inside">What's inside</a><a href="#compare">Why us</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <div class="nav-links"><a href="#flavors">Flavors</a><a href="#inside">What's inside</a><a href="#compare">Why us</a><a href="#swap">Calculator</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
     <a class="btn" href="#waitlist">Join the waitlist</a>
+    <details class="menu"><summary>Menu</summary><div><a href="#flavors">Flavors</a><a href="#inside">What's inside</a><a href="#compare">Why us</a><a href="#swap">Calculator</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#waitlist">Join the waitlist</a></div></details>
   </div>
 </nav>
 
@@ -659,8 +787,9 @@ html.easy .rv{opacity:1!important;transform:none!important}
 <!-- FILM 1: the tub drops, the lid twists off, the camera dives into the powder -->
 <section class="film" id="film3" aria-label="Striatix">
   <div class="stage">
+    <p class="wm" aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">T</span><span style="--i:2">R</span><span style="--i:3">I</span><span style="--i:4">A</span><span style="--i:5">T</span><span style="--i:6">I</span><span style="--i:7">X</span></p>
     <canvas id="c3" aria-hidden="true"></canvas>
-    <img class="near n1" src="/film/fruit/f2.webp" alt="" aria-hidden="true"><img class="near n2" src="/film/fruit/f3.webp" alt="" aria-hidden="true">
+    <img class="near n1" src="/film/fruit/f2.webp" alt="" aria-hidden="true">
     <div class="h2o" id="top">
       <p class="lbl">Mango or Watermelon drink powder</p>
       <h1>The focus drink with <em>nothing to hide.</em></h1>
@@ -682,37 +811,45 @@ html.easy .rv{opacity:1!important;transform:none!important}
     <div class="wd-fr" aria-hidden="true"><img class="fr m" src="/film/fruit/f1.webp" alt="" data-x="-34" data-y="-22" data-r="-20" style="--s:1.25" loading="lazy" decoding="async"><img class="fr m" src="/film/fruit/f2.webp" alt="" data-x="33" data-y="20" data-r="16" style="--s:1.35" loading="lazy" decoding="async"><img class="fr m" src="/film/fruit/f2.webp" alt="" data-x="-33" data-y="19" data-r="-30" style="--s:0.95" loading="lazy" decoding="async"><img class="fr m" src="/film/fruit/f1.webp" alt="" data-x="35" data-y="-25" data-r="40" style="--s:0.85" loading="lazy" decoding="async"><img class="fr m" src="/film/fruit/f1.webp" alt="" data-x="-22" data-y="34" data-r="70" style="--s:0.55" loading="lazy" decoding="async"><img class="fr m" src="/film/fruit/f2.webp" alt="" data-x="14" data-y="-37" data-r="-60" style="--s:0.55" loading="lazy" decoding="async"><img class="fr w" src="/film/fruit/f3.webp" alt="" data-x="-33" data-y="-20" data-r="-24" style="--s:1.35" loading="lazy" decoding="async"><img class="fr w" src="/film/fruit/f3.webp" alt="" data-x="34" data-y="18" data-r="28" style="--s:1.45" loading="lazy" decoding="async"><img class="fr w" src="/film/fruit/f3.webp" alt="" data-x="-33" data-y="19" data-r="150" style="--s:1" loading="lazy" decoding="async"><img class="fr w" src="/film/fruit/f3.webp" alt="" data-x="33" data-y="-27" data-r="-70" style="--s:0.95" loading="lazy" decoding="async"><img class="fr w" src="/film/fruit/f3.webp" alt="" data-x="23" data-y="35" data-r="100" style="--s:0.6" loading="lazy" decoding="async"><img class="fr w" src="/film/fruit/f3.webp" alt="" data-x="-14" data-y="-37" data-r="200" style="--s:0.6" loading="lazy" decoding="async"></div>
     <img class="wd-tub" src="/film/fruit/tub.webp" alt="The Striatix tub" width="720" height="900" decoding="async">
     <canvas class="wd-open" aria-hidden="true"></canvas>
+    <a class="wd-skip" href="#inside">Skip to ingredients</a>
     <p class="wd-cap">Seven actives. One scoop.</p>
-    <div class="wd-end"></div>
   </div>
 </section>
 
 
 <!-- the crystal opens into this page -->
-<section class="inside" id="inside" aria-label="What's inside">
-  <div class="reel-stage">
-    <div class="reel-bar"><p class="lbl">What's inside</p><a class="skip-reel" href="#compare">Skip</a><span class="reel-prog"><i></i></span><span class="reel-count" aria-hidden="true"><b>00</b> / 08</span></div>
-    <div class="reel-track">
-      <article class="panel intro"><h2 class="big">Here's what<br><em>you're drinking.</em></h2><img class="in-tub" src="/film/fruit/tub.webp" alt="" width="720" height="900" loading="lazy"><p>Seven active ingredients, and exactly how much of each is in one scoop. Keep scrolling.</p></article>
-      <article class="panel"><span class="ix" aria-hidden="true">01</span><span class="layer-tag">Wake up</span>
-        <div class="mg"><span class="cnt" data-to="150">0</span><small>mg</small></div><h3>Caffeine Anhydrous</h3><p class="d">Fast-acting, for alertness. Half of a typical two-can day.</p><p class="pic-cap">Pictured: coffee beans, a natural source of caffeine.</p><img class="pic" src="/film/ing/caffeine.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
-      <article class="panel"><span class="ix" aria-hidden="true">02</span><span class="layer-tag">Stay smooth</span>
-        <div class="mg"><span class="cnt" data-to="200">0</span><small>mg</small></div><h3>L-Theanine</h3><p class="d">Paired with the caffeine for calm, even focus.</p><p class="pic-cap">Pictured: tea leaves, a natural source of L-Theanine.</p><img class="pic" src="/film/ing/theanine.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
-      <article class="panel"><span class="ix" aria-hidden="true">03</span><span class="layer-tag">Stay smooth</span>
-        <div class="mg"><span class="cnt" data-to="750">0</span><small>mg</small></div><h3>L-Tyrosine</h3><p class="d">An amino acid that supports focus when you are short on sleep or stretched thin.</p><p class="pic-cap">Pictured: cheese, a food with tyrosine. Not in the tub.</p><img class="pic" src="/film/ing/tyrosine.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
-      <article class="panel"><span class="ix" aria-hidden="true">04</span><span class="layer-tag">Build up</span>
-        <div class="mg"><span class="cnt" data-to="750">0</span><small>mg</small></div><h3>Lion's Mane Extract (4:1)</h3><p class="d">Supports memory and cognitive function, day after day.</p><p class="pic-cap">Pictured: a lion's mane mushroom.</p><img class="pic" src="/film/ing/mane.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
-      <article class="panel"><span class="ix" aria-hidden="true">05</span><span class="layer-tag">Build up</span>
-        <div class="mg"><span class="cnt" data-to="250">0</span><small>mg</small></div><h3>HydroCurc</h3><p class="d">Water-dispersible curcumin. Mixes clean, so no yellow residue in the shaker. Not a stimulant.</p><p class="pic-cap">Pictured: turmeric root, where curcumin comes from.</p><img class="pic" src="/film/ing/curcumin.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
-      <article class="panel"><span class="ix" aria-hidden="true">06</span><span class="layer-tag">Build up</span>
-        <div class="mg"><span class="cnt" data-to="150">0</span><small>mg</small></div><h3>Magnesium Malate</h3><p class="d">Supports brain energy. The malic acid adds a natural tartness to the flavor.</p><p class="pic-cap">Pictured: almonds, a food with magnesium. Not in the tub.</p><img class="pic" src="/film/ing/magnesium.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
-      <article class="panel"><span class="ix" aria-hidden="true">07</span><span class="layer-tag">Build up</span>
-        <div class="mg"><span class="cnt" data-to="15">0</span><small>mg</small></div><h3>Vitamin B-Complex</h3><p class="d">B6, B9 and B12, which support normal energy metabolism.</p><p class="pic-cap">Pictured: bananas, a food with vitamin B6. Not in the tub.</p><img class="pic" src="/film/ing/bvit.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
-      <article class="panel"><span class="ix" aria-hidden="true">08</span><span class="layer-tag">The drink part</span>
-        <div class="mg">~2,000<small>mg</small></div><h3>Flavor System</h3><p class="d">Why it tastes like a drink, not a supplement.</p><img class="pic" src="/film/fruit/mango.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
-    </div>
-    <p class="reel-note">Plus 1–2% silicon dioxide so the powder stays free-flowing.</p>
+<section class="lab" id="inside" aria-label="What's inside">
+  <div class="lab-bg" aria-hidden="true"></div><div class="lab-fx" aria-hidden="true"></div>
+  <div class="lab-h"><h2 class="big">Here's what <em>you're drinking.</em></h2><p>Seven actives, every dose shown. Tap one.</p></div>
+  <div class="lab-ps">
+    <article class="lab-p" role="tabpanel" id="lp0" aria-labelledby="lt0"><div class="lab-x"><span class="lab-tag">Wake up</span>
+        <div class="mg"><span class="cnt" data-to="150">0</span><small>mg</small></div><h3>Caffeine Anhydrous</h3><p class="d">Fast-acting, for alertness. Half of a typical two-can day.</p><p class="pic-cap">Pictured: coffee beans, a natural source of caffeine.</p></div><img class="lab-pic" src="/film/ing/caffeine.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
+    <article class="lab-p" role="tabpanel" id="lp1" aria-labelledby="lt1"><div class="lab-x"><span class="lab-tag">Stay smooth</span>
+        <div class="mg"><span class="cnt" data-to="200">0</span><small>mg</small></div><h3>L-Theanine</h3><p class="d">Paired with the caffeine for calm, even focus.</p><p class="pic-cap">Pictured: tea leaves, a natural source of L-Theanine.</p></div><img class="lab-pic" src="/film/ing/theanine.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
+    <article class="lab-p" role="tabpanel" id="lp2" aria-labelledby="lt2"><div class="lab-x"><span class="lab-tag">Stay smooth</span>
+        <div class="mg"><span class="cnt" data-to="750">0</span><small>mg</small></div><h3>L-Tyrosine</h3><p class="d">An amino acid that supports focus when you are short on sleep or stretched thin.</p><p class="pic-cap">Pictured: cheese, a food with tyrosine. Not in the tub.</p></div><img class="lab-pic" src="/film/ing/tyrosine.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
+    <article class="lab-p" role="tabpanel" id="lp3" aria-labelledby="lt3"><div class="lab-x"><span class="lab-tag">Build up</span>
+        <div class="mg"><span class="cnt" data-to="750">0</span><small>mg</small></div><h3>Lion's Mane Extract (4:1)</h3><p class="d">Supports memory and cognitive function, day after day.</p><p class="pic-cap">Pictured: a lion's mane mushroom.</p></div><img class="lab-pic" src="/film/ing/mane.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
+    <article class="lab-p" role="tabpanel" id="lp4" aria-labelledby="lt4"><div class="lab-x"><span class="lab-tag">Build up</span>
+        <div class="mg"><span class="cnt" data-to="250">0</span><small>mg</small></div><h3>HydroCurc</h3><p class="d">Water-dispersible curcumin. Mixes clean, so no yellow residue in the shaker. Not a stimulant.</p><p class="pic-cap">Pictured: turmeric root, where curcumin comes from.</p></div><img class="lab-pic" src="/film/ing/curcumin.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
+    <article class="lab-p" role="tabpanel" id="lp5" aria-labelledby="lt5"><div class="lab-x"><span class="lab-tag">Build up</span>
+        <div class="mg"><span class="cnt" data-to="150">0</span><small>mg</small></div><h3>Magnesium Malate</h3><p class="d">Supports brain energy. The malic acid adds a natural tartness to the flavor.</p><p class="pic-cap">Pictured: almonds, a food with magnesium. Not in the tub.</p></div><img class="lab-pic" src="/film/ing/magnesium.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
+    <article class="lab-p" role="tabpanel" id="lp6" aria-labelledby="lt6"><div class="lab-x"><span class="lab-tag">Build up</span>
+        <div class="mg"><span class="cnt" data-to="15">0</span><small>mg</small></div><h3>Vitamin B-Complex</h3><p class="d">B6, B9 and B12, which support normal energy metabolism.</p><p class="pic-cap">Pictured: bananas, a food with vitamin B6. Not in the tub.</p></div><img class="lab-pic" src="/film/ing/bvit.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
+    <article class="lab-p" role="tabpanel" id="lp7" aria-labelledby="lt7"><div class="lab-x"><span class="lab-tag">The drink part</span>
+        <div class="mg">~2,000<small>mg</small></div><h3>Flavor System</h3><p class="d">Why it tastes like a drink, not a supplement.</p></div><img class="lab-pic" src="/film/fruit/mango.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></article>
   </div>
+  <div class="lab-t" role="tablist" aria-label="Ingredients">
+    <button type="button" role="tab" id="lt0" aria-controls="lp0" aria-selected="true"><img src="/film/ing/caffeine.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><b>Caffeine</b><span>150 mg</span></button>
+    <button type="button" role="tab" id="lt1" aria-controls="lp1" aria-selected="false"><img src="/film/ing/theanine.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><b>L-Theanine</b><span>200 mg</span></button>
+    <button type="button" role="tab" id="lt2" aria-controls="lp2" aria-selected="false"><img src="/film/ing/tyrosine.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><b>L-Tyrosine</b><span>750 mg</span></button>
+    <button type="button" role="tab" id="lt3" aria-controls="lp3" aria-selected="false"><img src="/film/ing/mane.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><b>Lion&rsquo;s Mane</b><span>750 mg</span></button>
+    <button type="button" role="tab" id="lt4" aria-controls="lp4" aria-selected="false"><img src="/film/ing/curcumin.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><b>HydroCurc</b><span>250 mg</span></button>
+    <button type="button" role="tab" id="lt5" aria-controls="lp5" aria-selected="false"><img src="/film/ing/magnesium.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><b>Magnesium</b><span>150 mg</span></button>
+    <button type="button" role="tab" id="lt6" aria-controls="lp6" aria-selected="false"><img src="/film/ing/bvit.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><b>B vitamins</b><span>15 mg</span></button>
+    <button type="button" role="tab" id="lt7" aria-controls="lp7" aria-selected="false"><img src="/film/fruit/mango.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><b>Flavor</b><span>~2,000 mg</span></button>
+  </div>
+  <p class="lab-n">Plus 1–2% silicon dioxide so the powder stays free-flowing.</p>
 </section>
 
 <!-- FILM 2: orbit to the dose panel -->
@@ -727,7 +864,7 @@ html.easy .rv{opacity:1!important;transform:none!important}
 
 <section class="vs" id="compare" aria-label="Why Striatix">
   <div class="wrap">
-    <h2 class="big rv">Why us, and not the other bottle?</h2>
+    <div class="toprow"><h2 class="big rv">Why us, and not the other bottle?</h2><img class="slot" data-r="6" src="/film/fruit/tub.webp" alt="" width="720" height="900" loading="lazy" decoding="async"></div>
     <div class="vs-t rv" role="table" aria-label="Other focus supplements compared with Striatix">
       <div class="vs-r vs-h" role="row"><span role="columnheader"></span><span role="columnheader">Other focus supplements</span><span role="columnheader">Striatix</span></div>
       <div class="vs-r" role="row"><b role="rowheader">The doses</b><span role="cell">Often hidden inside a “proprietary blend”</span><span role="cell">All seven printed on the tub</span></div>
@@ -739,13 +876,36 @@ html.easy .rv{opacity:1!important;transform:none!important}
   </div>
 </section>
 
+<section class="swap" id="swap" aria-label="Compare your day with one scoop">
+  <div class="wrap">
+    <div class="toprow"><h2 class="big rv">What does your day run you?</h2><div class="pile" aria-hidden="true"><div data-k="c"></div><div data-k="e"></div></div><img class="slot" data-r="-4" src="/film/fruit/tub.webp" alt="" width="720" height="900" loading="lazy" decoding="async"></div>
+    <details class="fold" open><summary>Work out my day</summary>
+    <div class="swp">
+      <div class="sw-in">
+        <div class="sw-row" data-k="c"><b id="sw-c">Coffees a day</b><div class="step" role="group" aria-labelledby="sw-c"><button type="button" data-d="-1" aria-label="One less">&minus;</button><output>1</output><button type="button" data-d="1" aria-label="One more">+</button></div><label>Price each, $ <input type="number" min="0" max="20" step="0.25" value="5" inputmode="decimal"></label></div>
+        <div class="sw-row" data-k="e"><b id="sw-e">Energy drinks a day</b><div class="step" role="group" aria-labelledby="sw-e"><button type="button" data-d="-1" aria-label="One less">&minus;</button><output>1</output><button type="button" data-d="1" aria-label="One more">+</button></div><label>Price each, $ <input type="number" min="0" max="20" step="0.25" value="3" inputmode="decimal"></label></div>
+      </div>
+      <div class="sw-out">
+        <div class="sw-g"><div><div class="sw-l"><span>Your caffeine</span><b id="swMg"></b></div><div class="sw-b"><i id="swMgB"></i></div></div><div><div class="sw-l"><span>One scoop</span><b>150 mg</b></div><div class="sw-b us"><i id="swMgU"></i></div></div></div>
+        <div class="sw-g"><div><div class="sw-l"><span>Your spend</span><b id="swUsd"></b></div><div class="sw-b"><i id="swUsdB"></i></div></div><div><div class="sw-l"><span>One tub</span><b>$50 a month</b></div><div class="sw-b us"><i id="swUsdU"></i></div></div></div>
+        <p class="sw-say" id="swSay" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="sw-n">Estimates: 100 mg of caffeine a coffee, 150 mg an energy drink, 30 days a month. Brands vary, so check yours. The tub price is before shipping. The FDA cites 400 mg a day as an amount not generally linked to negative effects in healthy adults.</p>
+    </details>
+    <ol class="how" aria-label="How to take it"><li>One level scoop, once a day.</li><li>12 oz of cold water.</li><li>Shake for 30 seconds. Drink.</li></ol>
+  </div>
+</section>
+
 <section class="facts" id="facts" aria-label="Supplement Facts">
   <div class="wrap facts-grid">
     <div class="facts-copy">
       <p class="lbl rv">Supplement Facts</p>
       <h2 class="big rv" style="margin-top:18px">Read the label<br><em>before you buy.</em></h2>
       <p class="rv">This is the full panel. Show it to your doctor or pharmacist if you take anything else.</p>
+      <img class="facts-tub slot" data-r="4" src="/film/fruit/tub.webp" alt="" loading="lazy" decoding="async">
     </div>
+    <details class="fold" open><summary>Show the full label</summary>
     <div class="fc-wrap">
       <div class="sf">
           <h3>Supplement Facts</h3>
@@ -759,41 +919,19 @@ html.easy .rv{opacity:1!important;transform:none!important}
           <small>Contains 150 mg caffeine per serving. Label preview; the printed label may differ.</small>
         </div>
     </div>
+    </details>
   </div>
 </section>
 
-<section class="sec" id="who">
+<section class="sec who" id="who">
   <div class="wrap">
-    <div class="sec-head"><p class="lbl rv">Who it's for</p><h2 class="big rv">Four people.<br><em>One formula.</em></h2><p class="lead rv">Professionals on their third coffee. Students on energy drinks. Athletes. Women through perimenopause. Same goal: a clear head past lunch.</p></div>
-    <div class="grid3 four">
-      <article class="card rv">
-        <p class="tag">35–50 · professionals</p>
-        <h3>Back-to-back calls. <em>One scoop at 2&nbsp;pm.</em></h3>
-        <p>Meetings, contracts, a client round on Saturday. You don't want a third coffee or a can of something loud. You want to know exactly what's in the scoop.</p>
-        <ul><li>150 mg caffeine, about a cup and a half of coffee.</li><li>Every milligram printed. Nothing hidden in a blend.</li></ul>
-        <p class="note">Shaped by interviews with professionals in their late 30s and 40s.</p>
-      </article>
-      <article class="card rv">
-        <p class="tag">19–30 · students &amp; professionals</p>
-        <h3>Two energy drinks. <em>Then the crash.</em></h3>
-        <p>1–2 cans a day, and by 2pm you are borrowing from tomorrow.</p>
-        <ul><li>150 mg caffeine, not 300.</li><li>200 mg L-Theanine to smooth out the caffeine.</li></ul>
-        
-      </article>
-      <article class="card rv">
-        <p class="tag">30–50 · gym, golf, tennis</p>
-        <h3>Train hard. <em>Think clearer.</em></h3>
-        <p>You know how to push. The problem is the hours after.</p>
-        <ul><li>150 mg caffeine, 200 mg L-Theanine. Lift without the crash.</li><li>L-Tyrosine for low-sleep sessions.</li></ul>
-        
-      </article>
-      <article class="card rv">
-        <p class="tag">Perimenopause &amp; menopause</p>
-        <h3>Foggy afternoons are <em>real.</em></h3>
-        <p>Not a character flaw. A clear-mix drink with seven actives and every dose on the label.</p>
-        <ul><li>B6, B9 and B12, which support normal energy metabolism.</li><li>Magnesium malate, which supports brain energy.</li></ul>
-        <p class="note">Not a treatment for menopause symptoms. Check with your doctor.</p>
-      </article>
+    <h2 class="big rv">Four people. <em>One formula.</em></h2>
+    <div class="deal">
+      <article style="--c:#FFB43B;--r:-9deg;--x:150%"><p>35–50 · work</p><h3>One scoop at 2&nbsp;pm.</h3><span>Instead of a third coffee before back-to-back calls.</span></article>
+      <article style="--c:#FF8B98;--r:-3deg;--x:50%"><p>19–30 · study</p><h3>Skip the second can.</h3><span>150 mg of caffeine, with 200 mg of L-Theanine.</span></article>
+      <img class="slot" data-r="0" src="/film/fruit/tub.webp" alt="" width="720" height="900" loading="lazy" decoding="async">
+      <article style="--c:#A6EBC0;--r:3deg;--x:-50%"><p>30–50 · gym, golf, tennis</p><h3>Train, then think.</h3><span>For the hours after you train, when work is still waiting.</span></article>
+      <article style="--c:#F1ECE1;--r:9deg;--x:-150%"><p>Perimenopause &amp; menopause</p><h3>Foggy afternoons are real.</h3><span>Every dose is on the label to show your doctor. Not a treatment for menopause symptoms.</span></article>
     </div>
   </div>
 </section>
@@ -801,6 +939,8 @@ html.easy .rv{opacity:1!important;transform:none!important}
 <section class="sec light-sec" id="pricing" data-flavor="mango">
   <div class="wrap">
     <div class="price-head">
+      <img class="px-tub slot" data-r="-8" src="/film/fruit/tub.webp" alt="" loading="lazy" decoding="async">
+      <img class="px-f px-m" src="/film/fruit/mango.webp" alt="" loading="lazy" decoding="async"><img class="px-f px-w" src="/film/fruit/melon.webp" alt="" loading="lazy" decoding="async">
       <p class="lbl rv">Pricing</p>
       <h2 class="big rv">One tub. <em>$50.</em></h2>
       <p class="rv" style="color:var(--mute-ink)">$1.67 a serving. Comes in two flavors, Mango and Watermelon. Subscribe and save 15%, or try a half tub first.</p>
@@ -816,7 +956,7 @@ html.easy .rv{opacity:1!important;transform:none!important}
         <div class="plan-price"><span class="cur">$</span><span class="amt" data-sub="50" data-once="50">50</span><span class="per">/ tub</span></div>
         <p class="plan-sub" data-sub="30 servings" data-once="30 servings, billed once">30 servings</p>
         <hr>
-        <ul class="plan-list"><li>30 servings, $1.67 each</li><li>All 7 actives, full doses</li><li><span><span class="flv-dot"></span><span class="flv-name">Mango</span> flavor</span></li><li>Caffeine 150 mg per serving</li><li>Fast and building layers, one formula</li><li class="dim">Shipping calculated at checkout</li></ul>
+        <ul class="plan-list"><li>30 servings, $1.67 each</li><li>All 7 actives, full doses</li><li><span><span class="flv-dot"></span><span class="flv-name">Mango</span> flavor</span></li></ul>
         <a class="btn" href="#waitlist">Join the waitlist</a>
         <p class="plan-meta" data-sub="$50, no subscription" data-once="$50, one-time charge">$50, no subscription</p>
       </article>
@@ -841,14 +981,14 @@ html.easy .rv{opacity:1!important;transform:none!important}
       </article>
     </div>
     <div class="price-foot">
-      <p>Launch pricing shown. Subscribe options bill monthly until you cancel. These statements have not been evaluated by the Food and Drug Administration. Not intended to diagnose, treat, cure or prevent any disease.</p>
+      <p>Launch pricing shown. Shipping is calculated at checkout. Subscribe options bill monthly until you cancel. These statements have not been evaluated by the Food and Drug Administration. Not intended to diagnose, treat, cure or prevent any disease.</p>
     </div>
   </div>
 </section>
 
 <section class="sec" id="faq" aria-label="Questions">
   <div class="wrap faq-grid">
-    <div class="sec-head"><p class="lbl rv">Questions</p><h2 class="big rv">Asked<br><em>and answered.</em></h2><p class="lead rv">Still unsure? Email <a href="mailto:hello@striatix.com" style="color:var(--cream)">hello@striatix.com</a>.</p></div>
+    <div class="sec-head"><p class="lbl rv">Questions</p><h2 class="big rv">Asked<br><em>and answered.</em></h2><p class="lead rv">Still unsure? Email <a href="mailto:hello@striatix.com" style="color:var(--cream)">hello@striatix.com</a>.</p><img class="slot" data-r="-6" src="/film/fruit/tub.webp" alt="" width="720" height="900" loading="lazy" decoding="async"></div>
     <div class="faq"><details class="qa rv"><summary>What does it actually do?<i aria-hidden="true"></i></summary><p>It's a drink powder with seven actives at full dose. 150 mg caffeine with 200 mg L-Theanine for alertness and calm, even focus, plus L-Tyrosine, Lion's Mane, HydroCurc, magnesium and B vitamins that support focus, memory and brain energy.</p></details><details class="qa rv"><summary>How much caffeine is in it?<i aria-hidden="true"></i></summary><p>150 mg per serving. Not recommended for children or anyone sensitive to caffeine.</p></details><details class="qa rv"><summary>How do I take it?<i aria-hidden="true"></i></summary><p>One level scoop in 12 oz of water. Shake for about 30 seconds. One serving a day; a tub is 30 servings.</p></details><details class="qa rv"><summary>Can I skip or cancel the subscription?<i aria-hidden="true"></i></summary><p>Yes. Skip, pause or cancel any time.</p></details><details class="qa rv"><summary>I take blood pressure or heart medication. Can I take it?<i aria-hidden="true"></i></summary><p>Ask your doctor first. Each serving has 150 mg of caffeine, about a cup and a half of coffee, and every dose is printed on the tub so your doctor can check the whole formula.</p></details><details class="qa rv"><summary>Can I still have my morning coffee?<i aria-hidden="true"></i></summary><p>Count it. A serving is 150 mg of caffeine; the FDA cites 400 mg a day as an amount not generally linked to negative effects in healthy adults. Coffee, tea and Striatix all add up.</p></details><details class="qa rv"><summary>How is it different from my afternoon coffee?<i aria-hidden="true"></i></summary><p>The caffeine is about the same as a cup and a half of coffee. The difference is what comes with it: 200 mg of L-Theanine and five other actives, each dose printed on the tub. Some people swap their 2&nbsp;pm coffee for a scoop instead of adding one.</p></details><details class="qa rv"><summary>Is it only for young people?<i aria-hidden="true"></i></summary><p>No. We built it after interviewing professionals in their late 30s and 40s who wanted something simpler and more honest than energy drinks or a cabinet of pills.</p></details><details class="qa rv"><summary>Who shouldn't take it?<i aria-hidden="true"></i></summary><p>Talk to a healthcare professional first if you're pregnant, nursing or on medication. These statements have not been evaluated by the FDA; Striatix is not intended to diagnose, treat, cure or prevent any disease.</p></details><details class="qa rv"><summary>When does it ship, and what happens when I join?<i aria-hidden="true"></i></summary><p>Striatix is launching soon. Join the waitlist and you get one email when the first tubs are ready. No payment now, and you can unsubscribe any time.</p></details></div>
   </div>
 </section>
@@ -857,7 +997,7 @@ html.easy .rv{opacity:1!important;transform:none!important}
   <div class="join-bg" aria-hidden="true"><img src="/film/splash/030.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
   <div class="wrap">
     
-    <h2 class="big rv">Be first when<br><em>the tubs ship.</em></h2>
+    <h2 class="big rv">Get the<br><em>first scoop.</em></h2>
     <p class="lead rv">Striatix is launching soon. Join the waitlist for early access. <span data-count-line></span></p>
     <form id="form" method="post" novalidate>
       <input type="email" id="email" name="email" placeholder="you@email.com" aria-label="Email address" autocomplete="email" required>
@@ -929,7 +1069,7 @@ html.easy .rv{opacity:1!important;transform:none!important}
 
   var got=0, loaderEl=$('#loader'), lbrain=$('#lbrain');
   lbrain.innerHTML=$('#brain').innerHTML; $$('path',lbrain).forEach(function(pth){pth.setAttribute('pathLength','1');}); // own copy: dashing the shared symbol would dash every logo
-  var f3=Film($('#c3'),'/film/splash',40,.5,function(){got++; loaderEl.style.setProperty('--l',(got/40).toFixed(3)); if(got===40)lift();});
+  var f3=Film($('#c3'),'/film/burst',40,.5,function(){got++; loaderEl.style.setProperty('--l',(got/40).toFixed(3)); if(got===40)lift();});
   f3.preload();
 
   var nav=$('#nav'), intro=reduce?1:0, introT0=0;
@@ -962,7 +1102,7 @@ html.easy .rv{opacity:1!important;transform:none!important}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return; e.target.classList.add('in'); io.unobserve(e.target);
     $$('.cnt',e.target).forEach(countUp);
-  });},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  });},{threshold:.02});
   /* tuppi-style physics. Letters spring in (stiffness 190, damping 22, 18 ms stagger) and
      titles scale .92 -> 1 with the scroll, trailing it by about 0.4 s (like GSAP scrub:.4). */
   function splitChars(el){
@@ -1020,25 +1160,42 @@ html.easy .rv{opacity:1!important;transform:none!important}
     });
   }
   var lastT=performance.now();
-  function phys(now){var dt=Math.min(.05,Math.max(0,(now-lastT)/1000)); lastT=now; stepSprings(now,dt); stepHeads(dt); stepSecond(dt); stepWorld(dt,now); requestAnimationFrame(phys);}
+  // round 9: the flying tub. Glued to a slot while you read, it leaves for the next one as you scroll on.
+  var fly=new Image(), stops=[], flyOn=false, flyQ=matchMedia('(min-width:1100px)'), flyV=0, flyY=scrollY;
+  fly.className='fly'; fly.alt=''; fly.src='/film/fruit/tub.webp'; document.body.appendChild(fly);
+  function splashTub(){ // where the tub sits inside the waitlist splash; same maths as object-fit:cover
+    var j=$('.join-bg img').getBoundingClientRect(), q=Math.max(j.width/1280,j.height/720);
+    return {x:j.left+j.width/2+12*q,y:j.top+scrollY+j.height/2+31*q,w:358*q,r:0};
+  }
+  function measureFly(){
+    var H=innerHeight;
+    stops=$$('.slot').map(function(e){var b=e.getBoundingClientRect(); return {x:b.left+b.width/2,y:b.top+b.height/2+scrollY,w:e.offsetWidth,r:+e.dataset.r};});
+    stops.push(splashTub());
+    stops.forEach(function(s){s.k=s.y-H*.55;});
+  }
+  new ResizeObserver(measureFly).observe(document.body); addEventListener('resize',measureFly); addEventListener('load',measureFly);
+  function stepFly(dt){
+    var on=flyQ.matches&&!reduce&&!document.documentElement.classList.contains('easy');
+    if(on!==flyOn){flyOn=on; document.documentElement.classList.toggle('fly-on',on); measureFly();}
+    if(!on||stops.length<2) return;
+    var y=scrollY, i=0, n=stops.length;
+    while(i<n-2&&y>stops[i+1].k) i++;
+    var a=stops[i], b=stops[i+1], t=clamp((y-a.k)/(b.k-a.k)), e=ease(.28,.8,t), m=function(p,q){return p+(q-p)*e;};
+    if(i===n-2) b=splashTub();
+    flyV+=(clamp((y-flyY)/Math.max(dt,.008)/3000,-1,1)-flyV)*(1-Math.exp(-dt/.12)); flyY=y;
+    var hop=Math.sin(Math.PI*e), cy=m(a.y,b.y)-y, W=innerWidth, side=a.x>W*.6&&b.x>W*.6?1:a.x<W*.4&&b.x<W*.4?-1:0;
+    var cross=a.x>W*.6&&b.x<W*.4, ex=cross?ease(.47,.67,t):e; // right to left: down the edge first, then across
+    var out=side?hop*(side>0?W-a.x:a.x)*side:cross?Math.sin(Math.PI*ease(.12,.66,t))*(W-a.x)-Math.sin(Math.PI*ease(.5,.95,t))*b.x*1.6:0; // same-side trips swing past the page edge so the tub never covers what you're reading
+    fly.style.visibility=cy<-400||cy>innerHeight+400?'hidden':'visible';
+    fly.style.opacity=i===n-2?1-ease(.8,.835,t):1;
+    fly.style.transform='translate3d('+(a.x+(b.x-a.x)*ex+out-150).toFixed(1)+'px,'+(cy-187.5).toFixed(1)+'px,0) rotate('+(m(a.r,b.r)+hop*(b.x>a.x?16:-16)+flyV*7).toFixed(2)+'deg) scale('+(m(a.w,b.w)/300*(1+hop*.1)).toFixed(4)+')';
+  }
+  function phys(now){var dt=Math.min(.05,Math.max(0,(now-lastT)/1000)); lastT=now; stepSprings(now,dt); stepHeads(dt); stepSecond(dt); stepWorld(dt,now); stepFly(dt); requestAnimationFrame(phys);}
   requestAnimationFrame(phys); // first tick after everything below is set up
   $$('.rv').forEach(function(el){io.observe(el);});
 
   /* ---- second half ---- */
-  var reel=$('#inside'), track=$('.reel-track'), rp=$('.reel-prog'), rc=$('.reel-count b'), panels=$$('.panel:not(.intro)',track), rx=0, seen=[];
-  function sizeReel(){ reel.style.height=((track.scrollWidth-innerWidth)*.42+innerHeight)+'px'; }
-  sizeReel(); addEventListener('resize',sizeReel); addEventListener('load',sizeReel);
   var joinS=$('#waitlist'), joinBg=$('.join-bg');
-  // hero wordmark and ingredient panels lean toward the pointer
-  if(!reduce&&matchMedia('(pointer: fine)').matches){
-    var wm=$('.wordmark'); if(wm){ wm.style.transition='transform .4s var(--ease)';
-      addEventListener('pointermove',function(e){ if(scrollY>innerHeight) return; var x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
-        wm.style.transform='perspective(1200px) rotateY('+(x*12).toFixed(2)+'deg) rotateX('+(-y*8).toFixed(2)+'deg)';}); }
-    $$('.panel').forEach(function(c){ var m=$('.mg',c); if(!m) return; m.style.transition='transform .35s var(--ease)'; m.style.transformOrigin='0 100%';
-      c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-        m.style.transform='perspective(700px) rotateX('+((.5-y)*18).toFixed(2)+'deg) rotateY('+((x-.5)*24).toFixed(2)+'deg)';});
-      c.addEventListener('pointerleave',function(){m.style.transform='';}); });
-  }
   // flavor picker: one tap sets the flavor named in every plan and the featured plan's glow
   (function(){
     var pr=$('#pricing'), btns=$$('.fpk'), names=$$('.flv-name'); if(!pr||!btns.length) return;
@@ -1064,9 +1221,76 @@ html.easy .rv{opacity:1!important;transform:none!important}
     c.addEventListener('pointerleave',function(){c.style.transform='';});
   });
   /* ---- the tub stays put while the world changes: mango, watermelon, then the ingredients ---- */
-  var wSec=$('#flavors'), wTub=$('.wd-tub'), wFr=$$('.fr'), wW=$('.wd-w'), wC=$('.wd-c'), wCh=$('.wd-c h3'), wCp=$('.wd-c p'), wCap=$('.wd-cap'), wEnd=$('.wd-end'), wCv=$('.wd-open'), fo=Film(wCv,'/film/open',48,.5), wp=0, wE=0;
+  var wSec=$('#flavors'), wTub=$('.wd-tub'), wFr=$$('.fr'), wW=$('.wd-w'), wC=$('.wd-c'), wCh=$('.wd-c h3'), wCp=$('.wd-c p'), wCap=$('.wd-cap'), wCv=$('.wd-open'), fo=Film(wCv,'/film/open',48,.5), wp=0, wE=0;
   setTimeout(fo.preload,3000);
-  var reelStage=$('.reel-stage'), PCOL=['#F7C98F','#C3E5AB','#FFDC80','#F3DFC7','#FFBD69','#EBCBAB','#FFE480'], heroCv=$('#c3'), nears=$$('.near'), mx=0, my=0, hx=0, hy=0;
+  /* swap calculator: what you drink now against one scoop a day */
+  (function(){
+    var rows=$$('.sw-row'), MG={c:100,e:150};
+    function bar(id,v,max){$(id).style.transform='translateX('+(-100+Math.min(1,v/max)*100).toFixed(1)+'%)';}
+    function calc(){
+      var mg=0, usd=0;
+      rows.forEach(function(w){
+        var n=+$('output',w).textContent; mg+=n*MG[w.dataset.k]; usd+=n*clamp(+$('input',w).value||0,0,20)*30;
+        $$('button',w).forEach(function(b){b.disabled=b.dataset.d<0?n<=0:n>=8;});
+      });
+      rows.forEach(function(w){ // one cup or can on the shelf for each one a day
+        var k=w.dataset.k, n=+$('output',w).textContent, row=$('.pile [data-k='+k+']');
+        while(row.children.length>n) row.lastChild.remove();
+        while(row.children.length<n){var g=new Image(); g.alt=''; g.loading='lazy'; g.src='/film/fruit/'+(k==='c'?'cup':'can')+'.webp'; row.appendChild(g);}
+        row.style.setProperty('--lap',n>4?((n*48-192)/(n-1)).toFixed(1)+'px':'0px');
+      });
+      usd=Math.round(usd); var d=usd-50, mm=Math.max(mg,400), mu=Math.max(usd,100);
+      $('#swMg').textContent=mg+' mg'; $('#swUsd').textContent='$'+usd+' a month';
+      bar('#swMgB',mg,mm); bar('#swMgU',150,mm); bar('#swUsdB',usd,mu); bar('#swUsdU',50,mu);
+      $('#swSay').innerHTML=!mg?'Nothing to swap. One scoop is about <em>1\u00bd cups of coffee</em>.':(d>0?'Swap it all and keep <em>$'+d+' a month</em>.':d<0?'Your way is <em>$'+(-d)+' a month cheaper</em>. Fair enough.':'Same price either way.')+(mg>400?' You\u2019re also past the FDA\u2019s 400 mg.':'');
+    }
+    rows.forEach(function(w){
+      w.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; var o=$('output',w); o.textContent=clamp(+o.textContent+ +b.dataset.d,0,8); calc();});
+      $('input',w).addEventListener('input',calc);
+    });
+    calc();
+  })();
+  /* ingredient lab: tap one, it bursts in and its colour spreads from your finger */
+  (function(){
+    var S=$('.lab'), bg=$('.lab-bg'), fx=$('.lab-fx'), tabs=$$('.lab-t button'), panes=$$('.lab-p'), cur=0;
+    var COL=['#F7C98F','#C3E5AB','#FFDC80','#F3DFC7','#FFBD69','#EBCBAB','#FFE480','#FFB39A'];
+    S.style.backgroundColor=COL[0];
+    panes.forEach(function(p,i){p.hidden=i!==0;}); tabs.forEach(function(t,i){t.tabIndex=i?-1:0;});
+    function burst(i){
+      if(reduce||document.documentElement.classList.contains('easy')) return;
+      var pic=$('.lab-pic',panes[i]), a=S.getBoundingClientRect(), b=pic.getBoundingClientRect(), x=b.left-a.left+b.width/2, y=b.top-a.top+b.height/2;
+      pic.animate([{transform:'translateY(-30%) rotate(-70deg) scale(.2)'},{transform:'none'}],{duration:700,easing:'cubic-bezier(.2,1.5,.4,1)'});
+      for(var k=0;k<(phone?8:14);k++)(function(k,n){
+        var g=new Image(), th=k/n*6.283+Math.random()*.4, d=b.width*(.6+Math.random()*.7), w=70+Math.random()*130, dx=Math.cos(th)*d, dy=Math.sin(th)*d;
+        g.src=pic.currentSrc||pic.src; g.alt=''; g.style.cssText='left:'+(x-w/2)+'px;top:'+(y-w/2)+'px;width:'+w+'px'; fx.appendChild(g);
+        g.animate([{transform:'scale(.2)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) rotate('+(dx>0?200:-200)+'deg)',opacity:1,offset:.45,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:'translate('+dx*1.25+'px,'+(dy+a.height*.7)+'px) rotate('+(dx>0?460:-460)+'deg)',opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.1,.8,.3,1)'}).onfinish=function(){g.remove();};
+      })(k,phone?8:14);
+    }
+    function show(i,focus){
+      if(i===cur) return;
+      var a=S.getBoundingClientRect(), t=tabs[i].getBoundingClientRect(), calm=reduce||document.documentElement.classList.contains('easy');
+      panes[cur].hidden=true; panes[i].hidden=false;
+      tabs[cur].setAttribute('aria-selected','false'); tabs[cur].tabIndex=-1; tabs[i].setAttribute('aria-selected','true'); tabs[i].tabIndex=0; if(focus) tabs[i].focus();
+      cur=i; bg.getAnimations().forEach(function(n){n.finish();}); bg.style.backgroundColor=COL[i];
+      if(calm) S.style.backgroundColor=COL[i];
+      else { var at=' at '+(t.left-a.left+t.width/2)+'px '+(t.top-a.top+t.height/2)+'px)';
+        bg.animate([{clipPath:'circle(0px'+at},{clipPath:'circle('+Math.hypot(a.width,a.height)+'px'+at}],{duration:650,easing:'cubic-bezier(.3,.1,.2,1)'}).onfinish=function(){S.style.backgroundColor=COL[i];}; }
+      $$('.cnt',panes[i]).forEach(countUp); burst(i);
+    }
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){show(i);});
+      t.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(!d) return; e.preventDefault(); show((i+d+tabs.length)%tabs.length,true);});
+    });
+    new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect(); $$('.cnt',panes[cur]).forEach(countUp); burst(cur);}},{threshold:.4}).observe($('.lab-ps'));
+  })();
+  /* phone menu */
+  (function(){
+    var m=$('.menu');
+    m.addEventListener('click',function(e){if(e.target.closest('a')) m.open=false;});
+    addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false; $('summary',m).focus();}});
+    document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target)) m.open=false;});
+  })();
+  var heroCv=$('#c3'), wm=$('.wm'), nears=$$('.near'), mx=0, my=0, hx=0, hy=0;
   if(!reduce&&!phone) addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
   function ease(a,b,x){x=clamp((x-a)/(b-a)); return x*x*(3-2*x);}
   function stepWorld(dt,now){
@@ -1074,10 +1298,12 @@ html.easy .rv{opacity:1!important;transform:none!important}
     if(y<innerHeight*1.1&&!reduce){ // opening: layers slide at different depths
       hx+=(mx-hx)*lag; hy+=(my-hy)*lag; var k=y/innerHeight;
       heroCv.style.transform='translate3d('+(-hx*26).toFixed(1)+'px,'+(-hy*18).toFixed(1)+'px,0) scale('+(1.05+k*.22).toFixed(3)+')';
+      wm.style.transform='translate3d('+(hx*22).toFixed(1)+'px,'+(hy*12+k*150).toFixed(1)+'px,0)';
       nears.forEach(function(n,i){var d=i?70:120; n.style.transform='translate3d('+(-hx*d).toFixed(1)+'px,'+(-hy*d-k*(i?160:420)).toFixed(1)+'px,0) rotate('+(k*60+hx*20).toFixed(1)+'deg)';});
     }
     var b=wSec.getBoundingClientRect(); if(b.top>innerHeight||b.bottom<0) return;
-    wp+=(prog(wSec)-wp)*lag; wE+=(clamp(1-b.top/innerHeight)-wE)*lag;
+    wp+=(clamp(-b.top/(wSec.offsetHeight-2*innerHeight))-wp)*lag; // the last screen is where the ingredients slide over
+    wE+=(clamp(1-b.top/innerHeight)-wE)*lag;
     var W=innerWidth, H=innerHeight, op=clamp((wp-.6)/.34), wq=Math.min(1,wp/.62), a1=ease(.3,.46,wq), a2=ease(.74,.9,wq); // wq: the flavor flips, op: the opening
     wW.style.clipPath='circle('+(a1*125).toFixed(1)+'vmax at 50% 62%)'; wC.style.clipPath='circle('+(a2*125).toFixed(1)+'vmax at 50% 62%)';
     // the tub hops, and each new world bursts out from where it lands
@@ -1091,7 +1317,6 @@ html.easy .rv{opacity:1!important;transform:none!important}
     fo.jump(op*47); fo.tick(dt);
     var gone=1-ease(.12,.38,op); wCh.style.opacity=gone; wCp.style.opacity=1-ease(0,.14,op); wCh.style.translate='0 '+(-(1-gone)*12).toFixed(1)+'vh';
     var cap=ease(.74,.85,op); wCap.style.opacity=cap; wCap.style.transform='translateY(calc(-50% + '+((1-cap)*40).toFixed(1)+'px)) scale('+(1+ease(.8,1,op)*.15).toFixed(3)+')';
-    wEnd.style.clipPath='circle('+(ease(.95,1,wp)*80).toFixed(1)+'vmax at 50% 50%)';
     wFr.forEach(function(f,i){
       var v=f.classList.contains('m')?ease(.35,1,wE)*(1-ease(.26,.42,wq)):ease(.33,.5,wq)*(1-ease(.7,.84,wq)), out=1+(1-v)*1.3, bob=reduce?0:Math.sin(now/900+i*1.7)*10;
       f.style.opacity=v<.02?0:1;
@@ -1109,16 +1334,6 @@ html.easy .rv{opacity:1!important;transform:none!important}
   }
   function stepSecond(dt){
     var lag=1-Math.exp(-dt/.13);
-    // reel: vertical scroll drives the track sideways, trailing slightly
-    var pr=prog(reel), max=Math.max(0,track.scrollWidth-innerWidth), tx=-pr*max;
-    rx+= reduce?(tx-rx):(tx-rx)*lag; track.style.transform='translate3d('+rx.toFixed(1)+'px,0,0)';
-    rp.style.setProperty('--p',pr.toFixed(3));
-    var active=-1;
-    panels.forEach(function(pn,k){var r=pn.getBoundingClientRect(); if(r.left<innerWidth*.6&&r.right>innerWidth*.3) active=k;
-      if(r.left<innerWidth*.8&&!seen[k]){seen[k]=1; $$('.cnt',pn).forEach(countUp);}});
-    rc.textContent=active<0?'00':('0'+(active+1));
-    reelStage.style.backgroundColor=active<0?'transparent':PCOL[active];
-    if(!reduce) panels.forEach(function(pn){var o=(pn.offsetLeft+rx+pn.offsetWidth/2)/innerWidth-.5, pic=$('.pic',pn); if(pic&&Math.abs(o)<1.3){pic.style.rotate=(o*38).toFixed(1)+'deg'; pic.style.scale=(1.06-Math.min(.45,Math.abs(o)*.4)).toFixed(3);}});
     // join backdrop eases in as you arrive
     var jr=joinS.getBoundingClientRect(); joinBg.style.setProperty('--jp',clamp(1-jr.top/innerHeight).toFixed(3));
   }
@@ -1152,6 +1367,22 @@ html.easy .rv{opacity:1!important;transform:none!important}
   $$('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px');});});
 
   /* ---------- pricing: billing switch + rolling totals ---------- */
+
+
+  // round 8: long tools start folded on phones; a link to one opens it
+  (function(){
+    var q=matchMedia('(max-width:760px)'), fs=$$('.fold');
+    function set(){fs.forEach(function(d){d.open=!q.matches;});}
+    function hash(){var d=/^#[\w-]+$/.test(location.hash)&&$(location.hash+' .fold'); if(d) d.open=true;}
+    set(); hash(); q.addEventListener('change',set); addEventListener('hashchange',hash);
+  })();
+  // round 7: cards deal out and the label prints, once each
+  if(!document.documentElement.classList.contains('easy')&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
+    $$('.deal,.sf').forEach(function(e){
+      e.classList.add('wait');
+      new IntersectionObserver(function(x,o){if(x[0].isIntersecting){o.disconnect();e.classList.remove('wait');}},{threshold:.15}).observe(e.parentNode);
+    });
+  }
   var psws=$$('.psw'), amts=$$('.amt'), subs=$$('.plan-sub'), metas=$$('.plan-meta'), pers=$$('.plan .per[data-sub]');
   function countTo(el,from,to){
     if(reduce){el.textContent=String(to);return;}
