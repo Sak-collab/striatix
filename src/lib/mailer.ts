@@ -71,26 +71,26 @@ export function confirmationHtml(base: string, unsubscribeUrl: string, shareUrl:
   const font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <meta name="color-scheme" content="dark"><title>You're on the Striatix waitlist</title></head>
-<body style="margin:0;padding:0;background:#0E1110">
+<body style="margin:0;padding:0;background:#080C20">
 <div style="display:none;max-height:0;overflow:hidden">Thanks for joining. One email when we launch, no more.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0E1110"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#141A17;border-radius:20px;overflow:hidden">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#080C20"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#0F1738;border-radius:20px;overflow:hidden">
 <tr><td style="padding:26px 32px 0;font:600 13px/1 ${font};letter-spacing:.32em;color:#F4EFE6">STRIATIX</td></tr>
 <tr><td style="padding:22px 0 0"><img src="${b}/email/welcome.jpg" width="600" alt="Striatix tubs in Mango and Watermelon" style="display:block;width:100%;height:auto;border:0"></td></tr>
 <tr><td style="padding:30px 32px 6px;font:800 34px/1.1 ${font};letter-spacing:-.02em;color:#F4EFE6">You're on the list.<br><span style="color:#FFB43B">Thank you.</span></td></tr>
-<tr><td style="padding:12px 32px 0;font:400 16px/1.6 ${font};color:#B9C2BC">Thanks for joining the Striatix waitlist. We'll email you the moment Striatix is available: one email, no more.</td></tr>
+<tr><td style="padding:12px 32px 0;font:400 16px/1.6 ${font};color:#B9C0D4">Thanks for joining the Striatix waitlist. We'll email you the moment Striatix is available: one email, no more.</td></tr>
 <tr><td style="padding:24px 32px 0"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
 <td style="padding:9px 16px;border-radius:999px;background:#2A2113;font:600 13px/1 ${font};color:#FFB43B">&#9679;&nbsp; Mango</td><td width="10"></td>
 <td style="padding:9px 16px;border-radius:999px;background:#2A1519;font:600 13px/1 ${font};color:#FF5A78">&#9679;&nbsp; Watermelon</td></tr></table></td></tr>
-<tr><td style="padding:22px 32px 0;font:400 14px/1.6 ${font};color:#8E9993">Seven actives, every dose printed on the label. 30 servings a tub, $1.67 a serving.</td></tr>
-<tr><td style="padding:28px 32px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1C2420;border-radius:14px"><tr><td style="padding:18px 20px;font:400 14px/1.6 ${font};color:#B9C2BC">
+<tr><td style="padding:22px 32px 0;font:400 14px/1.6 ${font};color:#8E96B0">Seven actives, every dose printed on the label. 30 servings a tub, $1.67 a serving.</td></tr>
+<tr><td style="padding:28px 32px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1A2348;border-radius:14px"><tr><td style="padding:18px 20px;font:400 14px/1.6 ${font};color:#B9C0D4">
 <span style="font:700 16px/1.4 ${font};color:#F4EFE6">Win a free tub on launch day</span><br>Share your link. Get 5 friends to join the waitlist through it and you're entered in our launch-day raffle for a free tub.<br>
 <a href="${r}" style="font:600 15px/2 ${font};color:#FFB43B;word-break:break-all">${r}</a></td></tr></table></td></tr>
-<tr><td style="padding:24px 32px 34px"><a href="${b}" style="display:inline-block;padding:14px 26px;border-radius:999px;background:#FFB43B;background-image:linear-gradient(90deg,#FFB43B,#FF8A1F 55%,#FF5A78);font:600 15px/1 ${font};color:#14201A;text-decoration:none">See what's inside</a></td></tr>
+<tr><td style="padding:24px 32px 34px"><a href="${b}" style="display:inline-block;padding:14px 26px;border-radius:999px;background:#FFB43B;background-image:linear-gradient(90deg,#FFB43B,#FF8A1F 55%,#FF5A78);font:600 15px/1 ${font};color:#0B1440;text-decoration:none">See what's inside</a></td></tr>
 </table>
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%"><tr><td style="padding:20px 32px;font:400 12px/1.6 ${font};color:#66716B;text-align:center">
-Striatix Supplements &middot; <a href="mailto:${CONTACT}" style="color:#8E9993">${CONTACT}</a><br>
-You got this because you joined the waitlist at striatix. <a href="${u}" style="color:#8E9993">Unsubscribe</a></td></tr></table>
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%"><tr><td style="padding:20px 32px;font:400 12px/1.6 ${font};color:#666F8C;text-align:center">
+Striatix Supplements &middot; <a href="mailto:${CONTACT}" style="color:#8E96B0">${CONTACT}</a><br>
+You got this because you joined the waitlist at striatix. <a href="${u}" style="color:#8E96B0">Unsubscribe</a></td></tr></table>
 </td></tr></table></body></html>`;
 }
 
